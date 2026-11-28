@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Planet Toyota - Enquiries</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17191E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Enquiries">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F6;--card:#fff;--ink:#17191E;--mut:#6B7079;--line:#E3E5E9;--soft:#EEF0F3;--red:#C8102E;--graphite:#17191E;--graphite-2:#22252C;--silver:#C9CDD3;
+  --ok:#1E7A4C;--okbg:#E3F3EA;--warn:#9A5B06;--warnbg:#FBF0DC;--bad:#B3261E;--badbg:#FBE5E3;--blue:#1D4F91;--bluebg:#E4ECF8;
+  --shadow:0 1px 1px rgba(23,25,30,.04),0 10px 30px -12px rgba(23,25,30,.18);--gut:max(16px,calc(50vw - 560px))}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1114;--card:#181B20;--ink:#F1F2F4;--mut:#9AA0AA;--line:#2A2E35;--soft:#20242A;--graphite:#0B0C0F;--graphite-2:#16181D;
+  --okbg:#14301F;--ok:#5FD08F;--warnbg:#33260F;--warn:#E9B25C;--badbg:#3A1714;--bad:#F08A80;--bluebg:#16243A;--blue:#8DB4EC;--shadow:0 1px 1px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden}
+body{font:15px/1.45 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"tnum" 1;min-height:100dvh}
+h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hide{display:none!important}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* band */
+.band{position:relative;background:radial-gradient(120% 90% at 85% -10%,rgba(255,255,255,.12),rgba(255,255,255,0) 55%),linear-gradient(180deg,var(--graphite-2),var(--graphite));
+  color:#F4F5F7;padding:calc(18px + env(safe-area-inset-top)) var(--gut) 0}
+.band .row1{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--silver);flex:1;min-width:0}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--red);display:grid;place-items:center;font:800 10px/1 Manrope,sans-serif;color:#fff;font-style:normal}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600}
+.queue{display:flex;align-items:flex-end;gap:22px;margin-top:18px;flex-wrap:wrap}
+.queue .big{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:.95}
+.queue .big small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--silver);margin-top:8px}
+.queue .split{display:flex;gap:18px;padding-bottom:4px}
+.queue .split div{font-size:13px;color:var(--silver)}
+.queue .split b{display:block;font-size:20px;color:#fff;font-weight:700}
+.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none;position:relative}
+.tabs::-webkit-scrollbar{display:none}
+.tabs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--red),rgba(200,16,46,.5) 40%,rgba(200,16,46,0))}
+.tabs button{border:0;background:none;color:var(--silver);padding:10px 12px 12px;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:2px solid transparent;position:relative;z-index:1}
+.tabs button.on{color:#fff;border-bottom-color:#fff}
+.tabs button em{font-style:normal;font-size:12px;background:rgba(255,255,255,.12);border-radius:20px;padding:1px 7px;margin-left:6px}
+/* layout */
+.wrap{padding:16px var(--gut) calc(40px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:980px){.wrap.two{grid-template-columns:400px 1fr;align-items:start}.wrap.two #detail{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow:auto}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.sec{font-size:13px;font-weight:700;color:var(--mut);margin:18px 4px 8px}
+.sec:first-child{margin-top:2px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.item.on{border-color:var(--ink)}
+.item .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item b{font-size:15px;font-weight:700}
+.item .v{font-size:13px;color:var(--mut);margin-top:2px}
+.item .w{font-size:13px;margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.blue{background:var(--bluebg);color:var(--blue)}
+.empty{padding:22px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.more{width:100%;border:0;background:none;color:var(--mut);font-weight:600;padding:10px}
+/* detail */
+#detail .card{padding:18px}
+#detail .back{display:none}
+@media (max-width:979px){#detail.open{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+  #detail.open .back{display:inline-flex}#detail:not(.open){display:none}}
+.back{border:0;background:none;font-weight:700;padding:6px 0 12px;color:var(--ink);gap:6px;align-items:center}
+.who h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.who .v{color:var(--mut);font-size:14px;margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin-top:14px;font-size:13px}
+.facts div span{display:block;color:var(--mut);font-size:12px}
+.facts div span.chip{display:inline-block;color:var(--mut);font-size:12px}.facts div span.chip.ok{color:var(--ok)}
+.facts div b{font-weight:600}
+.dial{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.dial .btn{flex:1 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.btn.call{background:var(--ok);border-color:var(--ok);color:#fff;flex:1}
+.btn.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5}
+@media (prefers-color-scheme:dark){.btn.pri{background:#F1F2F4;border-color:#F1F2F4;color:#0F1114}}
+h3{font-size:16px;font-weight:700;margin:22px 0 10px}
+.calls .opt{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.calls .opt.sel{border-color:var(--ink);background:var(--soft)}
+.form{border:1px solid var(--ink);border-radius:14px;padding:14px;margin-top:4px}
+.form h4{font-size:15px;margin-bottom:10px}
+.outs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.outs label{margin:0}
+.outs input{position:absolute;opacity:0;pointer-events:none}
+.outs span{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;background:var(--card)}
+.outs input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.outs input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:12px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:15px;color:var(--ink)}
+label.f select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.hint{font-size:13px;color:var(--mut)}
+.qn{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.qn>i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 12px/1 Manrope,sans-serif;font-style:normal;margin-top:2px}
+.qn>div{flex:1;min-width:0}
+.qn label.f{margin-bottom:0;color:var(--ink);font-weight:600;font-size:14px}
+.qn .star{color:var(--bad);font-weight:700}
+.pitch{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.pitch h5{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pitch ul{margin:0 0 10px;padding-left:18px;font-size:14px}.pitch li{margin-bottom:4px}
+.script{background:var(--soft);border-left:3px solid var(--red);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.qe{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:var(--card)}
+.qe .tools{display:flex;gap:6px;justify-content:flex-end}
+.qe textarea{min-height:58px;resize:vertical}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 14px;font-weight:700}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hist div{border-left:2px solid var(--line);padding:2px 0 10px 12px;font-size:14px}
+.hist small{color:var(--mut)}
+.row{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
+.row .act{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.row .act input,.row .act select{flex:1;min-width:140px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+details.log summary{cursor:pointer;font-weight:700;margin-top:18px}
+/* report */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.kpi span{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.kpi small{color:var(--mut);font-size:12px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t td,table.t th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.t th{font-size:12px;color:var(--mut);font-weight:700}
+table.t td.n,table.t th.n{text-align:right}
+.search{display:flex;gap:8px}
+.search input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--graphite);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
+#busy{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);background-size:50% 100%;animation:bz 1s linear infinite;z-index:60}
+@keyframes bz{from{background-position:-50% 0}to{background-position:150% 0}}
+@media (prefers-reduced-motion:reduce){#busy{animation:none;background:var(--red)}}
+#gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
+#gate b{font-size:19px}#gate p{color:var(--mut);max-width:320px;margin:8px 0 20px}
+/* enquiries */
+.band .row1 .iconbtn.new{background:#fff;color:var(--graphite);border-color:#fff;font-weight:700}
+.filter{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.filter select,.filter input{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--ink)}
+.filter input{flex:1;min-width:150px}
+.chip.hot{background:var(--badbg);color:var(--bad)}.chip.warm{background:var(--warnbg);color:var(--warn)}.chip.cold{background:var(--bluebg);color:var(--blue)}
+.stages{display:flex;gap:4px;margin-top:14px}
+.stages i{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.stages i.on{background:var(--ink)}
+.stages + .hint{margin-top:6px}
+.flagbox{border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px;background:var(--warnbg);color:var(--warn)}
+.flagbox.bad{background:var(--badbg);color:var(--bad)}
+.past{margin-top:10px;font-size:14px;background:var(--bluebg);color:var(--blue);border-radius:12px;padding:10px 12px}
+textarea{min-height:64px;resize:vertical}
+.subtle{font-size:12px;color:var(--mut);font-weight:500}
+.seg.wrapit{flex-wrap:wrap}
+details.edit summary{cursor:pointer;font-weight:700;margin-top:18px}
+.funnel div{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:14px}
+.funnel span{width:120px;color:var(--mut)}
+.funnel b{height:20px;border-radius:6px;background:var(--ink);min-width:4px}
+.must{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:12px}
+.must div{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px}
+.must div b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.must div.ok{background:var(--okbg);border-color:transparent;color:var(--ok)}
+.must div.no{background:var(--badbg);border-color:transparent;color:var(--bad)}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px;background:var(--card)}
+.checks label{display:flex;gap:8px;align-items:center;font-size:14px;margin:0;color:var(--ink)}
+.checks input{width:auto;margin:0}
+.pick{width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle}
+.item.sel{display:flex;gap:10px;align-items:flex-start}
+.item.sel > div{flex:1;min-width:0}
+.script{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0;color:var(--ink)}
+.qa{margin-bottom:10px}.qa > span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.mini{font-size:12px;color:var(--mut)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="gate"><b>Checking your login…</b><p>Please wait.</p></div>
+<div id="busy" class="hide"></div>
+<header class="band">
+  <div class="row1"><div class="brand"><i>PT</i><span id="who">Enquiries</span></div><button class="iconbtn new" id="newBtn">+ New enquiry</button><button class="iconbtn hide" id="dumpBtn" title="Download all data">Download</button><button class="iconbtn" id="refresh" title="Refresh">Refresh</button><button class="iconbtn" id="portal">Portal</button></div>
+  <div class="queue" id="queue"></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<main class="wrap" id="wrap"><section id="list"></section><section id="detail" aria-live="polite"></section></main>
+<div id="toast" class="hide" role="status"></div>
+<script>
+'use strict';
+const API = 'https://script.google.com/macros/s/AKfycbzXfD9Cc88ABMVRNXUP71AwsPGGTbUgVxCUOuYq7eyvQ6ZwwSjC4J9sd-V8XvT8WRnB8A/exec';   // same Apps Script as New Vehicle Billing
+const PORTAL = 'https://planettoyota.github.io/main/';
+const QMS = 'https://planettoyota.github.io/planet-toyota-qms/';
+const XLSX_JS = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';   // loaded only when an Excel file is uploaded
+const APP_VERSION = '27 Nov 2026 (3)';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : (s || ''); };
+const fdt = s => { const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/.exec(s || ''); if (!m) return fd(s); const h = +m[2]; return fd(m[1]) + ', ' + (h % 12 || 12) + ':' + m[3] + (h < 12 ? ' am' : ' pm'); };
+const today = (n = 0) => new Date(Date.now() + 5.5 * 3600e3 + n * 864e5).toISOString().slice(0, 10);
+const addD = (ymd, n) => { const d = new Date(ymd + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const days = (a, b) => Math.round((Date.parse(String(b).slice(0, 10)) - Date.parse(String(a).slice(0, 10))) / 864e5);
+const inr = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+let U = null, DB = {enquiries: [], people: [], sales: [], lists: {}, models: {}}, TAB = '', CUR = null, MODE = '', HIST = {}, WHO = '', Q = '', REP = null, REPM = '';
+let PRO = null, PCUR = null, PLIST = '', PSHOW = 'due', LEAVER = '', SEL = new Set(), UP = null, WK = null, WKD = '', PLAN = null;
+
+/* ---------- server ---------- */
+function tok(){ try { return (JSON.parse(localStorage.getItem('pt_portal') || 'null') || {}).token || ''; } catch (e) { return ''; } }
+function jsonp(action, data){
+  return new Promise((res, rej) => {
+    const cb = 'cb' + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement('script');
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('The server did not respond. Check the internet and try again.')); }, 60000);
+    window[cb] = r => { done(); if (r && r.ok) res(r); else rej(new Error(r && r.error === 'Unknown action' ? 'The Apps Script is older than this page. Ask the admin to deploy the latest New Vehicle Billing script.' : (r && r.error) || 'Error')); };
+    s.onerror = () => { done(); rej(new Error('No connection to the server. Check the internet and try again.')); };
+    s.src = API + '?action=' + action + '&callback=' + cb + '&n=' + Date.now() + '&payload=' + encodeURIComponent(JSON.stringify(Object.assign({ptk: tok()}, data || {})));
+    document.body.appendChild(s);
+  });
+}
+async function post(action, data){   // big requests (list uploads)
+  const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({action, ptk: tok()}, data || {}))});
+  const j = await r.json(); if (!j.ok) throw new Error(j.error === 'Unknown action' ? 'The Apps Script is older than this page.' : j.error || 'Error'); return j;
+}
+let busyN = 0;
+async function run(fn){ busyN++; $('busy').classList.remove('hide'); try { return await fn(); } catch (e) { toast(e.message, 6500); } finally { if (!--busyN) $('busy').classList.add('hide'); } }
+let tt; function toast(m, ms = 2600){ const t = $('toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => t.classList.add('hide'), ms); }
+function gate(title, msg, retry){ const g = $('gate'); g.classList.remove('hide'); g.innerHTML = `<b>${esc(title)}</b><p>${esc(msg)}</p>` + (retry ? '<button class="btn pri" onclick="location.reload()">Try again</button><br>' : '') + `<button class="btn" onclick="location.href=PORTAL">Go to Staff Portal</button>`; }
+
+/* ---------- roles & helpers ---------- */
+const R = () => U.role;
+const isCre = () => R() === 'CRE';
+const mgr = () => R() === 'SM' || R() === 'OWNER';
+const lead = () => R() === 'TL' || mgr();
+const allSee = () => mgr() || isCre();
+const me = e => !!e.SE && e.SE.trim().toLowerCase() === U.name.trim().toLowerCase();
+const canApprove = e => mgr() || (R() === 'TL' && !me(e) && (U.team || []).includes(e.SE.trim().toLowerCase()));
+const canFU = e => e.Status === 'Open' && !!e.SE && !isCre() && (me(e) || lead());
+const E = id => DB.enquiries.find(e => e.EnqID === id);
+const L = () => DB.lists || {};
+const gradeChip = g => g ? `<span class="chip ${g.toLowerCase()}">${esc(g)}</span>` : '';
+function dueChip(e){
+  if (e.Status === 'Booked') return `<span class="chip ok">Booked${e.DealID ? ' · ' + esc(e.DealID) : ''}</span>`;
+  if (e.Status === 'Lost') return `<span class="chip">Lost · ${esc(e.LostReason)}</span>`;
+  if (e.Status === 'Lost pending') return '<span class="chip warn">Lost: waiting for approval</span>';
+  if (!e.SE) return '<span class="chip bad">Not allocated</span>';
+  if (!e.NextAt) return '';
+  const n = days(today(), e.NextAt), w = e.NextWhat && e.NextWhat !== 'Call' ? e.NextWhat.toLowerCase() : 'follow-up', W = w[0].toUpperCase() + w.slice(1);
+  return n < 0 ? `<span class="chip bad">${-n} day${n < -1 ? 's' : ''} late</span>` : n === 0 ? `<span class="chip warn">${esc(W)} today</span>` : `<span class="chip">${esc(W)} ${esc(fd(e.NextAt))}</span>`;
+}
+const FLAG = {unalloc: ['bad', 'Not allocated'], nofirst: ['bad', 'No first call by salesperson'], miss: ['bad', 'Not reachable 3 times'], notd: ['warn', 'No test drive offered'],
+  nohv: ['warn', 'No home visit offered'], checkno: ['bad', 'CRE check: needs action'], ctdms: ['', 'No CTDMS no.'], 'cold-hot': ['bad', 'Hot, no contact 2+ days'],
+  needs: ['bad', 'Needs analysis not done'], hot7: ['bad', 'Hot 7+ days, not booked']};
+const flagChips = e => (e.flags || []).filter(f => f !== 'unalloc').map(f => `<span class="chip ${FLAG[f][0]}">${FLAG[f][1]}</span>`).join('');
+const sortDue = (a, b) => (a.NextAt || '9') < (b.NextAt || '9') ? -1 : (a.NextAt || '9') > (b.NextAt || '9') ? 1 : (a.Grade === 'Hot' ? -1 : b.Grade === 'Hot' ? 1 : 0);
+const scope = () => DB.enquiries.filter(e => (!WHO || e.SE === WHO) && (!Q || (e.Customer + ' ' + e.Mobile + ' ' + e.EnqID + ' ' + e.CtdmsNo + ' ' + e.LeadID + ' ' + e.Model).toLowerCase().includes(Q.toLowerCase())));
+const suggestGrade = by => { if (!by) return ''; const n = days(today(), by); return n <= ((L().grades || {}).Hot || {days: 15}).days ? 'Hot' : n <= ((L().grades || {}).Warm || {days: 30}).days ? 'Warm' : 'Cold'; };
+const attention = e => e.Status === 'Open' && ((e.flags || []).some(f => f !== 'ctdms') || e.late > 0);
+const opt = (list, val, ph) => (ph != null ? `<option value="">${esc(ph)}</option>` : '') + list.map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('');
+const f = (label, inner, cls) => `<label class="f${cls ? ' ' + cls : ''}">${label}${inner}</label>`;
+const v = id => (($(id) || {}).value || '').trim();
+
+/* ---------- tabs ---------- */
+function tabsFor(){
+  if (isCre()) return [['register', 'Register'], ['alloc', 'To allocate'], ['check', 'Check calls'], ['lostcheck', 'Lost checks'], ['open', 'All open'], ['calling', 'Calling'], ['closed', 'Closed']];
+  if (mgr()) return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['open', 'All open'], ['alloc', 'To allocate'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['people', 'People'], ['closed', 'Closed'], ['report', 'Report']];
+  if (R() === 'TL') return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['soon', 'Coming up'], ['open', 'All open'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['closed', 'Closed'], ['report', 'Report']];
+  return [['due', 'Due today'], ['plan', 'Plan'], ['soon', 'Coming up'], ['open', 'All open'], ['calling', 'Calling'], ['closed', 'Closed']];
+}
+function counts(){
+  const A = scope(), O = A.filter(e => e.Status === 'Open' && e.SE);
+  const pc = PRO ? PRO.prospects.filter(x => x.due && x.Caller && x.Caller.toLowerCase() === U.name.toLowerCase()).length : 0;
+  return {due: O.filter(e => e.due).length, soon: O.filter(e => !e.due).length, open: A.filter(e => e.Status === 'Open').length, watch: A.filter(attention).length,
+    appr: A.filter(e => e.Status === 'Lost pending' && canApprove(e)).length, alloc: A.filter(e => e.Status === 'Open' && !e.SE).length, check: A.filter(e => e.checkDue).length,
+    lostcheck: A.filter(e => e.lostCheckDue).length, plan: PLAN ? PLAN.plan.filter(x => x.at <= today()).length : 0, register: WK && WK.date === today() ? WK.walkins.filter(w => !w.OutAt).length : 0,
+    over: O.filter(e => e.late > 0).length, hot: O.filter(e => e.Grade === 'Hot').length, calling: pc};
+}
+function header(){
+  const n = counts();
+  $('who').textContent = 'Enquiries · ' + U.name;
+  $('dumpBtn').classList.toggle('hide', !lead());
+  const big = isCre() ? [n.alloc, 'enquiries to allocate'] : [n.due, 'follow-ups due today' + (lead() ? (WHO ? ' for ' + esc(WHO) : ' in your view') : '')];
+  const split = isCre() ? [[n.check, 'check calls due'], [n.open, 'open'], [n.calling, 'calls due']] : mgr() ? [[n.over, 'overdue'], [n.alloc, 'not allocated'], [n.watch, 'need attention']] : [[n.over, 'overdue'], [n.hot, 'Hot'], [n.calling, 'calls due']];
+  $('queue').innerHTML = `<div class="big">${big[0]}<small>${big[1]}</small></div><div class="split">${split.map(s => `<div><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>`;
+  const T = tabsFor(); if (!T.some(x => x[0] === TAB)) TAB = T[0][0];
+  $('tabs').innerHTML = T.map(([k, t]) => `<button data-tab="${k}" class="${k === TAB ? 'on' : ''}">${t}${n[k] ? `<em>${n[k]}</em>` : ''}</button>`).join('');
+}
+
+/* ---------- enquiry lists ---------- */
+function row(e){
+  return `<button class="item${CUR === e.EnqID && !MODE ? ' on' : ''}" data-open="${esc(e.EnqID)}"><div class="t"><b>${esc(e.Customer)}</b>${gradeChip(e.Status === 'Open' ? e.Grade : '')}</div>
+    <div class="v">${esc([e.Variant || e.Model, e.Source, (lead() || isCre()) && !me(e) ? e.SE : ''].filter(Boolean).join(' · '))}</div><div class="w">${dueChip(e)}<span class="chip">${esc(e.Stage)}</span>${e.Status === 'Open' ? flagChips(e) : ''}${TAB === 'check' && e.checkLate ? '<span class="chip bad">Check call late</span>' : ''}</div></button>`;
+}
+function filterBar(){
+  const ppl = [...new Set(DB.enquiries.map(e => e.SE).filter(Boolean))].sort();
+  return `<div class="filter">${lead() || isCre() ? `<select id="whoSel" aria-label="Salesperson"><option value="">Everyone</option>${ppl.map(p => `<option${p === WHO ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select>` : ''}
+    <input id="q" type="search" placeholder="Search name, mobile, enquiry / CTDMS no." value="${esc(Q)}" aria-label="Search"></div>`;
+}
+function listHtml(){
+  if (TAB === 'report') return reportHtml();
+  if (TAB === 'calling') return callingList();
+  if (TAB === 'people') return peopleList();
+  if (TAB === 'register') return registerList();
+  if (TAB === 'plan') return planList();
+  const A = scope(), O = A.filter(e => e.Status === 'Open' && e.SE);
+  let items = [], empty = '', note = '';
+  if (TAB === 'due') { items = O.filter(e => e.due).sort(sortDue); empty = 'Nothing due today. Use "Coming up" to get ahead.'; }
+  if (TAB === 'soon') { items = O.filter(e => !e.due).sort(sortDue); empty = 'No follow-ups planned.'; }
+  if (TAB === 'open') { items = A.filter(e => e.Status === 'Open').sort(sortDue); empty = 'No open enquiries. Tap "+ New enquiry" to add one.'; }
+  if (TAB === 'alloc') { items = A.filter(e => e.Status === 'Open' && !e.SE).sort((a, b) => a.CreatedAt < b.CreatedAt ? -1 : 1); note = 'Give each enquiry to a salesperson within 30 minutes.'; empty = 'Every enquiry is allocated.'; }
+  if (TAB === 'check') { items = A.filter(e => e.checkDue).sort((a, b) => a.AllocAt < b.AllocAt ? -1 : 1); note = 'Call each customer to check the salesperson called, offered a test drive and a home visit. Due one day after allocation.'; empty = 'No check calls due.'; }
+  if (TAB === 'watch') { items = A.filter(attention).sort((a, b) => b.late - a.late); note = 'Not allocated, no first call, overdue, no test drive or home visit offered, complaints from CRE check calls, not reachable 3 times.'; empty = 'Nothing needs attention.'; }
+  if (TAB === 'lostcheck') { items = A.filter(e => e.lostCheckDue).sort((a, b) => a.LostOKAt < b.LostOKAt ? -1 : 1); note = 'Call each lost customer once: is the reason true? Still interested customers go back to their salesperson.'; empty = 'No lost checks due.'; }
+  if (TAB === 'appr') { items = A.filter(e => e.Status === 'Lost pending' && canApprove(e)); note = 'Check the reason (call the customer if needed), then approve or send it back.'; empty = 'No lost enquiry is waiting for you.'; }
+  if (TAB === 'closed') { items = A.filter(e => e.Status !== 'Open').sort((a, b) => (b.BookedAt || b.LostAt || '') > (a.BookedAt || a.LostAt || '') ? 1 : -1); note = 'Booked and lost enquiries of the last 90 days.'; empty = 'Nothing closed yet.'; }
+  const noCt = TAB === 'open' ? A.filter(e => e.Status === 'Open' && !e.CtdmsNo).length : 0;
+  return filterBar() + (note ? `<p class="hint" style="margin:0 4px 10px">${note}</p>` : '') + (noCt ? `<p class="hint" style="margin:0 4px 10px">${noCt} open enquir${noCt > 1 ? 'ies have' : 'y has'} no CTDMS no. yet. Every enquiry must also be in CTDMS, for TKM.</p>` : '') +
+    (items.length ? `<div class="list">${items.map(row).join('')}</div>` : `<div class="empty">${empty}</div>`);
+}
+
+/* ---------- people (when a salesperson leaves) ---------- */
+function peopleList(){
+  const ppl = [...new Set(DB.enquiries.map(e => e.SE).filter(Boolean).concat(DB.sales || []))].sort();
+  const stat = p => { const a = DB.enquiries.filter(e => e.SE === p); return {open: a.filter(e => e.Status === 'Open').length, over: a.filter(e => e.Status === 'Open' && e.late > 0).length, booked: a.filter(e => e.Status === 'Booked').length, lost: a.filter(e => e.Status === 'Lost').length, active: (DB.sales || []).includes(p)}; };
+  return `<p class="hint" style="margin:0 4px 10px">Open a person to review all their enquiries. When someone leaves, select their open enquiries and give them to others.</p>
+    <table class="t"><tr><th>Salesperson</th><th class="n">Open</th><th class="n">Overdue</th><th class="n">Booked*</th><th class="n">Lost*</th></tr>
+    ${ppl.map(p => { const s = stat(p); return `<tr data-leaver="${esc(p)}" style="cursor:pointer${LEAVER === p ? ';background:var(--soft)' : ''}"><td><b>${esc(p)}</b>${s.active ? '' : ' <span class="chip">not active</span>'}</td><td class="n">${s.open}</td><td class="n">${s.over ? `<b style="color:var(--bad)">${s.over}</b>` : 0}</td><td class="n">${s.booked}</td><td class="n">${s.lost}</td></tr>`; }).join('')}</table>
+    <p class="mini" style="margin:6px 4px">* last 90 days</p>`;
+}
+function peopleDetail(){
+  if (!LEAVER) return '<div class="empty">Choose a salesperson from the list.</div>';
+  const a = DB.enquiries.filter(e => e.SE === LEAVER), open = a.filter(e => e.Status === 'Open' || e.Status === 'Lost pending').sort(sortDue);
+  const others = (DB.sales || []).filter(p => p !== LEAVER);
+  return `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>${esc(LEAVER)}</h2><div class="v">${open.length} open · ${a.filter(e => e.Status === 'Booked').length} booked · ${a.filter(e => e.Status === 'Lost').length} lost (last 90 days)</div></div>
+    ${open.length ? `<h3>Open enquiries</h3><div class="toolbar"><button class="btn sm" data-act="selAll">Select all</button><button class="btn sm" data-act="selNone">Clear</button><span class="hint" style="align-self:center">${SEL.size} selected</span></div>
+    <div class="list">${open.map(e => `<label class="item sel"><input type="checkbox" class="pick" data-pick="${esc(e.EnqID)}"${SEL.has(e.EnqID) ? ' checked' : ''}><div><div class="t"><b>${esc(e.Customer)}</b>${gradeChip(e.Grade)}</div><div class="v">${esc([e.Variant || e.Model, e.Mobile, e.EnqID].join(' · '))}</div><div class="w">${dueChip(e)}<span class="chip">${esc(e.Stage)}</span></div></div></label>`).join('')}</div>
+    <h3>Give the selected to</h3><p class="hint">Choose one or more people; the enquiries are shared between them in turn.</p>
+    <div class="checks" id="mvTo">${others.map(p => `<label><input type="checkbox" value="${esc(p)}"> ${esc(p)}</label>`).join('')}</div>
+    <label class="f" style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="mvPros" checked style="width:auto;margin:0"> Also give their calling list</label>
+    ${f('Reason', '<input id="mvNote" placeholder="e.g. Left the dealership on 30 Nov">')}
+    <button class="btn pri" data-act="bulkMove" style="width:100%">Move selected enquiries</button>` : '<p class="hint">No open enquiries.</p>'}
+    <h3>All enquiries (90 days)</h3><div class="list">${a.map(row).join('') || '<p class="hint">None.</p>'}</div></div>`;
+}
+
+/* ---------- report ---------- */
+function reportHtml(){
+  if (!REP || REP.month !== (REPM || today().slice(0, 7))) { loadReport(); return '<div class="empty">Loading the report…</div>'; }
+  const P = REP.people, tot = k => P.reduce((a, p) => a + p[k], 0), pc = (a, b) => b ? Math.round(a * 100 / b) + '%' : '–', C = REP.checks;
+  const maxS = Math.max(1, ...REP.stages.map(s => s.n));
+  const funnel = rows => `<div style="overflow:auto"><table class="t"><tr><th>Source</th><th class="n">Enquiries</th><th class="n">Contacted</th><th class="n">Test drive</th><th class="n">Home visit</th><th class="n">Quotation</th><th class="n">Booked</th><th class="n">Lost</th><th class="n">Conversion</th></tr>
+    ${rows.map(s => `<tr><td>${esc(s.name)}</td><td class="n">${s.newEnq}</td><td class="n">${s.contacted}</td><td class="n">${s.td} <span class="mini">${pc(s.td, s.newEnq)}</span></td><td class="n">${s.hv} <span class="mini">${pc(s.hv, s.newEnq)}</span></td><td class="n">${s.quote}</td><td class="n"><b>${s.booked}</b></td><td class="n">${s.lost}</td><td class="n">${pc(s.booked, s.newEnq)}</td></tr>`).join('') || '<tr><td colspan="9">None.</td></tr>'}</table></div>`;
+  return `<div class="filter"><label class="hint" for="repm">Month</label><input id="repm" type="month" value="${esc(REP.month)}" style="flex:0 0 auto"></div>
+    <div class="kpis">${[['New enquiries', tot('newEnq')], ['Test drives', tot('td')], ['Home visits', tot('hv')], ['Booked', tot('booked'), pc(tot('booked'), tot('newEnq')) + ' of new'], ['Lost', tot('lost')],
+      ['Follow-ups on time', pc(tot('onTime'), tot('dueFus')), tot('fus') + ' done'], ['CRE checks', C.done, C.flag + ' need action'], ['Overdue now', tot('overdue')]]
+      .map(k => `<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b>${k[2] ? `<small>${k[2]}</small>` : ''}</div>`).join('')}</div>
+    ${REP.walk ? `<h3>Walk-in register</h3><table class="t"><tr><td>Visitors</td><td class="n"><b>${REP.walk.visits}</b> (${REP.walk.people} people)</td></tr><tr><td>New car enquiries</td><td class="n">${REP.walk.newVisits}</td></tr><tr><td>Came again</td><td class="n">${REP.walk.repeat}</td></tr><tr><td>Other visits</td><td class="n">${REP.walk.other}</td></tr><tr><td>Average time in the showroom</td><td class="n">${REP.walk.timed ? Math.round(REP.walk.minutes / REP.walk.timed) + ' min' : '–'}</td></tr><tr><td>Needs analysis done (walk-in enquiries)</td><td class="n">${pc(REP.needs.done, REP.needs.walkins)}</td></tr><tr><td>Test drive feedback</td><td class="n">${Object.keys(REP.tdFeedback).map(k => esc(k) + ' ' + REP.tdFeedback[k]).join(' · ') || '–'}</td></tr></table>` : ''}
+    <h3>Funnel by source group</h3>${funnel(REP.groups)}
+    <h3>By salesperson</h3><div style="overflow:auto"><table class="t"><tr><th>Salesperson</th><th class="n">Open</th><th class="n">Overdue</th><th class="n">New</th><th class="n">Follow-ups</th><th class="n">On time</th><th class="n">Test drives</th><th class="n">Home visits</th><th class="n">Booked</th><th class="n">Lost</th><th class="n">Conversion</th><th class="n">Check: needs action</th></tr>
+    ${P.map(p => `<tr><td>${esc(p.se)}</td><td class="n">${p.open}</td><td class="n">${p.overdue ? `<b style="color:var(--bad)">${p.overdue}</b>` : 0}</td><td class="n">${p.newEnq}</td><td class="n">${p.fus}</td><td class="n">${pc(p.onTime, p.dueFus)}</td><td class="n">${p.td}</td><td class="n">${p.hv}</td><td class="n"><b>${p.booked}</b></td><td class="n">${p.lost}</td><td class="n">${pc(p.booked, p.newEnq)}</td><td class="n">${p.checkNo ? `<b style="color:var(--bad)">${p.checkNo}</b> of ${p.checks}` : p.checks ? '0 of ' + p.checks : '–'}</td></tr>`).join('') || '<tr><td colspan="12">No enquiries.</td></tr>'}</table></div>
+    <h3>CRE check calls</h3><table class="t"><tr><th>Customers reached</th><th class="n">${C.done}</th></tr><tr><td>Salesperson had called</td><td class="n">${pc(C.called, C.done)}</td></tr><tr><td>Test drive offered or done</td><td class="n">${pc(C.td, C.done)}</td></tr><tr><td>Home visit offered or done (or not needed)</td><td class="n">${pc(C.hv, C.done)}</td></tr><tr><td>Average rating of the salesperson</td><td class="n">${C.done ? (C.rating / C.done).toFixed(1) + ' / 5' : '–'}</td></tr><tr><td>Could not be reached (3 tries)</td><td class="n">${C.unreach}</td></tr></table>
+    <h3>Cold calling by caller</h3><table class="t"><tr><th>Caller</th><th class="n">Calls</th><th class="n">Connected</th><th class="n">Interested</th></tr>${REP.callers.map(c => `<tr><td>${esc(c.name)}</td><td class="n">${c.calls}</td><td class="n">${c.connected}</td><td class="n"><b>${c.interested}</b></td></tr>`).join('') || '<tr><td colspan="4">No calls this month.</td></tr>'}</table>
+    <h3>Cold calling by kind of data</h3><table class="t"><tr><th>Data</th><th class="n">Calls</th><th class="n">Connected</th><th class="n">Interested</th><th class="n">Enquiries</th><th class="n">Booked</th></tr>${REP.cats.map(c => `<tr><td>${esc(c.name)}</td><td class="n">${c.calls}</td><td class="n">${c.connected}</td><td class="n">${c.interested}</td><td class="n">${c.enquiries}</td><td class="n"><b>${c.booked}</b></td></tr>`).join('') || '<tr><td colspan="6">None.</td></tr>'}</table>
+    <h3>By source</h3>${funnel(REP.sources)}
+    ${REP.lostChecks ? `<h3>CRE lost checks</h3><table class="t"><tr><td>Lost customers called</td><td class="n">${REP.lostChecks.done}</td></tr><tr><td>Reason confirmed</td><td class="n">${REP.lostChecks.confirmed}</td></tr><tr><td>Gave a different reason</td><td class="n"><b style="color:var(--bad)">${REP.lostChecks.different}</b></td></tr><tr><td>Still interested (re-opened)</td><td class="n"><b>${REP.lostChecks.revived}</b></td></tr><tr><td>Not reachable</td><td class="n">${REP.lostChecks.unreach}</td></tr></table>` : ''}
+    <h3>Why enquiries were lost</h3><table class="t"><tr><th>Reason</th><th class="n">Enquiries</th></tr>${REP.lost.map(l => `<tr><td>${esc(l.reason)}</td><td class="n">${l.n}</td></tr>`).join('') || '<tr><td colspan="2">None lost this month.</td></tr>'}</table>
+    <h3>Where the open enquiries stand</h3><div class="card funnel" style="padding:14px">${REP.stages.map(s => `<div><span>${esc(s.stage)}</span><b style="width:${Math.round(s.n / maxS * 60)}%"></b>${s.n}</div>`).join('')}</div>`;
+}
+let repBusy = false;
+function loadReport(){ if (repBusy) return; repBusy = true; run(async () => { REP = await jsonp('enqReport', {month: REPM || today().slice(0, 7)}); }).finally(() => { repBusy = false; if (TAB === 'report') render(); }); }
+
+/* ---------- enquiry forms ---------- */
+function detailsFields(e, isNew){
+  const models = Object.keys(DB.models || {}).sort(), vars = (DB.models || {})[e.Model] || [], dig = /^TKM digital|^Dealer digital/.test(e.Source || '');
+  const ppl = isNew ? (allSee() ? DB.sales || [] : DB.people || []) : [];
+  return `<div class="grid2">
+    ${f('Where the enquiry came from', `<select id="fSource">${opt(L().sources || [], e.Source, 'Choose')}</select>`)}
+    ${f('CTDMS enquiry no.', `<input id="fCtdmsNo" value="${esc(e.CtdmsNo)}" autocomplete="off">`)}
+    ${f('TKM lead ID <span class="subtle">(Hyperlocal / ELMS)</span>', `<input id="fLeadID" value="${esc(e.LeadID)}" autocomplete="off">`, dig ? 'leadL' : 'leadL hide')}
+    ${f('Customer name', `<input id="fCustomer" value="${esc(e.Customer)}" autocomplete="off">`)}
+    ${f('Mobile', `<input id="fMobile" inputmode="numeric" maxlength="14" value="${esc(e.Mobile)}">`)}
+    ${f('Model', `<select id="fModel">${opt(models, e.Model, 'Choose')}</select>`)}
+    ${f('Variant <span class="subtle">(if decided)</span>', `<select id="fVariant">${opt(vars, e.Variant, 'Not decided')}</select>`)}
+    ${f('Village / town', `<input id="fPlace" value="${esc(e.Place)}">`)}
+    ${f('Second mobile <span class="subtle">(optional)</span>', `<input id="fAltMobile" inputmode="numeric" maxlength="14" value="${esc(e.AltMobile)}">`)}
+    ${f('Source detail <span class="subtle">(referred by, campaign…)</span>', `<input id="fSourceNote" value="${esc(e.SourceNote)}">`)}
+    ${f('Buying when? <span class="subtle">(expected date)</span>', `<input id="fExpectedBy" type="date" value="${esc(e.ExpectedBy)}" min="${today()}">`)}
+    ${f('Payment', `<select id="fFinance">${opt(['Cash', 'Finance', 'Not decided'], e.Finance, 'Choose')}</select>`)}
+    ${f('Buyer', `<select id="fBuyerType">${opt(['First car', 'Additional car', 'Replacing a car'], e.BuyerType, 'Choose')}</select>`)}
+    ${f('Exchange', `<select id="fExchange">${opt(['No', 'Yes', 'Maybe'], e.Exchange, 'Choose')}</select>`)}
+    ${f('Present car <span class="subtle">(make, model, year)</span>', `<input id="fCurrentCar" value="${esc(e.CurrentCar)}">`)}
+    ${f('Use', `<select id="fUsage">${opt(['Personal', 'Commercial'], e.Usage, 'Choose')}</select>`)}
+    ${isNew && R() !== 'SE' ? f('Give to salesperson', `<select id="fSE">${opt(ppl, R() === 'TL' ? U.name : '', allSee() ? 'Allocate later' : 'Choose')}</select>`) : ''}
+  </div>
+  ${f('Remarks <span class="subtle">(colour, budget, family needs…)</span>', `<textarea id="fRemarks">${esc(e.Remarks)}</textarea>`)}`;
+}
+const FIELDS = ['Source', 'CtdmsNo', 'LeadID', 'Customer', 'Mobile', 'Model', 'Variant', 'Place', 'AltMobile', 'SourceNote', 'ExpectedBy', 'Finance', 'BuyerType', 'Exchange', 'CurrentCar', 'Usage', 'Remarks'];
+const readFields = () => { const o = {}; FIELDS.forEach(k => { if ($('f' + k)) o[k] = v('f' + k); }); return o; };
+function newHtml(){
+  return `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>New enquiry</h2><div class="v">${isCre() ? 'Enter each walk-in from the register and each TKM digital lead, with its CTDMS no., and give it to a salesperson.' : 'Every enquiry is entered within 30 minutes, also in CTDMS.'}</div></div>
+    <div class="form" style="margin-top:14px">${detailsFields({Source: isCre() || R() === 'SE' ? 'Walk-in' : ''}, true)}
+    <label class="f">Grade</label><div class="seg" id="nGrade" role="radiogroup">${['Hot', 'Warm', 'Cold'].map(g => `<button type="button" data-g="${g}">${g}</button>`).join('')}</div>
+    <p class="hint" id="nGradeHint" style="margin:-4px 0 12px">Hot: buying within 15 days. Warm: within 30 days. Cold: later.</p>
+    ${f('What the customer said', '<textarea id="nNote" placeholder="Needs, budget, family, comparisons…"></textarea>')}
+    <label class="f" id="nTdL" style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="nTd" style="width:auto;margin:0"> Test drive done during the visit</label>
+    <button class="btn pri" data-act="create" style="width:100%">Save enquiry</button></div></div>`;
+}
+function fuForm(e){
+  const G = L().grades || {}, g = e.Grade || 'Warm', gap = (G[g] || {gap: 3}).gap, max = mgr() ? 60 : (G[g] || {max: 5}).max, OF = L().offer || [];
+  const offer = (id, label, cur, at) => cur === 'Done' ? '' : f(label, `<select id="${id}">${opt(OF.filter(x => x !== 'Done'), cur || 'Not offered')}</select>`) + f(label + ' date', `<input id="${id}At" type="date" min="${today()}" value="${esc(at)}">`, `hide ${id}AtL`);
+  return `<div class="form" id="fu"><h4>Record a follow-up</h4>
+    <div class="seg wrapit" id="fuMode">${(L().modes || []).map((m, i) => `<button type="button" data-m="${esc(m)}" class="${i === 0 ? 'on' : ''}">${esc(m)}</button>`).join('')}</div>
+    <div class="outs" role="radiogroup" aria-label="What happened">${(L().outcomes || []).map(o => `<label><input type="radio" name="out" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>
+    ${f('What the customer said', '<textarea id="fuNote" placeholder="One line is enough"></textarea>', 'fuNoteL')}
+    <div id="fuOpen" class="hide"><div class="grid2">
+      ${f('Grade now', `<select id="fuGrade">${opt(['Hot', 'Warm', 'Cold'], g)}</select>`)}
+      ${f('Next follow-up', `<input id="fuNext" type="date" value="${addD(today(), gap)}" min="${today(1)}" max="${addD(today(), max)}">`)}
+      ${f('Next step', `<select id="fuWhat">${opt(L().modes || [], 'Call')}</select>`)}
+      ${offer('fuTd', 'Test drive', e.TestDrive, e.TDAt)}
+      ${offer('fuHv', 'Home visit', e.HomeVisit, e.HVAt)}
+      ${f('Buying when? <span class="subtle">(update if changed)</span>', `<input id="fuBy" type="date" min="${today()}" value="${esc(e.ExpectedBy)}">`)}
+    </div></div>
+    <div id="fuTdDone" class="hide"><div class="grid2">${f('Demo car', '<input id="fuTdCar" placeholder="e.g. Glanza V demo">')}${f('Driving licence no.', '<input id="fuTdLic" autocomplete="off">')}</div>
+      <div class="qa"><span>How did the customer find it?</span><div class="seg wrapit" id="fuTdFeed">${(L().tdFeed || []).map(o => `<button type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div></div></div>
+    <div id="fuQuote" class="hide grid2">${f('Quotation no. <span class="subtle">(from QMS)</span>', `<input id="fuQno" value="${esc(e.QuoteNo)}">`)}${f('On-road amount', `<input id="fuQamt" inputmode="numeric" value="${esc(e.QuoteAmt)}">`)}</div>
+    <div id="fuLost" class="hide">${mustLeft(e).length ? `<div class="flagbox bad">Before closing as lost, offer ${mustLeft(e).join(' and ')} and record it (except for wrong number, duplicate or never reachable).</div>` : ''}
+      ${f('Why lost', `<select id="fuWhy">${opt(L().lost || [], '', 'Choose')}</select>`)}${f('<span id="fuWhyQ">Details</span>', '<input id="fuWhyNote">')}
+      <p class="hint" style="margin:-4px 0 12px">${mgr() ? 'You are the approver: it closes as lost right away.' : 'Your team leader approves it before it closes.'}</p></div>
+    <button class="btn pri" data-act="saveFU" style="width:100%">Save follow-up</button></div>`;
+}
+const mustLeft = e => [(e.TestDrive || 'Not offered') === 'Not offered' ? 'a test drive' : '', (e.HomeVisit || 'Not offered') === 'Not offered' ? 'a home visit' : ''].filter(Boolean);
+function mustHtml(e){
+  const box = (label, ok, txt) => `<div class="${ok === true ? 'ok' : ok === false ? 'no' : ''}"><b>${label}</b>${esc(txt)}</div>`;
+  const off = x => x === 'Done' ? true : x && x !== 'Not offered' ? null : false;
+  return `<div class="must">
+    ${box('Allocated', !!e.SE, e.SE ? e.SE : 'Not yet')}
+    ${box('First call', e.FirstAt ? true : e.SE ? false : null, e.FirstAt ? fdt(e.FirstAt) : 'Not yet')}
+    ${box('Test drive', off(e.TestDrive), (e.TestDrive || 'Not offered') + (e.TDAt ? ' · ' + fd(e.TDAt) : ''))}
+    ${box('Home visit', off(e.HomeVisit), (e.HomeVisit || 'Not offered') + (e.HVAt ? ' · ' + fd(e.HVAt) : ''))}
+    ${box('Quotation', e.QuoteNo || e.QuoteAmt || ['Quotation', 'Negotiation', 'Booked'].includes(e.Stage) ? true : null, e.QuoteNo || (e.QuoteAmt ? inr(e.QuoteAmt) : ['Quotation', 'Negotiation', 'Booked'].includes(e.Stage) ? 'Shared' : 'Not yet'))}
+    ${box('CRE check', e.CheckAt ? (e.CheckFlag === 'Yes' ? false : e.CheckCalled === 'Not reachable' ? null : true) : null, e.CheckAt ? (e.CheckCalled === 'Not reachable' ? 'Customer not reachable' : e.CheckFlag === 'Yes' ? 'Needs action' : 'OK · ' + e.CheckRating + '/5') : e.checkDue ? 'Due' : 'Not yet')}
+  </div>`;
+}
+function checkForm(e){
+  const yn = (id, q, opts) => `<div class="qa"><span>${q}</span><div class="seg wrapit" id="${id}">${opts.map(o => `<button type="button" data-a="${o}">${o}</button>`).join('')}</div></div>`;
+  return `<div class="form" id="ck"><h4>CRE check call</h4>
+    <div class="script">नमस्ते ${esc(e.Customer)} जी, मैं Planet Toyota नारनौल से बोल रही हूँ। आपने ${esc(e.Model)} के बारे में पूछा था — क्या हमारे ${esc(e.SE)} जी ने आपसे बात की? क्या उन्होंने टेस्ट ड्राइव और घर पर गाड़ी दिखाने के लिए पूछा?</div>
+    ${yn('ckReach', 'Did the customer pick up?', ['Yes', 'No'])}
+    <div id="ckQs" class="hide">
+      ${yn('ckCalled', 'Did ' + esc(e.SE) + ' call the customer?', ['Yes', 'No'])}
+      ${yn('ckTd', 'Test drive offered?', ['Yes', 'No', 'Done'])}
+      ${yn('ckHv', 'Home visit offered?', ['Yes', 'No', 'Done', 'Not needed'])}
+      ${yn('ckRate', 'How does the customer rate the salesperson? (1 poor – 5 excellent)', ['1', '2', '3', '4', '5'])}
+      ${f('What the customer said', '<textarea id="ckNote" placeholder="Any complaint or request"></textarea>')}
+    </div>
+    <button class="btn pri" data-act="saveCheck" style="width:100%">Save check call</button></div>`;
+}
+const pastHtml = H => H && H.past.length ? `<div class="past">Existing customer: ${H.past.map(p => `${esc(p.model)} (${esc(fd(p.at))}, ${esc(p.se)})`).join('; ')}</div>` : '';
+const histHtml = H => H ? `<div class="hist">${H.history.slice().reverse().map(x => `<div><b>${esc(x.Outcome)}</b>${x.Mode && x.Mode !== x.Outcome && !/^(New|Review|Booking)$/.test(x.Mode) ? ' · ' + esc(x.Mode) : ''}${x.Note ? ' — ' + esc(x.Note) : ''}<br><small>${esc(fdt(x.At))} · ${esc(x.By)}${x.NextAt ? ' · next ' + esc(fd(x.NextAt)) : ''}</small></div>`).join('')}</div>` : '<p class="hint">Loading…</p>';
+function detailHtml(){
+  if (MODE === 'new') return newHtml();
+  if (MODE === 'upload') return uploadHtml();
+  if (MODE === 'addpro') return addProHtml();
+  if (MODE === 'walkin') return walkinHtml();
+  if (TAB === 'register' || TAB === 'plan') return '<div class="empty">' + (TAB === 'register' ? 'Tap "+ Walk-in" when a visitor arrives.' : 'Tap a test drive or home visit to open the enquiry.') + '</div>';
+  if (TAB === 'people') return peopleDetail();
+  if (TAB === 'calling') return proDetail();
+  const e = E(CUR); if (!e) return TAB === 'report' ? '' : '<div class="empty">Choose an enquiry from the list.</div>';
+  const H = HIST[e.EnqID], st = (L().stages || []), si = st.indexOf(e.Stage);
+  const wa = 'https://wa.me/91' + e.Mobile + '?text=' + encodeURIComponent(`Namaste ${e.Customer} ji, thank you for your interest in the Toyota ${e.Variant || e.Model}. I am ${U.name} from Planet Toyota, Narnaul. Please tell me a convenient time for a test drive.`);
+  const fl = (e.flags || []).filter(x => x !== 'ctdms' && x !== 'unalloc');
+  let h = `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>${esc(e.Customer)}</h2>
+    <div class="v">${esc([e.Variant || e.Model, e.Place].filter(Boolean).join(' · '))}</div>
+    <div class="w" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${gradeChip(e.Status === 'Open' ? e.Grade : '')}${dueChip(e)}<span class="chip">${esc(e.EnqID)}</span>${e.CtdmsNo ? `<span class="chip ok">CTDMS ${esc(e.CtdmsNo)}</span>` : '<span class="chip warn">No CTDMS no.</span>'}${e.LeadID ? `<span class="chip">Lead ${esc(e.LeadID)}</span>` : ''}</div></div>
+    <div class="dial"><a class="btn call" href="tel:+91${esc(e.Mobile)}">Call ${esc(e.Mobile)}</a><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>${isCre() ? '' : `<a class="btn" href="${QMS}" target="_blank" rel="noopener">Quotation</a>`}</div>
+    ${e.AltMobile ? `<p class="hint" style="margin-top:8px">Second mobile: <a href="tel:+91${esc(e.AltMobile)}">${esc(e.AltMobile)}</a></p>` : ''}
+    ${mustHtml(e)}
+    <div class="stages" aria-hidden="true">${st.map((s, i) => `<i class="${i <= si ? 'on' : ''}"></i>`).join('')}</div><p class="hint">Stage: <b>${esc(e.Stage)}</b>${e.Stage !== 'Booked' ? ' · next: ' + esc(st[si + 1] || '') : ''}</p>
+    ${fl.length ? `<div class="flagbox${fl.some(x => ['miss', 'cold-hot', 'nofirst', 'checkno'].includes(x)) ? ' bad' : ''}">${fl.map(x => FLAG[x][1]).join(' · ')}</div>` : ''}
+    <div id="pastBox">${pastHtml(H)}</div>
+    <div class="facts">
+      <div><span>Salesperson</span><b>${esc(e.SE || 'Not allocated')}</b></div><div><span>Source</span><b>${esc(e.Source)}${e.SourceNote ? ' · ' + esc(e.SourceNote) : ''}</b></div>
+      <div><span>Buying when</span><b>${e.ExpectedBy ? esc(fd(e.ExpectedBy)) : 'Not known'}</b></div><div><span>Payment</span><b>${esc(e.Finance || '–')}</b></div>
+      <div><span>Exchange</span><b>${esc(e.Exchange || '–')}${e.CurrentCar ? ' · ' + esc(e.CurrentCar) : ''}</b></div><div><span>Made</span><b>${esc(fdt(e.CreatedAt))} · ${esc(e.CreatedBy)}</b></div>
+      ${e.NeedsAt ? `<div><span>Budget</span><b>${esc(e.Budget || '–')}</b></div><div><span>Car for</span><b>${esc(e.PrimaryUse || '–')}${e.FamilySize ? ' · family of ' + esc(e.FamilySize) : ''}</b></div><div><span>Comparing with</span><b>${esc(e.Comparing || '–')}</b></div><div><span>Decision maker came</span><b>${esc(e.DecisionMaker || '–')}</b></div>` : ''}
+      ${e.TDFeedback ? `<div><span>Test drive</span><b>${esc(e.TDFeedback)}${e.TDCar ? ' · ' + esc(e.TDCar) : ''}</b></div>` : ''}
+      ${e.LostCheckAt ? `<div style="grid-column:1/-1"><span>CRE lost check</span><b>${esc(e.LostCheckResult)}${e.LostCheckNote ? ' · ' + esc(e.LostCheckNote) : ''}</b></div>` : ''}
+      ${e.Remarks ? `<div style="grid-column:1/-1"><span>Remarks</span><b>${esc(e.Remarks)}</b></div>` : ''}
+    </div>`;
+  if (e.Status === 'Open' && !e.SE && allSee()) h += `<h3>Allocate</h3><div class="form"><div class="grid2">${f('Give to salesperson', `<select id="alTo">${opt(DB.sales || [], '', 'Choose')}</select>`)}${f('CTDMS enquiry no.', `<input id="alCt" value="${esc(e.CtdmsNo)}">`)}</div><button class="btn pri" data-act="alloc" style="width:100%">Allocate</button></div>`;
+  if (e.checkDue && allSee()) h += checkForm(e);
+  if (e.lostCheckDue && allSee()) h += lostCheckForm(e);
+  if (canFU(e) && !e.NeedsAt) h += needsForm(e);
+  if (e.Status === 'Lost pending') {
+    h += `<h3>Marked lost by ${esc(e.LostBy)}</h3><p>${esc(e.LostReason)}${e.LostNote ? ': ' + esc(e.LostNote) : ''} <span class="hint">· ${esc(fdt(e.LostAt))}</span></p>`;
+    if (canApprove(e)) h += `<div class="form"><label class="f">Your remark <textarea id="apNote" placeholder="Needed when sending back: what should the salesperson try?"></textarea></label>
+      <div style="display:flex;gap:8px"><button class="btn pri" data-act="approve" data-ok="1" style="flex:1">Approve as lost</button><button class="btn" data-act="approve" data-ok="0" style="flex:1">Send back to follow up</button></div></div>`;
+    else h += `<p class="hint">Waiting for ${me(e) && R() === 'TL' ? 'the Sales Manager' : 'the team leader'} to approve.</p>`;
+  }
+  if (canFU(e)) h += '<h3>Follow-up</h3>' + fuForm(e);
+  if (mgr() && e.SE && (e.Status === 'Open' || e.Status === 'Lost pending')) h += `<details class="edit"><summary>Re-allocate to another salesperson</summary><div class="row" style="margin-top:10px"><div class="act">
+    <select id="mvOne">${opt((DB.sales || []).filter(p => p !== e.SE), '', 'Choose')}</select><input id="mvOneNote" placeholder="Reason (optional)"><button class="btn sm" data-act="move">Move</button></div></div></details>`;
+  if (e.Status === 'Open' && (me(e) || lead() || isCre())) h += `<details class="edit"><summary>Edit customer details</summary><div style="margin-top:12px">${detailsFields(e, false)}<button class="btn" data-act="saveEdit">Save details</button></div></details>`;
+  h += '<h3>History</h3><div id="histBox">' + histHtml(H) + '</div>';
+  return h + '</div>';
+}
+
+/* ---------- needs analysis, lost check ---------- */
+function needsForm(e){
+  return `<div class="form" id="na" style="margin-top:14px;border-color:var(--bad)"><h4>Needs analysis <span class="subtle">· fill in after talking to the customer</span></h4>
+    <div class="grid2">${f('Budget', `<select id="naBudget">${opt(L().budgets || [], e.Budget, 'Choose')}</select>`)}${f('Car mainly for', `<select id="naUse">${opt(L().uses || [], e.PrimaryUse, 'Choose')}</select>`)}
+    ${f('Family members', `<input id="naFam" inputmode="numeric" maxlength="2" value="${esc(e.FamilySize)}">`)}${f('Comparing with', `<input id="naComp" value="${esc(e.Comparing)}" placeholder="e.g. Creta, XUV700">`)}
+    ${f('Buying when?', `<input id="naBy" type="date" min="${today()}" value="${esc(e.ExpectedBy)}">`)}${f('Payment', `<select id="naFin">${opt(['Cash', 'Finance', 'Not decided'], e.Finance, 'Choose')}</select>`)}
+    ${f('Exchange', `<select id="naEx">${opt(['No', 'Yes', 'Maybe'], e.Exchange, 'Choose')}</select>`)}${f('Present car', `<input id="naCar" value="${esc(e.CurrentCar)}">`)}
+    ${f('Decision maker came?', `<select id="naDec">${opt(['Yes', 'No'], e.DecisionMaker, 'Choose')}</select>`)}${f('Village / town', `<input id="naPlace" value="${esc(e.Place)}">`)}</div>
+    <label class="f">Grade</label><div class="seg" id="naGrade">${['Hot', 'Warm', 'Cold'].map(g => `<button type="button" data-g="${g}" class="${g === e.Grade ? 'on' : ''}">${g}</button>`).join('')}</div>
+    <button class="btn pri" data-act="saveNeeds" style="width:100%">Save needs analysis</button></div>`;
+}
+function lostCheckForm(e){
+  const yn = (id, q, opts) => `<div class="qa"><span>${q}</span><div class="seg wrapit" id="${id}">${opts.map(o => `<button type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
+  return `<div class="form" id="lc" style="margin-top:14px"><h4>CRE lost check</h4>
+    <div class="script">नमस्ते ${esc(e.Customer)} जी, Planet Toyota नारनौल से बोल रही हूँ। हमें पता चला कि आपने ${esc(e.Model)} नहीं ली — क्या वजह रही? (${esc(e.LostReason)}${e.LostNote ? ': ' + esc(e.LostNote) : ''})</div>
+    ${yn('lcReach', 'Did the customer pick up?', ['Yes', 'No'])}<div id="lcQs" class="hide">${yn('lcRes', 'What did the customer say?', L().lostCheck || [])}
+    ${f('Note <span class="subtle">(the real reason, or what would bring them back)</span>', '<textarea id="lcNote"></textarea>')}</div>
+    <button class="btn pri" data-act="saveLostCheck" style="width:100%">Save lost check</button></div>`;
+}
+
+/* ---------- walk-in register ---------- */
+function loadWk(d){ return jsonp('wkList', {date: d || WKD || today()}).then(r => { WK = r; if (TAB === 'register') render(); else header(); }).catch(e => toast(e.message, 5000)); }
+function registerList(){
+  if (!WK || WK.date !== (WKD || today())) { loadWk(); return '<div class="empty">Loading the register…</div>'; }
+  const isToday = WK.date === today(), can = allSee() && isToday, mins = w => w.OutAt ? Math.round((Date.parse(w.OutAt.replace(' ', 'T')) - Date.parse(w.At.replace(' ', 'T'))) / 60000) : null;
+  const W = WK.walkins.slice().reverse(), newV = WK.walkins.filter(w => w.Purpose === 'New car enquiry' && w.Repeat !== 'Yes').length;
+  return `<div class="filter"><input id="wkd" type="date" value="${esc(WK.date)}" max="${today()}" style="flex:0 0 auto">${can ? '<button class="btn sm pri" data-act="walkin">+ Walk-in</button>' : ''}</div>
+    ${can ? `<div class="card" style="padding:12px 14px;margin-bottom:12px"><b style="font-size:14px">On the floor today</b><div class="checks" id="floor" style="margin:8px 0">${(WK.sales || []).map(p => `<label><input type="checkbox" value="${esc(p)}"${WK.floor.includes(p) ? ' checked' : ''}> ${esc(p)}</label>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sm" data-act="saveFloor">Save floor</button><span class="hint">${WK.next ? 'Next walk-in goes to <b>' + esc(WK.next) + '</b>' : 'Tick who is on the floor to share walk-ins in turn.'}</span></div></div>` : ''}
+    <p class="hint" style="margin:0 4px 10px">${WK.walkins.length} visitor${WK.walkins.length === 1 ? '' : 's'} · ${newV} new enquir${newV === 1 ? 'y' : 'ies'} · ${WK.walkins.filter(w => w.Repeat === 'Yes').length} repeat</p>
+    ${W.length ? `<div class="list">${W.map(w => `<div class="item"><div class="t"><b>${esc(w.Name)}</b><span class="chip">${esc(String(w.At).slice(11, 16))}${w.OutAt ? '–' + esc(String(w.OutAt).slice(11, 16)) : ''}</span></div>
+      <div class="v">${esc([w.Purpose, w.Model, w.People + ' people', w.VehicleNo].filter(Boolean).join(' · '))}</div>
+      <div class="w">${w.SE ? `<span class="chip">${esc(w.SE)}</span>` : ''}${w.Repeat === 'Yes' ? '<span class="chip warn">Came again</span>' : ''}${w.EnqID ? `<button class="chip ok" data-open-enq="${esc(w.EnqID)}" style="border:0;cursor:pointer">${esc(w.EnqID)}</button>` : ''}${mins(w) != null ? `<span class="chip">${mins(w)} min</span>` : can ? `<button class="btn sm" data-act="wkOut" data-id="${esc(w.WalkID)}" style="min-height:30px">Left</button>` : '<span class="chip warn">In showroom</span>'}</div></div>`).join('')}</div>` : '<div class="empty">No visitors yet.</div>'}`;
+}
+function walkinHtml(){
+  const models = Object.keys(DB.models || {}).sort();
+  return `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>New walk-in</h2><div class="v">Enter the visitor as they arrive. A new car enquiry goes straight to a salesperson.</div></div>
+    <div class="form" style="margin-top:14px"><div class="grid2">${f('Mobile', '<input id="wMob" inputmode="numeric" maxlength="14" autocomplete="off">')}${f('Name', '<input id="wName" autocomplete="off">')}</div>
+    <div id="wFound"></div>
+    <div class="grid2">${f('Why they came', `<select id="wPur">${opt(L().purposes || [], 'New car enquiry')}</select>`)}${f('Model', `<select id="wModel">${opt(models, '', 'Choose')}</select>`)}
+    ${f('People', '<input id="wPeople" inputmode="numeric" maxlength="2" value="2">')}${f('Their vehicle no.', '<input id="wVeh" placeholder="HR 34 …">')}
+    ${f('Give to salesperson', `<select id="wSE">${opt(DB.sales || [], WK && WK.next || '', 'Next in rotation')}</select>`)}${f('CTDMS enquiry no. <span class="subtle">(can be added later)</span>', '<input id="wCt">')}</div>
+    ${f('Note', '<input id="wNote" placeholder="e.g. came with father, wants white">')}
+    <button class="btn pri" data-act="saveWalkin" style="width:100%">Save walk-in</button></div></div>`;
+}
+
+/* ---------- plan (test drives and home visits, today and tomorrow) ---------- */
+function loadPlan(){ return jsonp('enqPlan').then(r => { PLAN = r; if (TAB === 'plan') render(); else header(); }).catch(e => toast(e.message, 5000)); }
+function planList(){
+  if (!PLAN) { loadPlan(); return '<div class="empty">Loading…</div>'; }
+  const groups = [['Overdue', x => x.late], ['Today', x => x.at === today()], ['Tomorrow', x => x.at === today(1)]];
+  const due = DB.enquiries.filter(e => e.due && (me(e) || lead()) && e.Status === 'Open').length;
+  return `<p class="hint" style="margin:0 4px 10px">For the morning meeting: test drives and home visits planned for today and tomorrow. ${due} follow-up${due === 1 ? '' : 's'} also due today.</p>` +
+    groups.map(([t, fn]) => { const xs = PLAN.plan.filter(fn); return xs.length ? `<h3>${t}</h3><div class="list">${xs.map(x => `<button class="item" data-open-enq="${esc(x.id)}"><div class="t"><b>${esc(x.cust)}</b><span class="chip ${x.kind === 'Test drive' ? 'ok' : 'warm'}">${esc(x.kind)}</span></div><div class="v">${esc([x.model, x.place, lead() ? x.se : ''].filter(Boolean).join(' · '))}</div>${x.late ? '<div class="w"><span class="chip bad">Was due ' + esc(fd(x.at)) + '</span></div>' : ''}</button>`).join('')}</div>` : ''; }).join('') +
+    (PLAN.plan.length ? '' : '<div class="empty">No test drives or home visits planned for today or tomorrow. Book some!</div>');
+}
+
+/* ---------- calling ---------- */
+function proFor(){ return (PRO ? PRO.prospects : []).filter(x => (!PLIST || x.ListName === PLIST) && (!Q || (x.Name + ' ' + x.Mobile + ' ' + x.Org).toLowerCase().includes(Q.toLowerCase()))); }
+function callingList(){
+  if (!PRO) { loadPro(); return '<div class="empty">Loading the calling lists…</div>'; }
+  const mine = x => x.Caller && x.Caller.toLowerCase() === U.name.toLowerCase(), A = proFor();
+  const sets = {due: A.filter(x => x.due && (mine(x) || (isCre() && !x.Caller))), soon: A.filter(x => ['New', 'Calling', 'Call back'].includes(x.Status) && !x.due && mine(x)), team: A.filter(x => ['New', 'Calling', 'Call back'].includes(x.Status) && !mine(x)), done: A.filter(x => !['New', 'Calling', 'Call back'].includes(x.Status))};
+  const items = (sets[PSHOW] || []).sort((a, b) => (a.NextAt || '') < (b.NextAt || '') ? -1 : 1);
+  const lists = PRO.lists.sort((a, b) => a.name < b.name ? -1 : 1);
+  const canUp = mgr() || isCre() || R() === 'TL';
+  return `<div class="toolbar">${canUp ? '<button class="btn sm pri" data-act="upload">Upload a list</button>' : ''}<button class="btn sm" data-act="addpro">Add a contact</button></div>
+    <div class="filter"><select id="plist" aria-label="List"><option value="">All lists</option>${lists.map(l => `<option value="${esc(l.name)}"${l.name === PLIST ? ' selected' : ''}>${esc(l.name)} (${l.open} to call)</option>`).join('')}</select>
+    <input id="q" type="search" placeholder="Search name, mobile, organisation" value="${esc(Q)}" aria-label="Search"></div>
+    <div class="seg wrapit" id="pshow">${[['due', 'To call now', sets.due.length], ['soon', 'Later', sets.soon.length], ...(lead() || isCre() ? [['team', 'Others’ lists', sets.team.length]] : []), ['done', 'Closed', sets.done.length]].map(([k, t, n]) => `<button type="button" data-ps="${k}" class="${k === PSHOW ? 'on' : ''}">${t} ${n}</button>`).join('')}</div>
+    ${items.length ? `<div class="list">${items.slice(0, 300).map(x => `<button class="item${PCUR === x.ProID ? ' on' : ''}" data-pro="${esc(x.ProID)}"><div class="t"><b>${esc(x.Name)}</b><span class="chip">${esc(x.Category)}</span></div>
+      <div class="v">${esc([x.Org, x.Designation, x.Place, PSHOW === 'team' ? x.Caller || 'Not given' : ''].filter(Boolean).join(' · '))}</div>
+      <div class="w">${x.Status === 'Call back' ? `<span class="chip warn">Call back ${esc(fd(x.NextAt))}</span>` : x.Status === 'Calling' ? `<span class="chip">Tried ${esc(x.Tries)}×</span>` : `<span class="chip${x.Status === 'Interested' ? ' ok' : ''}">${esc(x.Status)}</span>`}${x.EnqID ? `<span class="chip ok">${esc(x.EnqID)}</span>` : ''}</div></button>`).join('')}</div>${items.length > 300 ? '<p class="hint">Showing the first 300. Choose a list or search to narrow.</p>' : ''}`
+      : `<div class="empty">${PSHOW === 'due' ? 'No calls due now.' : 'Nothing here.'}</div>`}
+    ${(mgr() || isCre()) && lists.length ? `<h3>Lists</h3><table class="t"><tr><th>List</th><th>Kind</th><th class="n">Contacts</th><th class="n">To call</th><th class="n">Enquiries</th></tr>${lists.map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.category)}</td><td class="n">${l.total}</td><td class="n">${l.open}</td><td class="n"><b>${l.interested}</b></td></tr>`).join('')}</table>` : ''}`;
+}
+function proDetail(){
+  const x = PRO && PRO.prospects.find(p => p.ProID === PCUR); if (!x) return '<div class="empty">Choose a contact to call.</div>';
+  const open = ['New', 'Calling', 'Call back'].includes(x.Status), mine = (x.Caller || '').toLowerCase() === U.name.toLowerCase() || mgr() || (isCre() && !x.Caller);
+  const models = Object.keys(DB.models || {}).sort();
+  return `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>${esc(x.Name)}</h2><div class="v">${esc([x.Designation, x.Org, x.Place].filter(Boolean).join(' · '))}</div>
+    <div class="w" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${esc(x.Category)}</span><span class="chip">${esc(x.ListName)}</span><span class="chip">${esc(x.Status)}</span>${x.EnqID ? `<span class="chip ok">Enquiry ${esc(x.EnqID)}</span>` : ''}</div></div>
+    <div class="dial"><a class="btn call" href="tel:+91${esc(x.Mobile)}">Call ${esc(x.Mobile)}</a><a class="btn wa" href="https://wa.me/91${esc(x.Mobile)}" target="_blank" rel="noopener">WhatsApp</a></div>
+    <div class="facts"><div><span>Present car</span><b>${esc(x.CurrentCar || '–')}</b></div><div><span>Given to</span><b>${esc(x.Caller || 'Not given')}</b></div><div><span>Calls</span><b>${esc(x.Calls || 0)}</b></div><div><span>Last</span><b>${x.LastAt ? esc(x.LastOutcome + ' · ' + fdt(x.LastAt)) : '–'}</b></div>
+      ${x.LastNote ? `<div style="grid-column:1/-1"><span>Last note</span><b>${esc(x.LastNote)}</b></div>` : ''}${x.Notes ? `<div style="grid-column:1/-1"><span>Notes</span><b>${esc(x.Notes)}</b></div>` : ''}</div>
+    ${open && mine ? `<div class="form" style="margin-top:14px"><h4>Record the call</h4>
+      <div class="outs" role="radiogroup">${(L().proOuts || []).map(o => `<label><input type="radio" name="pout" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>
+      ${f('Note', '<textarea id="pNote" placeholder="What the person said"></textarea>')}
+      ${f('Call back on', `<input id="pNext" type="date" min="${today(1)}">`, 'hide pNextL')}
+      <div id="pInt" class="hide"><div class="grid2">${f('Model', `<select id="pModel">${opt(models, '', 'Choose')}</select>`)}${f('Buying when?', `<input id="pBy" type="date" min="${today()}">`)}
+        ${f('Payment', `<select id="pFin">${opt(['Cash', 'Finance', 'Not decided'], '', 'Choose')}</select>`)}${f('Exchange', `<select id="pEx">${opt(['No', 'Yes', 'Maybe'], '', 'Choose')}</select>`)}
+        ${isCre() || mgr() ? f('Give to salesperson', `<select id="pSE">${opt(DB.sales || [], '', 'Choose')}</select>`) : ''}</div>
+        <label class="f">Grade</label><div class="seg" id="pGrade">${['Hot', 'Warm', 'Cold'].map(g => `<button type="button" data-g="${g}">${g}</button>`).join('')}</div></div>
+      <button class="btn pri" data-act="saveCall" style="width:100%">Save call</button></div>` : ''}
+    ${(mgr() || isCre() || R() === 'TL') && open ? `<details class="edit"><summary>Give to another caller</summary><div class="row" style="margin-top:10px"><div class="act"><select id="paTo">${opt((PRO.callers || []).filter(c => c !== x.Caller), '', 'Choose')}</select><button class="btn sm" data-act="proAssign">Give</button></div></div></details>` : ''}</div>`;
+}
+function addProHtml(){
+  return `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>Add a contact</h2><div class="v">For a single referral, doctor, official… It goes to your calling list.</div></div>
+    <div class="form" style="margin-top:14px"><div class="grid2">${f('Name', '<input id="aName">')}${f('Mobile', '<input id="aMob" inputmode="numeric" maxlength="14">')}
+    ${f('Kind of data', `<select id="aCat">${opt(L().cats || [], '', 'Choose')}</select>`)}${f('Organisation', '<input id="aOrg" placeholder="School, hospital, bank, office…">')}
+    ${f('Designation', '<input id="aDes">')}${f('Village / town', '<input id="aPlace">')}${f('Present car', '<input id="aCar">')}
+    ${isCre() || mgr() ? f('Caller', `<select id="aCaller">${opt(PRO ? PRO.callers || [] : [], '', isCre() ? 'Me (CRE)' : 'Choose')}</select>`) : ''}</div>
+    ${f('Notes', '<textarea id="aNotes"></textarea>')}<button class="btn pri" data-act="savePro" style="width:100%">Add</button></div></div>`;
+}
+function uploadHtml(){
+  const cs = PRO ? PRO.callers || [] : [];
+  return `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>Upload a calling list</h2><div class="v">Excel (.xlsx) or CSV with a header row: Name, Mobile, and if you have them Organisation, Designation, Place, Present car, Notes. Or copy the rows from Excel and paste below.</div></div>
+    <div class="form" style="margin-top:14px"><div class="grid2">${f('List name', '<input id="uName" placeholder="e.g. Doctors Narnaul Nov 2026">')}${f('Kind of data', `<select id="uCat">${opt(L().cats || [], '', 'Choose')}</select>`)}</div>
+    ${f('File', '<input id="uFile" type="file" accept=".xlsx,.xls,.csv,.txt">')}
+    ${f('Or paste rows from Excel', '<textarea id="uPaste" placeholder="Name	Mobile	Organisation…" style="min-height:90px"></textarea>')}
+    <div id="uPrev" class="hint" style="margin:-4px 0 12px">${UP ? upSummary() : 'No rows read yet.'}</div>
+    <label class="f">Give to callers <span class="subtle">(shared in turn; none = keep with the CRE)</span></label>
+    <div class="checks" id="uCallers">${cs.map(c => `<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('') || '<span class="hint">No callers.</span>'}</div>
+    <button class="btn pri" data-act="doUpload" style="width:100%">Upload</button></div></div>`;
+}
+
+/* ---------- reading Excel / CSV ---------- */
+const HEAD = {Name: /name|customer|person/i, Mobile: /mob|phone|contact|cell|number/i, Org: /org|company|school|college|hospital|clinic|firm|office|department|bank|business/i, Designation: /desig|post|title|position/i, Place: /city|village|place|address|town|area|location/i, CurrentCar: /car|vehicle/i, Notes: /note|remark|comment/i};
+function parseCSV(text){
+  const sep = text.split('\n')[0].includes('\t') ? '\t' : ',', out = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+    else if (c === '"') q = true; else if (c === sep) { row.push(cur); cur = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; } else cur += c; }
+  if (cur || row.length) { row.push(cur); out.push(row); }
+  return out.filter(r => r.some(x => String(x).trim()));
+}
+function mapRows(grid){
+  if (!grid.length) return {rows: [], map: {}};
+  const h = grid[0].map(x => String(x || '').trim()), map = {};
+  const hasHead = !h.some(x => /^[6-9]\d{9}$/.test(x.replace(/\D/g, '').slice(-10)) && x.replace(/\D/g, '').length >= 10);
+  if (hasHead) { Object.keys(HEAD).forEach(k => { const i = h.findIndex((x, j) => HEAD[k].test(x) && !Object.values(map).includes(j)); if (i >= 0) map[k] = i; }); }
+  else { map.Name = 0; map.Mobile = 1; }
+  if (map.Mobile == null) { const i = (grid[1] || []).findIndex(x => String(x).replace(/\D/g, '').length >= 10); if (i >= 0) map.Mobile = i; }
+  const rows = grid.slice(hasHead ? 1 : 0).map(r => { const o = {}; Object.keys(map).forEach(k => { o[k] = String(r[map[k]] == null ? '' : r[map[k]]).trim(); }); return o; }).filter(o => o.Name || o.Mobile);
+  return {rows, map, head: hasHead ? h : null};
+}
+function upSummary(){ const m = UP.map; const good = UP.rows.filter(r => /^[6-9]\d{9}$/.test(String(r.Mobile).replace(/\D/g, '').slice(-10))).length;
+  return `<b>${UP.rows.length} rows read</b>, ${good} with a valid mobile. Columns: ${Object.keys(m).map(k => k + (UP.head ? ' ← "' + esc(UP.head[m[k]]) + '"' : '')).join(', ') || 'none found'}.${m.Name == null || m.Mobile == null ? ' <b style="color:var(--bad)">Name and Mobile columns are needed.</b>' : ''}`; }
+function loadScript(src){ return new Promise((res, rej) => { if (window.XLSX) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load the Excel reader. Save the file as CSV and upload that, or paste the rows.')); document.head.appendChild(s); }); }
+async function readFile(file){
+  if (/\.(xlsx|xls)$/i.test(file.name)) { await loadScript(XLSX_JS); const wb = XLSX.read(await file.arrayBuffer(), {type: 'array'}); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header: 1, raw: false, defval: ''}); }
+  return parseCSV(await file.text());
+}
+
+/* ---------- download (Excel file with 4 sheets) ---------- */
+function xmlSheet(name, cols, rows){
+  const c = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+  return `<Worksheet ss:Name="${c(name)}"><Table><Row>${cols.map(h => `<Cell ss:StyleID="h"><Data ss:Type="String">${c(h)}</Data></Cell>`).join('')}</Row>` +
+    rows.map(r => `<Row>${cols.map(h => `<Cell><Data ss:Type="String">${c(r[h])}</Data></Cell>`).join('')}</Row>`).join('') + '</Table></Worksheet>';
+}
+async function download(){
+  const r = await jsonp('enqDump');
+  const xml = `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/></Style></Styles>` +
+    xmlSheet('Enquiries', r.cols.enquiries, r.enquiries) + xmlSheet('Follow-ups', r.cols.followups, r.followups) + xmlSheet('Calling lists', r.cols.prospects, r.prospects) + xmlSheet('Calls', r.cols.calls, r.calls) + '</Workbook>';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([xml], {type: 'application/vnd.ms-excel'})); a.download = 'Enquiries ' + today() + '.xls'; document.body.appendChild(a); a.click(); a.remove();
+  toast(`Downloaded: ${r.enquiries.length} enquiries, ${r.followups.length} follow-ups, ${r.prospects.length} calling contacts`, 5000);
+}
+
+/* ---------- render ---------- */
+function render(){
+  header();
+  $('list').innerHTML = listHtml();
+  $('detail').innerHTML = detailHtml();
+  const d = $('detail'), any = !!(MODE || (TAB === 'calling' ? PCUR : TAB === 'people' ? LEAVER : ['register', 'plan'].includes(TAB) ? false : CUR && E(CUR)));
+  d.classList.toggle('open', any);
+  $('wrap').classList.toggle('two', TAB !== 'report');
+  d.classList.toggle('hide', TAB === 'report' && !MODE);
+  if (CUR && !HIST[CUR] && !MODE && !['calling', 'people', 'report', 'register', 'plan'].includes(TAB)) loadHist(CUR);
+}
+const histBusy = {};
+function loadHist(id){ if (histBusy[id]) return; histBusy[id] = 1; jsonp('enqGet', {id}).then(r => { HIST[id] = r; if (CUR === id && !MODE) { const a = $('histBox'), b = $('pastBox'); if (a) a.innerHTML = histHtml(r); if (b) b.innerHTML = pastHtml(r); } }).catch(e => toast(e.message, 5000)).finally(() => { delete histBusy[id]; }); }
+let proBusy = false;
+function loadPro(){ if (proBusy) return; proBusy = true; jsonp('proList').then(r => { PRO = r; if (TAB === 'calling') render(); else header(); }).catch(e => toast(e.message, 5000)).finally(() => { proBusy = false; }); }
+async function load(){ const r = await jsonp('enqList'); U = r.user; DB = r; REP = null; render(); }
+async function reloadPro(){ PRO = await jsonp('proList'); }
+
+/* ---------- events ---------- */
+const close = () => { CUR = null; PCUR = null; MODE = ''; };
+$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; TAB = b.dataset.tab; close(); LEAVER = ''; SEL.clear(); render(); window.scrollTo(0, 0); };
+$('refresh').onclick = () => { HIST = {}; PRO = null; PLAN = null; WK = null; run(async () => { await load(); loadPro(); loadPlan(); if (allSee() || R() === 'TL') loadWk(); }); };
+$('portal').onclick = () => { location.href = PORTAL; };
+$('dumpBtn').onclick = () => run(download);
+$('newBtn').onclick = () => { close(); MODE = 'new'; if (['report', 'people', 'calling', 'register', 'plan'].includes(TAB)) TAB = tabsFor().find(t => !['report', 'people', 'calling', 'register', 'plan'].includes(t[0]))[0]; render(); $('detail').scrollTop = 0; };
+$('list').onclick = e => {
+  const o = e.target.closest('[data-open]'); if (o) { close(); CUR = o.dataset.open; render(); $('detail').scrollTop = 0; return; }
+  const p = e.target.closest('[data-pro]'); if (p) { close(); PCUR = p.dataset.pro; render(); $('detail').scrollTop = 0; return; }
+  const lv = e.target.closest('[data-leaver]'); if (lv) { LEAVER = lv.dataset.leaver; SEL.clear(); render(); return; }
+  const ps = e.target.closest('[data-ps]'); if (ps) { PSHOW = ps.dataset.ps; PCUR = null; render(); return; }
+  const oe = e.target.closest('[data-open-enq]'); if (oe) { const id = oe.dataset.openEnq; if (!E(id)) return toast('This enquiry is not in your list'); close(); TAB = E(id).Status === 'Open' ? 'open' : 'closed'; CUR = id; render(); $('detail').scrollTop = 0; return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'walkin') { close(); MODE = 'walkin'; render(); setTimeout(() => $('wMob') && $('wMob').focus(), 50); }
+  if (b.dataset.act === 'wkOut') run(async () => { await jsonp('wkOut', {id: b.dataset.id}); await loadWk(); });
+  if (b.dataset.act === 'saveFloor') run(async () => { const names = [...document.querySelectorAll('#floor input:checked')].map(x => x.value); const r = await jsonp('floorSet', {names}); WK.floor = r.floor; WK.next = r.next; render(); toast(names.length + ' on the floor' + (r.next ? '. Next walk-in: ' + r.next : '')); });
+  if (b.dataset.act === 'upload') { close(); MODE = 'upload'; UP = null; render(); }
+  if (b.dataset.act === 'addpro') { close(); MODE = 'addpro'; render(); }
+};
+$('list').oninput = e => { if (e.target.id === 'q') { Q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('q'); q.focus(); q.setSelectionRange(pos, pos); } };
+$('list').onchange = e => { const id = e.target.id; if (id === 'wkd') { WKD = e.target.value; WK = null; render(); return; } if (id === 'whoSel') { WHO = e.target.value; render(); } if (id === 'repm') { REPM = e.target.value; REP = null; render(); } if (id === 'plist') { PLIST = e.target.value; render(); } };
+function setSeg(id, key, val){ document.querySelectorAll('#' + id + ' button').forEach(b => b.classList.toggle('on', b.dataset[key] === val)); }
+const segVal = (id, key) => { const b = document.querySelector('#' + id + ' button.on'); return b ? b.dataset[key] : ''; };
+$('detail').onchange = async e => {
+  const id = e.target.id;
+  if (id === 'fModel') $('fVariant').innerHTML = opt((DB.models || {})[e.target.value] || [], '', 'Not decided');
+  if (id === 'fSource') { const L2 = $('nTdL'); if (L2) L2.classList.toggle('hide', e.target.value !== 'Walk-in'); document.querySelector('.leadL').classList.toggle('hide', !/digital/i.test(e.target.value)); }
+  if (id === 'fExpectedBy' && MODE === 'new') { const g = suggestGrade(e.target.value); if (g) { setSeg('nGrade', 'g', g); $('nGradeHint').textContent = 'Suggested from the buying date: ' + g + '. Change it if you know better.'; } }
+  if (e.target.name === 'out') {
+    const o = e.target.value;
+    $('fuOpen').classList.toggle('hide', ['Not reachable', 'Booked', 'Lost'].includes(o));
+    $('fuQuote').classList.toggle('hide', o !== 'Quotation shared');
+    $('fuTdDone').classList.toggle('hide', o !== 'Test drive done');
+    $('fuLost').classList.toggle('hide', o !== 'Lost');
+    document.querySelector('.fuNoteL').classList.toggle('hide', o === 'Not reachable');
+    [['fuTd', 'Test drive done'], ['fuHv', 'Home visit done']].forEach(([s, done]) => { if ($(s)) $(s).closest('label').classList.toggle('hide', o === done); });
+  }
+  if (id === 'fuGrade') { const G = (L().grades || {})[e.target.value] || {gap: 3, max: 5}, n = $('fuNext'); n.max = addD(today(), mgr() ? 60 : G.max); n.value = addD(today(), G.gap); }
+  if (id === 'fuTd' || id === 'fuHv') document.querySelector('.' + id + 'AtL').classList.toggle('hide', e.target.value !== 'Scheduled');
+  if (id === 'fuWhy') $('fuWhyQ').textContent = (L().lostNote || {})[e.target.value] || 'Details (optional)';
+  if (e.target.name === 'pout') { const o = e.target.value; document.querySelector('.pNextL').classList.toggle('hide', o !== 'Call back'); $('pInt').classList.toggle('hide', o !== 'Interested'); }
+  if (e.target.dataset && e.target.dataset.pick) { e.target.checked ? SEL.add(e.target.dataset.pick) : SEL.delete(e.target.dataset.pick); const h = document.querySelector('.toolbar .hint'); if (h) h.textContent = SEL.size + ' selected'; }
+  if (id === 'uFile' && e.target.files[0]) { try { UP = mapRows(await readFile(e.target.files[0])); $('uPrev').innerHTML = upSummary(); } catch (err) { toast(err.message, 6000); } }
+};
+$('detail').oninput = e => {
+  if (e.target.id === 'wMob') { const m = e.target.value.replace(/\D/g, '').slice(-10), box = $('wFound'); box.dataset.open = '';
+    const x = m.length === 10 && DB.enquiries.find(q => (q.Status === 'Open' || q.Status === 'Lost pending') && (q.Mobile === m || q.AltMobile === m));
+    if (x) { box.dataset.open = x.EnqID; box.innerHTML = `<div class="flagbox">Came before: ${esc(x.Customer)} · ${esc(x.Model)} · ${esc(x.EnqID)} with <b>${esc(x.SE || 'not allocated')}</b>. Saving adds this visit to that enquiry; call ${esc(x.SE || 'a salesperson')} to the floor.</div>`; if (!$('wName').value) $('wName').value = x.Customer; }
+    else box.innerHTML = ''; return; }
+  if (e.target.id === 'uPaste') { const t = e.target.value; UP = t.trim() ? mapRows(parseCSV(t)) : null; $('uPrev').innerHTML = UP ? upSummary() : 'No rows read yet.'; } };
+$('detail').onclick = e => {
+  const sg = e.target.closest('.seg button'); if (sg) { const p = sg.parentElement; p.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sg)); if (p.id === 'ckReach') $('ckQs').classList.toggle('hide', sg.dataset.a !== 'Yes'); if (p.id === 'lcReach') $('lcQs').classList.toggle('hide', sg.dataset.a !== 'Yes'); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, en = E(CUR);
+  const once = fn => { if (b.disabled) return; b.disabled = true; return run(fn).finally(() => { b.disabled = false; }); };
+  if (act === 'back') { if (TAB === 'people') LEAVER = ''; close(); render(); return; }
+  if (act === 'create') {
+    const fields = readFields(); fields.Grade = segVal('nGrade', 'g');
+    if (!fields.Source) return toast('Choose where the enquiry came from');
+    if (fields.Customer.length < 2) return toast('Enter the customer name');
+    if (!/^[6-9]\d{9}$/.test(fields.Mobile.replace(/\D/g, '').slice(-10))) return toast('Enter a 10-digit mobile number');
+    if (!fields.Model) return toast('Choose the model'); if (!fields.Grade) return toast('Choose Hot, Warm or Cold');
+    if (/^TKM digital/.test(fields.Source) && !fields.LeadID && !fields.CtdmsNo) return toast('Enter the TKM lead ID or the CTDMS no.');
+    const p = {fields, note: v('nNote'), td: $('nTd') && $('nTd').checked && fields.Source === 'Walk-in' ? 'Done' : ''}; if ($('fSE')) p.se = v('fSE');
+    if (R() === 'TL' && !p.se) return toast('Choose the salesperson');
+    return once(async () => { const r = await jsonp('enqSave', p); MODE = ''; await load(); CUR = r.enquiry.EnqID; TAB = !r.enquiry.SE ? 'alloc' : isCre() ? 'open' : r.enquiry.NextAt === today() ? 'due' : (tabsFor().some(t => t[0] === 'soon') ? 'soon' : 'open'); render();
+      toast('Enquiry saved: ' + r.enquiry.EnqID + (r.enquiry.SE ? ' · given to ' + r.enquiry.SE : ' · not allocated yet'), 5000); });
+  }
+  if (act === 'alloc') { const to = v('alTo'); if (!to) return toast('Choose the salesperson'); const ct = v('alCt');
+    return once(async () => { if (ct && ct !== en.CtdmsNo) await jsonp('enqSave', {id: en.EnqID, fields: {CtdmsNo: ct}}); await jsonp('enqMove', {id: en.EnqID, to}); delete HIST[en.EnqID]; await load(); toast('Given to ' + to); }); }
+  if (act === 'saveNeeds') {
+    const fields = {Budget: v('naBudget'), PrimaryUse: v('naUse'), FamilySize: v('naFam'), Comparing: v('naComp'), DecisionMaker: v('naDec'), ExpectedBy: v('naBy'), Finance: v('naFin'), Exchange: v('naEx'), CurrentCar: v('naCar'), Place: v('naPlace'), Grade: segVal('naGrade', 'g')};
+    if (!fields.Budget || !fields.PrimaryUse) return toast('Fill in at least the budget and what the car is for'); if (!fields.Grade) return toast('Choose Hot, Warm or Cold');
+    return once(async () => { await jsonp('enqSave', {id: en.EnqID, fields}); delete HIST[en.EnqID]; await load(); toast('Needs analysis saved'); });
+  }
+  if (act === 'saveLostCheck') {
+    const reach = segVal('lcReach', 'a'); if (!reach) return toast('Did the customer pick up?');
+    const p = {id: en.EnqID, reached: reach === 'Yes' ? 1 : 0, result: segVal('lcRes', 'a'), note: v('lcNote')};
+    if (reach === 'Yes' && !p.result) return toast('Choose what the customer said'); if (p.result === 'Different reason' && p.note.length < 3) return toast('Write the real reason');
+    return once(async () => { const r = await jsonp('enqLostCheck', p); delete HIST[en.EnqID]; PRO = null; await load(); toast(r.enquiry.Status === 'Open' ? 'Re-opened for ' + r.enquiry.SE : 'Lost check saved', 4500); });
+  }
+  if (act === 'saveWalkin') {
+    const fields = {Mobile: v('wMob'), Name: v('wName'), Purpose: v('wPur'), Model: v('wModel'), People: v('wPeople'), VehicleNo: v('wVeh'), CtdmsNo: v('wCt'), Note: v('wNote')};
+    if (!/^[6-9]\d{9}$/.test(fields.Mobile.replace(/\D/g, '').slice(-10))) return toast('Enter a 10-digit mobile number'); if (fields.Name.length < 2) return toast('Enter the name');
+    if (fields.Purpose === 'New car enquiry' && !fields.Model && !$('wFound').dataset.open) return toast('Choose the model');
+    return once(async () => { const r = await jsonp('wkAdd', {fields, se: v('wSE')}); MODE = ''; await load(); await loadWk(); TAB = 'register'; render();
+      toast(r.repeat ? 'Came again: added to ' + r.enquiry.EnqID + ' (' + r.enquiry.SE + ')' : r.enquiry ? 'Enquiry ' + r.enquiry.EnqID + ' given to ' + r.enquiry.SE : 'Visitor entered', 5000); });
+  }
+  if (act === 'saveCheck') {
+    const reach = segVal('ckReach', 'a'); if (!reach) return toast('Did the customer pick up?');
+    const p = {id: en.EnqID, reached: reach === 'Yes' ? 1 : 0};
+    if (reach === 'Yes') { Object.assign(p, {called: segVal('ckCalled', 'a'), td: segVal('ckTd', 'a'), hv: segVal('ckHv', 'a'), rating: segVal('ckRate', 'a'), note: v('ckNote')}); if (!p.called || !p.td || !p.hv || !p.rating) return toast('Answer every question'); }
+    return once(async () => { const r = await jsonp('enqCheck', p); delete HIST[en.EnqID]; await load(); toast(reach === 'No' ? 'Saved. Try again tomorrow.' : r.enquiry.CheckFlag ? 'Saved. The team leader will see this.' : 'Check call saved', 4000); });
+  }
+  if (act === 'saveFU') {
+    const out = (document.querySelector('input[name=out]:checked') || {}).value; if (!out) return toast('Choose what happened');
+    const p = {id: en.EnqID, mode: segVal('fuMode', 'm') || 'Call', outcome: out, note: v('fuNote')};
+    if (out !== 'Not reachable' && p.note.length < 3) { $('fuNote').focus(); return toast('Write in one line what the customer said'); }
+    if (!['Not reachable', 'Booked', 'Lost'].includes(out)) {
+      p.grade = v('fuGrade'); p.next = v('fuNext'); p.nextWhat = v('fuWhat'); p.expectedBy = v('fuBy'); if (!p.next) return toast('Choose the next follow-up date');
+      if ($('fuTd')) { p.td = v('fuTd'); p.tdAt = v('fuTdAt'); if (p.td === 'Scheduled' && !p.tdAt) return toast('Choose the test drive date'); }
+      if ($('fuHv')) { p.hv = v('fuHv'); p.hvAt = v('fuHvAt'); if (p.hv === 'Scheduled' && !p.hvAt) return toast('Choose the home visit date'); }
+    }
+    if (out === 'Quotation shared') { p.quoteNo = v('fuQno'); p.quoteAmt = v('fuQamt'); }
+    if (out === 'Test drive done') { p.tdCar = v('fuTdCar'); p.tdLicence = v('fuTdLic'); p.tdFeedback = segVal('fuTdFeed', 'a'); if (!p.tdFeedback) return toast('How did the customer find the test drive?'); if (!p.grade) p.grade = v('fuGrade'); if (!p.next) p.next = v('fuNext'); }
+    if (out === 'Lost') { p.lostReason = v('fuWhy'); p.lostNote = v('fuWhyNote'); if (!p.lostReason) return toast('Choose why the enquiry is lost'); if (!(L().lostFree || {})[p.lostReason] && mustLeft(en).length) return toast('First offer ' + mustLeft(en).join(' and ') + ' and record it', 6000); }
+    if (out === 'Booked' && !confirm('Mark this enquiry as booked? Make the billing file in New Vehicle Billing as usual; it links by the mobile number.')) return;
+    b.textContent = 'Saving…';
+    return once(async () => { await jsonp('enqFU', p); delete HIST[en.EnqID]; await load();
+      toast(out === 'Booked' ? 'Booked. Congratulations!' : out === 'Lost' ? (mgr() ? 'Closed as lost' : 'Sent to your team leader for approval') : out === 'Not reachable' ? 'Saved. Try again tomorrow.' : 'Follow-up saved. Next: ' + fd(p.next), 4500); }).finally(() => { b.textContent = 'Save follow-up'; });
+  }
+  if (act === 'approve') { const ok = b.dataset.ok === '1', note = v('apNote'); if (!ok && note.length < 3) { $('apNote').focus(); return toast('Write what the salesperson should try'); }
+    return once(async () => { await jsonp('enqLostOK', {id: en.EnqID, ok: ok ? 1 : 0, note}); delete HIST[en.EnqID]; await load(); toast(ok ? 'Approved as lost' : 'Sent back to ' + en.SE); }); }
+  if (act === 'move') { const to = v('mvOne'); if (!to) return toast('Choose the salesperson');
+    return once(async () => { await jsonp('enqMove', {id: en.EnqID, to, note: v('mvOneNote')}); delete HIST[en.EnqID]; await load(); toast('Moved to ' + to); }); }
+  if (act === 'saveEdit') { const fields = readFields();
+    return once(async () => { await jsonp('enqSave', {id: en.EnqID, fields}); delete HIST[en.EnqID]; await load(); toast('Details saved'); }); }
+  if (act === 'selAll' || act === 'selNone') { DB.enquiries.filter(x => x.SE === LEAVER && (x.Status === 'Open' || x.Status === 'Lost pending')).forEach(x => act === 'selAll' ? SEL.add(x.EnqID) : SEL.delete(x.EnqID)); render(); return; }
+  if (act === 'bulkMove') { const to = [...document.querySelectorAll('#mvTo input:checked')].map(x => x.value); if (!SEL.size) return toast('Select the enquiries to move'); if (!to.length) return toast('Choose who gets them');
+    if (!confirm(`Move ${SEL.size} enquiries from ${LEAVER} to ${to.join(', ')}?`)) return;
+    return once(async () => { const r = await jsonp('enqBulkMove', {ids: [...SEL], to, from: LEAVER, prospects: $('mvPros').checked ? 1 : 0, note: v('mvNote')}); SEL.clear(); HIST = {}; PRO = null; await load(); toast(`Moved ${r.moved} enquiries${r.prospects ? ' and ' + r.prospects + ' calling contacts' : ''}${r.skipped ? ' (' + r.skipped + ' skipped)' : ''}`, 6000); }); }
+  if (act === 'saveCall') {
+    const x = PRO.prospects.find(p => p.ProID === PCUR), out = (document.querySelector('input[name=pout]:checked') || {}).value; if (!out) return toast('Choose what happened');
+    const p = {id: x.ProID, outcome: out, note: v('pNote'), next: v('pNext')};
+    if (out === 'Call back' && !p.next) return toast('Choose the call-back date');
+    if (out === 'Interested') { p.fields = {Model: v('pModel'), ExpectedBy: v('pBy'), Finance: v('pFin'), Exchange: v('pEx'), Grade: segVal('pGrade', 'g')}; if ($('pSE')) p.se = v('pSE');
+      if (!p.fields.Model) return toast('Choose the model'); if (!p.fields.Grade) return toast('Choose Hot, Warm or Cold'); if ($('pSE') && !p.se) return toast('Choose the salesperson'); if (p.note.length < 3) return toast('Write what the person said'); }
+    return once(async () => { const r = await jsonp('proCall', p); await reloadPro(); if (r.enquiry) { await load(); toast('Enquiry ' + r.enquiry.EnqID + ' made' + (r.enquiry.SE ? ' for ' + r.enquiry.SE : ''), 5000); } else toast('Call saved'); PCUR = null; render(); });
+  }
+  if (act === 'proAssign') { const to = v('paTo'); if (!to) return toast('Choose the caller'); return once(async () => { await jsonp('proAssign', {ids: [PCUR], to: [to]}); await reloadPro(); toast('Given to ' + to); render(); }); }
+  if (act === 'savePro') {
+    const row = {Name: v('aName'), Mobile: v('aMob'), Org: v('aOrg'), Designation: v('aDes'), Place: v('aPlace'), CurrentCar: v('aCar'), Notes: v('aNotes')}, cat = v('aCat');
+    if (row.Name.length < 2) return toast('Enter the name'); if (!/^[6-9]\d{9}$/.test(row.Mobile.replace(/\D/g, '').slice(-10))) return toast('Enter a 10-digit mobile number'); if (!cat) return toast('Choose the kind of data');
+    return once(async () => { await jsonp('proAdd', {row, category: cat, caller: v('aCaller')}); await reloadPro(); MODE = ''; TAB = 'calling'; render(); toast('Added to the calling list'); });
+  }
+  if (act === 'doUpload') {
+    const name = v('uName'), cat = v('uCat'), callers = [...document.querySelectorAll('#uCallers input:checked')].map(x => x.value);
+    if (name.length < 2) return toast('Give the list a name'); if (!cat) return toast('Choose the kind of data'); if (!UP || !UP.rows.length) return toast('Choose a file or paste the rows');
+    if (UP.map.Name == null || UP.map.Mobile == null) return toast('The list needs Name and Mobile columns');
+    return once(async () => { let tot = {added: 0, bad: 0, dupList: 0, dupEnq: 0}; const rows = UP.rows;
+      for (let i = 0; i < rows.length; i += 500) { b.textContent = `Uploading ${Math.min(i + 500, rows.length)} of ${rows.length}…`; const r = await post('proUpload', {listName: name, category: cat, callers, rows: rows.slice(i, i + 500)}); Object.keys(tot).forEach(k => tot[k] += r[k] || 0); }
+      b.textContent = 'Upload'; UP = null; await reloadPro(); MODE = ''; TAB = 'calling'; PLIST = name; PSHOW = callers.length ? 'team' : 'due'; render();
+      toast(`${tot.added} contacts added` + (tot.dupEnq ? `, ${tot.dupEnq} skipped (already an open enquiry)` : '') + (tot.dupList ? `, ${tot.dupList} skipped (already in a list)` : '') + (tot.bad ? `, ${tot.bad} without a valid mobile` : ''), 8000); }).finally(() => { b.textContent = 'Upload'; });
+  }
+};
+/* ── Automatic logout, the same in every Planet Toyota app (24 Nov 2026) ──
+   8 am to 8:30 pm: no automatic logout. At 8:30 pm everyone except the Dealer Principal is logged out, and from
+   8:30 pm to 8 am a login lasts only while in use: 15 minutes without a touch logs it out. The portal script checks
+   the same rule, so it holds even when a page is left open. */
+var PT_AUTO = (function () {
+  var NIGHT = 20 * 60 + 30, MORNING = 8 * 60, IDLE = 15 * 60000, last = Date.now();
+  function sess() { try { return JSON.parse(localStorage.getItem('pt_portal') || 'null') || {}; } catch (e) { return {}; } }
+  function exempt(u) { u = u || {}; return /dealer\s*principal|owner/i.test(u.designation || '') || String(u.empId || '').toUpperCase() === 'ADMIN'; }
+  function istMin(ms) { var d = new Date(ms + 5.5 * 3600e3); return d.getUTCHours() * 60 + d.getUTCMinutes(); }
+  function cutoff(at) { var d = new Date(at + 5.5 * 3600e3), day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - 5.5 * 3600e3 + NIGHT * 60000; return istMin(at) < NIGHT ? day : day + 864e5; }
+  function due() {
+    var s = sess(), now = Date.now(), m = istMin(now);
+    if (!s.token || exempt(s.user)) return '';
+    if (s.at && now >= cutoff(s.at)) return 'Logged out at 8:30 pm. Please log in again.';
+    if ((m >= NIGHT || m < MORNING) && now - last > IDLE) return 'Logged out after 15 minutes without use (8:30 pm to 8 am).';
+    return '';
+  }
+  function signOut(msg, portalUrl) {   // ends the portal login on this device, then shows the portal login
+    var s = sess();
+    try { localStorage.removeItem('pt_portal'); if (msg) localStorage.setItem('pt_portal_msg', msg); } catch (e) {}
+    var go = function () { location.href = portalUrl; };
+    if (!s.token || !s.api) return go();
+    var t = setTimeout(go, 4000);
+    fetch(s.api + '?payload=' + encodeURIComponent(JSON.stringify({ action: 'logout', token: s.token })) + '&n=' + Date.now()).catch(function () {}).then(function () { clearTimeout(t); go(); });
+  }
+  ['click', 'keydown', 'touchstart', 'scroll', 'input', 'mousemove'].forEach(function (ev) { document.addEventListener(ev, function () { last = Date.now(); }, { capture: true, passive: true }); });
+  return { due: due, signOut: signOut, touch: function () { last = Date.now(); } };
+})();
+function autoOut(){ const why = PT_AUTO.due(); if (why && U) { U = null; PT_AUTO.signOut(why, PORTAL); } }
+setInterval(autoOut, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) autoOut(); });
+
+/* ---------- start ---------- */
+(async function start(){
+  if (!tok()) { location.replace(PORTAL); return; }
+  try {
+    await load(); $('gate').classList.add('hide'); loadPro(); loadPlan(); if (allSee() || R() === 'TL') loadWk();
+    // opened from the Staff Portal card: …/enquiries/#enq=EQ-2611-0001 opens that enquiry; #calls opens the calling list
+    const m = /[#&]enq=([\w-]+)/.exec(location.hash || ''), c = /[#&]calls/.test(location.hash || '');
+    if (m || c) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (c) { TAB = 'calling'; render(); }
+    if (m) { const e = E(m[1]); if (e) { TAB = e.Status !== 'Open' ? 'closed' : !e.SE ? 'alloc' : e.checkDue && isCre() ? 'check' : e.due ? 'due' : 'open'; if (!tabsFor().some(t => t[0] === TAB)) TAB = 'open'; CUR = e.EnqID; render(); } else toast('Enquiry ' + m[1] + ' is not in your list.'); }
+  }
+  catch (e) { if (/expired|log in/i.test(e.message)) { location.replace(PORTAL); return; } gate('Could not open Enquiries', e.message, true); }
+})();
+</script>
+</body>
+</html>
