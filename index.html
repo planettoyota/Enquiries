@@ -141,6 +141,41 @@ table.rv td{white-space:nowrap}table.rv tr.click{cursor:pointer}table.rv tr.clic
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--graphite);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
 #busy{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);background-size:50% 100%;animation:bz 1s linear infinite;z-index:60}
 @keyframes bz{from{background-position:-50% 0}to{background-position:150% 0}}
+
+/* Talk track: the call script shown at the top while calling (3 Dec 2026) */
+.talk{margin:14px 0 4px;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.talk .th{padding:14px 16px 12px;color:#F4F5F7;background:radial-gradient(120% 120% at 100% 0,rgba(235,10,30,.28),rgba(235,10,30,0) 55%),linear-gradient(160deg,var(--graphite-2),var(--graphite))}
+.talk .th small{display:block;font-size:11px;letter-spacing:.02em;opacity:.7;margin-bottom:2px}
+.talk .th b{display:block;font-size:17px;font-weight:700;line-height:1.3}
+.talk .th span{display:block;font-size:13px;opacity:.82;margin-top:3px}
+.talk ol{list-style:none;margin:0;padding:6px 0 4px}
+.talk li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
+.talk li:first-child{border-top:0}
+.talk li>i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:var(--soft);color:var(--ink);margin-top:1px}
+.talk li h6{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.01em}
+.talk li p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+.talk li p+p{margin-top:6px}
+.talk li q{quotes:none;display:block;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.talk li em{font-style:normal;font-weight:700}
+.talk li.win{background:linear-gradient(90deg,rgba(201,162,39,.12),rgba(201,162,39,0) 70%)}
+.talk li.win>i{background:#C9A227;color:#1A1A1A}
+.talk li.care>i{background:var(--red);color:#fff}
+.talk .tf{padding:10px 16px 14px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.talk .tip{display:block;margin-top:4px;font-size:12.5px;color:var(--mut)}
+/* Quotation viewer inside Enquiries (3 Dec 2026) */
+#qv{position:fixed;inset:0;z-index:60;background:rgba(10,12,16,.55);display:flex;align-items:flex-end;justify-content:center}
+#qv .qs{background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:var(--shadow)}
+#qv .qh{padding:18px 20px 14px;color:#F4F5F7;background:radial-gradient(120% 120% at 100% 0,rgba(235,10,30,.3),rgba(235,10,30,0) 55%),linear-gradient(160deg,var(--graphite-2),var(--graphite))}
+#qv .qh small{opacity:.7;font-size:12px;display:block}#qv .qh b{display:block;font-size:19px;margin:2px 0}#qv .qh span{font-size:13px;opacity:.85}
+#qv .qb{padding:14px 20px}
+#qv .qg{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:14px;margin-bottom:14px}#qv .qg div span{display:block;font-size:11.5px;color:var(--mut)}
+#qv table{width:100%;border-collapse:collapse;font-size:14px}#qv td{padding:7px 0;border-bottom:1px solid var(--line)}#qv td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#qv tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700;font-size:16px;padding-top:10px}
+#qv tr.minus td:last-child{color:var(--ok, #1f7a45)}
+#qv .qn{font-size:13px;color:var(--mut);margin-top:12px}
+#qv .qa{display:flex;gap:8px;padding:12px 20px 18px;position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line)}#qv .qa .btn{flex:1}
+@media (min-width:700px){#qv{align-items:center}#qv .qs{border-radius:18px}}
+@media print{body.qvopen>*:not(#qv){display:none!important}body.qvopen #qv{position:static;background:none;display:block}body.qvopen #qv .qs{max-height:none;box-shadow:none;border-radius:0;max-width:none}body.qvopen #qv .qa{display:none}}
 @media (prefers-reduced-motion:reduce){#busy{animation:none;background:var(--red)}}
 #gate{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}
 #gate b{font-size:19px}#gate p{color:var(--mut);max-width:320px;margin:8px 0 20px}
@@ -206,7 +241,7 @@ const API = 'https://script.google.com/macros/s/AKfycbzXfD9Cc88ABMVRNXUP71AwsPGG
 const PORTAL = 'https://planettoyota.github.io/main/';
 const QMS = 'https://planettoyota.github.io/planet-toyota-qms/';
 const XLSX_JS = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';   // loaded only when an Excel file is uploaded
-const APP_VERSION = '2 Dec 2026 (2)';
+const APP_VERSION = '3 Dec 2026 (3)';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -272,7 +307,9 @@ const sortDue = (a, b) => (a.NextAt || '9') < (b.NextAt || '9') ? -1 : (a.NextAt
 const scope = () => DB.enquiries.filter(e => (!WHO || e.SE === WHO) && (!Q || (e.Customer + ' ' + e.Mobile + ' ' + e.EnqID + ' ' + e.CtdmsNo + ' ' + e.LeadID + ' ' + e.Model).toLowerCase().includes(Q.toLowerCase())));
 const suggestGrade = by => { if (!by) return ''; const n = days(today(), by); return n <= ((L().grades || {}).Hot || {days: 15}).days ? 'Hot' : n <= ((L().grades || {}).Warm || {days: 30}).days ? 'Warm' : 'Cold'; };
 const attention = e => e.Status === 'Open' && ((e.flags || []).some(f => f !== 'ctdms') || e.late > 0);
-const opt = (list, val, ph) => (ph != null ? `<option value="">${esc(ph)}</option>` : '') + list.map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('');
+// a salesperson who has no Enquiries login yet is marked in the lists, so the admin can give the access (3 Dec 2026)
+const noLogin = n => ((DB && DB.noLogin) || (WK && WK.noLogin) || []).includes(n);
+const opt = (list, val, ph) => (ph != null ? `<option value="">${esc(ph)}</option>` : '') + list.map(o => `<option value="${esc(o)}"${o === val ? ' selected' : ''}>${esc(o)}${noLogin(o) ? ' · no Enquiries login' : ''}</option>`).join('');
 const f = (label, inner, cls) => `<label class="f${cls ? ' ' + cls : ''}">${label}${inner}</label>`;
 const v = id => (($(id) || {}).value || '').trim();
 
@@ -321,9 +358,29 @@ function quotesHtml(e){
   const L = quotesOf(e); if (!L.length) return '';
   return `<div class="quotes"><b>Quotations given · ${L.length}</b>${L.map((q, i) => `<div class="qrow"><div><span class="qno">${esc(q.no || 'No number')}</span>${i === 0 ? ' <span class="chip ok">Latest</span>' : ''}
     <small>${esc([q.variant || q.model, q.amt ? inr(q.amt) : '', q.at ? fd(String(q.at).slice(0, 10)) : '', q.by].filter(Boolean).join(' · '))}</small></div>
-    ${q.no ? `<a class="btn sm" href="${esc(quoteUrl(q.no))}" target="_blank" rel="noopener">View / download</a>` : ''}</div>`).join('')}</div>`;
+    ${q.no ? `<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm" data-act="viewQuote" data-no="${esc(q.no)}">View / download</button>${isCre() ? '' : `<a class="btn sm" href="${esc(quoteUrl(q.no))}" target="_blank" rel="noopener">Open in QMS</a>`}</span>` : ''}</div>`).join('')}</div>`;
 }
 
+/* ---------- the quotation itself, opened inside Enquiries (3 Dec 2026): no QMS login needed ---------- */
+function viewQuote(no){
+  run(async () => {
+    const q = (await jsonp('enqQuoteView', {no})).quote, n = k => Number(String(q[k] == null ? '' : q[k]).replace(/[^0-9.-]/g, '')) || 0;
+    const rows = [['Ex-showroom price', 'Ex-Showroom'], ['Accessories (TGA)', 'TGA'], ['T-Gloss', 'Tgloss'], ['T-Smile', 'Tsmile'], ['Extended warranty' + (q['EW Duration'] ? ' (' + q['EW Duration'] + ')' : ''), 'EW Price'],
+      ['EPC', 'EPC'], ['TCS', 'TCS'], ['HSRP garnish', 'HSRP Garnish'], ['FASTag', 'FASTag'], ['Insurance' + (q['Insurance Type'] ? ' (' + q['Insurance Type'] + ')' : ''), 'Insurance'], ['RTO / registration', 'RTO / Temp Regn'], ['Other charges', 'Other Charges']]
+      .filter(([, k]) => n(k)).map(([t, k]) => `<tr><td>${esc(t)}</td><td>${inr(n(k))}</td></tr>`).join('');
+    const disc = n('Discount');
+    document.body.insertAdjacentHTML('beforeend', `<div id="qv" role="dialog" aria-label="Quotation ${esc(no)}"><div class="qs">
+      <div class="qh"><small>Planet Toyota, Narnaul · Quotation</small><b>${esc(q['Quote ID'] || no)}</b><span>${esc(fd(String(q.Date || '').slice(0, 10)))}${q.Executive ? ' · by ' + esc(q.Executive) : ''}</span></div>
+      <div class="qb"><div class="qg">
+        <div><span>Customer</span><b>${esc(q['Customer Name'] || '')}</b></div><div><span>Mobile / city</span><b>${esc([q.Phone, q.City].filter(Boolean).join(' · '))}</b></div>
+        <div><span>Vehicle</span><b>Toyota ${esc([q.Model, q.Variant].filter(Boolean).join(' '))}</b></div><div><span>Fuel · colour</span><b>${esc([q['Fuel Type'], q.Colour].filter(Boolean).join(' · ') || '–')}</b></div>
+        <div><span>Registration</span><b>${esc([q['Reg. Type'], q['Customer State']].filter(Boolean).join(' · ') || '–')}</b></div><div><span>Finance</span><b>${esc(q.Hypothecation || '–')}</b></div></div>
+        <table>${rows}${disc ? `<tr class="minus"><td>Discount</td><td>− ${inr(Math.abs(disc))}</td></tr>` : ''}<tr class="tot"><td>On-road price</td><td>${inr(n('On-Road Price'))}</td></tr></table>
+        ${q.Notes ? `<p class="qn">${esc(q.Notes)}</p>` : ''}${q.Status ? `<p class="qn">Status in QMS: ${esc(q.Status)}${q['Status Date'] ? ' · ' + esc(fd(String(q['Status Date']).slice(0, 10))) : ''}</p>` : ''}</div>
+      <div class="qa"><button class="btn" data-act="qvClose">Close</button><button class="btn pri" data-act="qvPrint">Print / save PDF</button></div></div></div>`);
+    document.body.classList.add('qvopen');
+  });
+}
 /* ---------- enquiry lists ---------- */
 // the last thing done and what the customer said, so the salesperson sees it before calling
 const lastLine = e => e.LastAt ? `<div class="last"><b>${esc(e.LastOutcome || 'Last')}</b> · ${esc(fd(e.LastAt))}${e.LastNote ? ' — ' + esc(e.LastNote) : ''}</div>` : '';
@@ -494,6 +551,9 @@ function fuForm(e){
 }
 // brochure link for a model: the most specific name in the list that matches (e.g. "Fortuner Legender" before "Fortuner")
 const normM = m => String(m || '').toLowerCase().replace(/toyota/g, '').replace(/[^a-z0-9]/g, '');
+// The customer gets a short Planet Toyota link (it opens the brochure), not the long PDF address (3 Dec 2026).
+const BROCHURE_PAGE = 'https://planettoyota.github.io/main/b.html';
+const brochureLink = model => BROCHURE_PAGE + '?' + encodeURIComponent(String(model || '').trim().replace(/\s+/g, '-'));
 function brochureFor(model){
   const m = normM(model), B = L().brochures || {}; if (!m || m === 'notdecided') return '';
   const keys = Object.keys(B).filter(k => normM(k));
@@ -513,10 +573,46 @@ function mustHtml(e){
     ${box('CRE check', e.CheckAt ? (e.CheckFlag === 'Yes' ? false : e.CheckCalled === 'Not reachable' ? null : true) : null, e.CheckAt ? (e.CheckCalled === 'Not reachable' ? 'Customer not reachable' : e.CheckFlag === 'Yes' ? 'Needs action' : 'OK · ' + e.CheckRating + '/5') : e.checkDue ? 'Due' : 'Not yet')}
   </div>`;
 }
+/* ---------- Talk tracks: the script on screen while the CRE is on the call (3 Dec 2026) ---------- */
+function talk(head, steps, foot){
+  return `<section class="talk" aria-label="Call script"><div class="th"><small>${head.kicker}</small><b>${head.title}</b>${head.sub ? `<span>${head.sub}</span>` : ''}</div>
+    <ol>${steps.map((x, i) => `<li class="${x.c || ''}"><i>${i + 1}</i><div><h6>${x.h}</h6>${x.say.map(t => `<q>${t}</q>`).join('')}${x.tip ? `<span class="tip">${x.tip}</span>` : ''}</div></li>`).join('')}</ol>
+    ${foot ? `<div class="tf">${foot}</div>` : ''}</section>`;
+}
+const firstName = n => String(n || '').trim().split(/\s+/)[0] || '';
+// No home test drive for any model. Land Cruiser, Camry, Vellfire, Fortuner (and Legender): no test drive offer at all, only a
+// showroom visit or a home visit; the rest: test drive at the showroom or a home visit by the salesperson (3 Dec 2026)
+const HOME_TD = /land\s*cruiser|\blc\s*300\b|camry|vellfire|fortuner|legender/i;
+const homeTd = e => HOME_TD.test(String(e.Model || '') + ' ' + String(e.Variant || ''));
+function creTalk(e){
+  const c = `<em>${esc(e.Customer)} जी</em>`, se = esc(e.SE || 'हमारे सेल्स एक्सपर्ट'), car = `<em>Toyota ${esc(String(e.Model || e.Variant || '').replace(/^toyota\s+/i, ''))}</em>`, me = esc(firstName(U.name));
+  return talk({kicker: 'CRE check call · enquiry of ' + esc(fd(String(e.CreatedAt || '').slice(0, 10))), title: 'एक आत्मीय, भरोसे भरी बातचीत', sub: 'धीरे, मुस्कुराकर बोलें। ग्राहक की बात पूरी सुनें, बीच में न टोकें।'}, [
+    {h: 'स्वागत (Greeting)', say: [`नमस्ते ${c}, मैं ${me}, Planet Toyota नारनौल से बात कर रही हूँ। क्या अभी दो मिनट बात हो सकती है?`],
+      tip: 'व्यस्त हों तो: “कोई बात नहीं जी, आपको कब फ़ोन करूँ?” और समय लिखकर “Call back” चुनें।'},
+    {h: 'धन्यवाद और कॉल का कारण', say: [`आपने ${car} के लिए हमें चुना, इसके लिए दिल से धन्यवाद। मैं बस यह पक्का करना चाहती हूँ कि आपको हमारी तरफ़ से सबसे अच्छी जानकारी और सेवा मिल रही है।`]},
+    {h: 'जाँच (नीचे फ़ॉर्म में भरें)', say: [`क्या ${se} जी ने आपसे बात की और आपकी ज़रूरत समझी?`, `क्या उन्होंने आपको टेस्ट ड्राइव के लिए बुलाया, या घर पर आकर दिखाने की बात की?`, `उनकी सेवा को आप 1 से 5 में कितने अंक देंगे?`]},
+    {h: 'रुचि बढ़ाएँ (Interest builder)', c: 'win', say: [homeTd(e)
+        ? `${car} को एक बार क़रीब से देखने का अनुभव ही अलग है। आप जब चाहें <em>शोरूम पर पधारें</em>, या ${se} जी <em>आपके घर आकर</em> गाड़ी की पूरी जानकारी दे सकते हैं — आपके लिए कौन-सा दिन और समय ठीक रहेगा?`
+        : `${car} की असली ख़ूबी चलाकर ही पता चलती है। आप कभी भी <em>शोरूम पर टेस्ट ड्राइव</em> के लिए पधारें — आपके लिए कौन-सा दिन और समय ठीक रहेगा? चाहें तो ${se} जी <em>आपके घर आकर</em> गाड़ी की पूरी जानकारी भी दे सकते हैं।`,
+      `इस महीने के जो भी ऑफ़र, एक्सचेंज बोनस और आसान फ़ाइनेंस विकल्प हैं, ${se} जी आपको पूरी जानकारी दे देंगे। पुरानी गाड़ी हो तो उसका <em>मुफ़्त मूल्यांकन</em> भी हो जाएगा।`],
+      tip: homeTd(e) ? 'इस मॉडल के लिए टेस्ट ड्राइव की बात न करें — केवल शोरूम विज़िट या सेल्सपर्सन की घर-मुलाक़ात। ग्राहक जो चुने, उसका दिन नोट में लिखें।' : 'घर पर टेस्ट ड्राइव नहीं — शोरूम पर टेस्ट ड्राइव या सेल्सपर्सन की घर-मुलाक़ात। ग्राहक जो चुने, उसका दिन नोट में लिखें — सेल्सपर्सन को तुरंत दिखेगा।'},
+    {h: 'अगर ग्राहक नाख़ुश हो', c: 'care', say: [`मुझे सच में खेद है ${c}। मैं अभी यह बात अपने सेल्स मैनेजर तक पहुँचा रही हूँ — आज ही आपको उनका फ़ोन आएगा।`], tip: 'रेटिंग 1–2 या शिकायत हो तो नोट में साफ़ लिखें; यह मैनेजर को “Needs action” में दिखेगा।'},
+    {h: 'समापन', say: [`आपके क़ीमती समय के लिए धन्यवाद ${c}। Planet Toyota परिवार में आपका स्वागत है — कोई भी सवाल हो तो इसी नंबर पर बेझिझक फ़ोन कीजिए।`]}
+  ], 'कॉल के बाद नीचे “CRE check call” के जवाब भरकर Save करें।');
+}
+function lostTalk(e){
+  const c = `<em>${esc(e.Customer)} जी</em>`, car = `<em>Toyota ${esc(e.Model || '')}</em>`, me = esc(firstName(U.name));
+  return talk({kicker: 'CRE lost check · marked lost by ' + esc(e.LostBy || ''), title: 'ग्राहक को वापस जोड़ने का एक मौक़ा', sub: 'बताई गई वजह: ' + esc(e.LostReason || '–') + (e.LostNote ? ' · ' + esc(e.LostNote) : '')}, [
+    {h: 'स्वागत', say: [`नमस्ते ${c}, मैं ${me}, Planet Toyota नारनौल से। क्या एक मिनट बात हो सकती है?`]},
+    {h: 'सच्ची वजह जानें', say: [`आपने ${car} के बारे में हमसे बात की थी। हमें बताया गया कि आपने अभी गाड़ी नहीं ली — क्या मैं जान सकती हूँ कि असल वजह क्या रही? आपकी बात से हम अपनी सेवा बेहतर करते हैं।`], tip: 'ग्राहक की असली वजह नोट में लिखें — यह सेल्सपर्सन की बताई वजह से अलग भी हो सकती है।'},
+    {h: 'वापसी का रास्ता', c: 'win', say: [`अगर कीमत, फ़ाइनेंस, एक्सचेंज या डिलीवरी की कोई बात है, तो हमारे सेल्स मैनेजर ख़ुद आपसे बात करके सबसे अच्छा समाधान देना चाहेंगे। क्या मैं उनसे आपको आज फ़ोन करवा दूँ?`]},
+    {h: 'अगर गाड़ी ले चुके हों', say: [`बधाई हो! आगे कभी सर्विस, इंश्योरेंस या परिवार में किसी के लिए नई गाड़ी की ज़रूरत हो, तो Planet Toyota को ज़रूर याद कीजिए।`]},
+    {h: 'समापन', say: [`आपके समय के लिए बहुत धन्यवाद ${c}।`]}
+  ], 'कॉल के बाद नीचे “CRE lost check” भरकर Save करें।');
+}
 function checkForm(e){
   const yn = (id, q, opts) => `<div class="qa"><span>${q}</span><div class="seg wrapit" id="${id}">${opts.map(o => `<button type="button" data-a="${o}">${o}</button>`).join('')}</div></div>`;
   return `<div class="form" id="ck"><h4>CRE check call</h4>
-    <div class="script">नमस्ते ${esc(e.Customer)} जी, मैं Planet Toyota नारनौल से बोल रही हूँ। आपने ${esc(e.Model)} के बारे में पूछा था — क्या हमारे ${esc(e.SE)} जी ने आपसे बात की? क्या उन्होंने शोरूम पर आकर टेस्ट ड्राइव लेने के लिए बुलाया? क्या वे आपसे मिलने घर आए या आने के लिए पूछा?</div>
     ${yn('ckReach', 'Did the customer pick up?', ['Yes', 'No'])}
     <div id="ckQs" class="hide">
       ${yn('ckCalled', 'Did ' + esc(e.SE) + ' call the customer?', ['Yes', 'No'])}
@@ -547,7 +643,8 @@ function detailHtml(){
   let h = `<button class="back" data-act="back">← Back</button><div class="card"><div class="who"><h2>${esc(e.Customer)}</h2>
     <div class="v">${esc([e.Variant || e.Model, e.Place].filter(Boolean).join(' · '))}</div>
     <div class="w" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${gradeChip(e.Status === 'Open' ? e.Grade : '')}${dueChip(e)}<span class="chip">${esc(e.EnqID)}</span>${e.CtdmsNo ? `<span class="chip ok">CTDMS ${esc(e.CtdmsNo)}</span>` : '<span class="chip warn">No CTDMS no.</span>'}${e.LeadID ? `<span class="chip">Lead ${esc(e.LeadID)}</span>` : ''}</div></div>
-    <div class="dial"><a class="btn call" href="tel:+91${esc(e.Mobile)}">Call ${esc(e.Mobile)}</a><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>${brochureFor(e.Model) ? `<a class="btn" href="${esc('https://wa.me/91' + e.Mobile + '?text=' + encodeURIComponent(`Namaste ${e.Customer} ji, greetings from Planet Toyota, Narnaul. Here is the latest brochure of the Toyota ${e.Model}:\n${brochureFor(e.Model)}\n\nFor a test drive at our showroom or any question, call me on this number. - ${U.name}`))}" target="_blank" rel="noopener" data-sent="Brochure">Brochure</a>` : ''}${isCre() ? '' : `<a class="btn" href="${esc(QMS + '#enq=' + encodeURIComponent(JSON.stringify({id: e.EnqID, name: e.Customer, mobile: e.Mobile, city: e.Place || '', model: e.Model === 'Not decided' ? '' : e.Model || '', variant: e.Variant || ''})))}" target="_blank" rel="noopener">Quotation</a>`}</div>
+    <div class="dial"><a class="btn call" href="tel:+91${esc(e.Mobile)}">Call ${esc(e.Mobile)}</a><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>${brochureFor(e.Model) ? `<a class="btn" href="${esc('https://wa.me/91' + e.Mobile + '?text=' + encodeURIComponent(`Namaste ${e.Customer} ji, greetings from Planet Toyota, Narnaul. 📘 *Click here for the brochure of the Toyota ${e.Model}:*\n${brochureLink(e.Model)}\n\nFor a test drive at our showroom or any question, call me on this number. - ${U.name}`))}" target="_blank" rel="noopener" data-sent="Brochure">Brochure</a>` : ''}${isCre() ? '' : `<a class="btn" href="${esc(QMS + '#enq=' + encodeURIComponent(JSON.stringify({id: e.EnqID, name: e.Customer, mobile: e.Mobile, city: e.Place || '', model: e.Model === 'Not decided' ? '' : e.Model || '', variant: e.Variant || ''})))}" target="_blank" rel="noopener">Quotation</a>`}</div>
+    ${e.checkDue && allSee() ? creTalk(e) : e.lostCheckDue && allSee() ? lostTalk(e) : ''}
     ${e.AltMobile ? `<p class="hint" style="margin-top:8px">Second mobile: <a href="tel:+91${esc(e.AltMobile)}">${esc(e.AltMobile)}</a></p>` : ''}
     ${mustHtml(e)}
     <div class="stages" aria-hidden="true">${st.map((s, i) => `<i class="${i <= si ? 'on' : ''}"></i>`).join('')}</div><p class="hint">Stage: <b>${esc(e.Stage)}</b>${e.Stage !== 'Booked' ? ' · next: ' + esc(st[si + 1] || '') : ''}</p>
@@ -599,7 +696,7 @@ function needsForm(e){
 function lostCheckForm(e){
   const yn = (id, q, opts) => `<div class="qa"><span>${q}</span><div class="seg wrapit" id="${id}">${opts.map(o => `<button type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
   return `<div class="form" id="lc" style="margin-top:14px"><h4>CRE lost check</h4>
-    <div class="script">नमस्ते ${esc(e.Customer)} जी, Planet Toyota नारनौल से बोल रही हूँ। हमें पता चला कि आपने ${esc(e.Model)} नहीं ली — क्या वजह रही? (${esc(e.LostReason)}${e.LostNote ? ': ' + esc(e.LostNote) : ''})</div>
+    
     ${yn('lcReach', 'Did the customer pick up?', ['Yes', 'No'])}<div id="lcQs" class="hide">${yn('lcRes', 'What did the customer say?', L().lostCheck || [])}
     ${f('Note <span class="subtle">(the real reason, or what would bring them back)</span>', '<textarea id="lcNote"></textarea>')}</div>
     <button class="btn pri" data-act="saveLostCheck" style="width:100%">Save lost check</button></div>`;
@@ -1127,6 +1224,14 @@ $('detail').oninput = e => {
     else box.innerHTML = ''; return; }
   if (e.target.id === 'ePaste') { const t = e.target.value; UP = t.trim() ? Object.assign(mapRows(parseCSV(t), EHEAD), {enq: 1}) : null; $('ePrev').innerHTML = UP ? eSummary() : 'No rows read yet.'; return; }
   if (e.target.id === 'uPaste') { const t = e.target.value; UP = t.trim() ? mapRows(parseCSV(t)) : null; $('uPrev').innerHTML = UP ? upSummary() : 'No rows read yet.'; } };
+// quotation viewer: open from an enquiry, close / print from the pop-up (3 Dec 2026)
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="viewQuote"],[data-act="qvPrint"],[data-act="qvClose"]'); if (!b) return;
+  e.stopPropagation();
+  if (b.dataset.act === 'viewQuote') viewQuote(b.dataset.no);
+  else if (b.dataset.act === 'qvPrint') window.print();
+  else { const q = $('qv'); if (q) q.remove(); document.body.classList.remove('qvopen'); }
+}, true);
 $('detail').onclick = e => {
   const sg = e.target.closest('.seg button'); if (sg) { const p = sg.parentElement; p.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === sg)); if (p.id === 'ckReach') $('ckQs').classList.toggle('hide', sg.dataset.a !== 'Yes'); if (p.id === 'lcReach') $('lcQs').classList.toggle('hide', sg.dataset.a !== 'Yes'); return; }
   const oe = e.target.closest('[data-open-enq]'); if (oe && TAB === 'review') { openEnq(oe.dataset.openEnq); return; }
