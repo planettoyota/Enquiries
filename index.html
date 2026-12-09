@@ -129,6 +129,10 @@ details.log summary{cursor:pointer;font-weight:700;margin-top:18px}
 .kpi span{display:block;font-size:12px;color:var(--mut);font-weight:600}
 .kpi b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 .kpi small{color:var(--mut);font-size:12px}
+.gw{padding:16px 18px;margin-bottom:14px}.gw .gh{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.gw .gh b{font-size:15px}.gw h4{margin:14px 0 6px;font-size:13px;color:var(--mut)}
+.gsplit{display:flex;gap:10px;flex-wrap:wrap}.gsplit>div{flex:1 1 90px;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--mut)}.gsplit b{display:block;font-size:22px;color:var(--ink)}
+.gref{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding:10px 0}.gform{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gform input,.gform select{flex:1 1 120px;min-height:40px}
+.gset p{margin:8px 0;font-size:13px}.gset code{font-size:12px;word-break:break-all;background:var(--soft);padding:1px 4px;border-radius:4px}#vNo::placeholder{text-transform:none}.lnk{border:0;background:none;color:var(--red);font-weight:700;padding:0;cursor:pointer;font:inherit}
 table.t{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 table.t td,table.t th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
 table.t th{font-size:12px;color:var(--mut);font-weight:700}
@@ -317,8 +321,8 @@ const v = id => (($(id) || {}).value || '').trim();
 /* ---------- tabs ---------- */
 function tabsFor(){
   if (isCaller()) return [['calling', 'My calling list']];
-  if (isCre()) return [['register', 'Register'], ['alloc', 'To allocate'], ['check', 'Check calls'], ['lostcheck', 'Lost checks'], ['ctdms', 'CTDMS pending'], ['open', 'All open'], ['calling', 'Calling'], ['closed', 'Closed']];
-  if (mgr()) return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['open', 'All open'], ['alloc', 'To allocate'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['people', 'People'], ['closed', 'Closed'], ['ctdms', 'CTDMS pending'], ['review', 'Review & TKM'], ['report', 'Month report']];
+  if (isCre()) return [['register', 'Register'], ['alloc', 'To allocate'], ['check', 'Check calls'], ['lostcheck', 'Lost checks'], ['ctdms', 'CTDMS pending'], ['open', 'All open'], ['calling', 'Calling'], ['closed', 'Closed'], ['grow', 'Referrals & greetings']];
+  if (mgr()) return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['open', 'All open'], ['alloc', 'To allocate'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['people', 'People'], ['closed', 'Closed'], ['ctdms', 'CTDMS pending'], ['review', 'Review & TKM'], ['report', 'Month report'], ['grow', 'Referrals & leads']];
   if (R() === 'TL') return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['soon', 'Coming up'], ['open', 'All open'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['closed', 'Closed'], ['ctdms', 'CTDMS pending'], ['review', 'Review & TKM'], ['report', 'Month report']];
   return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Walk-ins'], ['soon', 'Coming up'], ['open', 'All open'], ['ctdms', 'CTDMS pending'], ['calling', 'Calling'], ['closed', 'Closed']];
 }
@@ -402,6 +406,7 @@ function filterBar(){
 function listHtml(){
   if (TAB === 'report') return reportHtml();
   if (TAB === 'review') return reviewHtml();
+  if (TAB === 'grow') return growHtml();
   if (TAB === 'ctdms') return ctdmsList();
   if (TAB === 'calling') return callingList();
   if (TAB === 'people') return peopleList();
@@ -649,6 +654,7 @@ function detailHtml(){
     <div class="v">${esc([e.Variant || e.Model, e.Place].filter(Boolean).join(' · '))}</div>
     <div class="w" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${gradeChip(e.Status === 'Open' ? e.Grade : '')}${dueChip(e)}<span class="chip">${esc(e.EnqID)}</span>${e.CtdmsNo ? `<span class="chip ok">CTDMS ${esc(e.CtdmsNo)}</span>` : '<span class="chip warn">No CTDMS no.</span>'}${e.LeadID ? `<span class="chip">Lead ${esc(e.LeadID)}</span>` : ''}</div></div>
     <div class="dial"><a class="btn call" href="tel:+91${esc(e.Mobile)}">Call ${esc(e.Mobile)}</a><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>${brochureFor(e.Model) ? `<a class="btn" href="${esc('https://wa.me/91' + e.Mobile + '?text=' + encodeURIComponent(`Namaste ${e.Customer} ji, greetings from Planet Toyota, Narnaul. 📘 *Click here for the brochure of the Toyota ${e.Model}:*\n${brochureLink(e.Model)}\n\nFor a test drive at our showroom or any question, call me on this number. - ${U.name}`))}" target="_blank" rel="noopener" data-sent="Brochure">Brochure</a>` : ''}${isCre() ? '' : `<a class="btn" href="${esc(QMS + '#enq=' + encodeURIComponent(JSON.stringify({id: e.EnqID, name: e.Customer, mobile: e.Mobile, city: e.Place || '', model: e.Model === 'Not decided' ? '' : e.Model || '', variant: e.Variant || ''})))}" target="_blank" rel="noopener">Quotation</a>`}</div>
+    ${billBtn(e)}
     ${e.checkDue && allSee() ? creTalk(e) : e.lostCheckDue && allSee() ? lostTalk(e) : ''}
     ${e.AltMobile ? `<p class="hint" style="margin-top:8px">Second mobile: <a href="tel:+91${esc(e.AltMobile)}">${esc(e.AltMobile)}</a></p>` : ''}
     ${mustHtml(e)}
@@ -1144,12 +1150,12 @@ function render(){
   header();
   $('list').innerHTML = listHtml();
   $('detail').innerHTML = detailHtml();
-  const d = $('detail'), any = !!(MODE || (TAB === 'calling' ? PCUR : TAB === 'people' ? LEAVER : TAB === 'review' ? DRILL : ['register', 'plan', 'ctdms'].includes(TAB) ? false : CUR && E(CUR)));
+  const d = $('detail'), any = !!(MODE || (TAB === 'calling' ? PCUR : TAB === 'people' ? LEAVER : TAB === 'review' ? DRILL : ['register', 'plan', 'ctdms', 'grow'].includes(TAB) ? false : CUR && E(CUR)));
   d.classList.toggle('open', any);
-  const wide = (TAB === 'report' || (TAB === 'review' && !DRILL)) && !MODE;   // the review uses the full width until a number is opened
+  const wide = (TAB === 'report' || TAB === 'grow' || (TAB === 'review' && !DRILL)) && !MODE;   // the review uses the full width until a number is opened
   $('wrap').classList.toggle('two', !wide);
   d.classList.toggle('hide', wide);
-  if (CUR && !HIST[CUR] && !MODE && !['calling', 'people', 'report', 'register', 'plan', 'review', 'ctdms'].includes(TAB)) loadHist(CUR);
+  if (CUR && !HIST[CUR] && !MODE && !['calling', 'people', 'report', 'register', 'plan', 'review', 'ctdms', 'grow'].includes(TAB)) loadHist(CUR);
 }
 const histBusy = {};
 function loadHist(id){ if (histBusy[id]) return; histBusy[id] = 1; jsonp('enqGet', {id}).then(r => { HIST[id] = r; if (CUR === id && !MODE) { const a = $('histBox'), b = $('pastBox'); if (a) a.innerHTML = histHtml(r); if (b) b.innerHTML = pastHtml(r); } }).catch(e => toast(e.message, 5000)).finally(() => { delete histBusy[id]; }); }
@@ -1158,13 +1164,85 @@ function loadPro(){ if (proBusy) return; proBusy = true; jsonp('proList').then(r
 async function load(){ const r = await jsonp('enqList'); U = r.user; DB = r; REP = null; render(); }
 async function reloadPro(){ PRO = await jsonp('proList'); }
 
+/* ---------- Referrals, greetings and ad leads (10 Dec 2026): owner, Sales Manager and CRE ---------- */
+let GROW = null, growBusy = false;
+function loadGrow(force){
+  if (growBusy || (GROW && !force)) return; growBusy = true;
+  Promise.all([jsonp('greetList'), jsonp('refList'), mgr() ? jsonp('leadSetup') : Promise.resolve(null)])
+    .then(([g, r, l]) => { GROW = {g, r, l}; if (TAB === 'grow') render(); }).catch(e => toast(e.message, 6000)).finally(() => { growBusy = false; });
+}
+const rs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+function greetMsg(g){
+  return g.Kind === 'Birthday' ? `Dear ${g.Customer || 'Customer'} ji, the Planet Toyota family wishes you a very happy birthday! 🎂 May the year ahead bring you joy and many happy drives. – Planet Toyota, Narnaul`
+    : `Dear ${g.Customer || 'Customer'} ji, happy ${g.Years ? g.Years + (g.Years == 1 ? 'st' : g.Years == 2 ? 'nd' : g.Years == 3 ? 'rd' : 'th') + ' ' : ''}anniversary with your Toyota ${g.Model || ''}! 🚗 Thank you for choosing Planet Toyota. We are always here for your car. – Planet Toyota, Narnaul`;
+}
+function growHtml(){
+  if (!GROW) { loadGrow(); return '<div class="empty">Loading…</div>'; }
+  const {g, r, l} = GROW, td = today();
+  const gToday = g.list.filter(x => x.Day === td), gLeft = gToday.filter(x => x.Status === 'To send' || x.Status === 'Failed');
+  let h = `<div class="toolbar" style="margin:0 0 10px"><button class="btn sm" data-act="growRef">Refresh</button></div>`;
+  // greetings
+  h += `<div class="card gw"><div class="gh"><b>Birthdays and purchase anniversaries today</b><span class="hint">${g.auto ? 'Sent automatically on WhatsApp at 9 am' : 'Automatic WhatsApp starts once the two templates are approved. Until then, send them from here.'}</span></div>`;
+  h += gToday.length ? `<table class="t"><tr><th>Customer</th><th>For</th><th>Status</th><th></th></tr>${gToday.map(x => `<tr><td><b>${esc(x.Customer || '—')}</b><div class="mini">${esc(x.Mobile)}${x.Model ? ' · ' + esc(x.Model) : ''}</div></td>
+      <td>${x.Kind === 'Birthday' ? 'Birthday 🎂' : esc(x.Years) + ' year' + (x.Years == 1 ? '' : 's') + ' with the car'}</td>
+      <td><span class="chip ${/Sent/.test(x.Status) ? 'ok' : x.Status === 'Failed' ? 'bad' : 'warn'}">${esc(x.Status)}</span></td>
+      <td class="n">${/Sent/.test(x.Status) ? '' : `<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.Mobile)}?text=${encodeURIComponent(greetMsg(x))}">WhatsApp</a> <button class="btn sm" data-act="greetDone" data-kind="${esc(x.Kind)}" data-mob="${esc(x.Mobile)}" data-day="${esc(x.Day)}">Sent</button>`}</td></tr>`).join('')}</table>`
+    : '<p class="hint" style="margin:8px 0 0">No birthday or purchase anniversary today.</p>';
+  if (gLeft.length) h += `<p class="hint" style="margin:8px 0 0">${gLeft.length} still to send.</p>`;
+  h += '</div>';
+  // referrals
+  const due = r.refs.filter(x => !x.VoucherNo), out = r.refs.filter(x => x.VoucherNo && !x.UsedAt), used = r.refs.filter(x => x.UsedAt);
+  h += `<div class="card gw"><div class="gh"><b>Referral vouchers</b><span class="hint">When a referred customer takes delivery, the person who referred them gets a service or accessories voucher.</span></div>`;
+  h += `<div class="gsplit"><div><b>${due.length}</b>to issue</div><div><b>${out.length}</b>issued, not used</div><div><b>${used.length}</b>used</div></div>`;
+  if (due.length) h += `<h4>To issue</h4>` + due.map(x => `<div class="gref"><div><b>${esc(x.RefName || 'Referrer')}</b> ${x.RefIsCustomer === 'Yes' ? '<span class="chip ok">our customer</span>' : ''}<div class="mini">${x.RefMobile ? esc(x.RefMobile) : '<span style="color:var(--bad)">mobile missing</span>'} · referred <b>${esc(x.Buyer)}</b> (${esc(x.Model)}, delivered ${esc(fd(x.DeliveredAt))}, ${esc(x.SE)})</div></div>
+      ${r.canIssue ? `<div class="gform">${x.RefMobile ? '' : `<input data-f="mob" placeholder="Referrer mobile" inputmode="numeric" maxlength="10">`}<select data-f="kind">${r.kinds.map(k => `<option>${esc(k)}</option>`).join('')}</select><input data-f="val" inputmode="numeric" placeholder="Value ₹"><select data-f="days"><option value="90">Valid 3 months</option><option value="180" selected>Valid 6 months</option><option value="365">Valid 1 year</option></select><label class="mini"><input type="checkbox" data-f="send" checked> Send on WhatsApp</label><button class="btn sm pri" data-act="refIssue" data-id="${esc(x.RefID)}">Issue voucher</button></div>` : '<span class="chip warn">waiting for the Sales Manager</span>'}</div>`).join('');
+  h += `<h4>Use a voucher</h4><div class="filter"><input id="vNo" placeholder="Voucher no., e.g. RV-2612-001" style="text-transform:uppercase"><input id="vNote" placeholder="Where used (service / accessories bill no.)"><button class="btn sm" data-act="refUse">Mark used</button></div>`;
+  if (out.length) h += `<h4>Issued, not used</h4><table class="t"><tr><th>Voucher</th><th>For</th><th class="n">Value</th><th>Valid till</th></tr>${out.map(x => `<tr><td><b>${esc(x.VoucherNo)}</b><div class="mini">${esc(x.VoucherKind)}${x.SentAt ? ' · sent' : ' · <span style="color:var(--bad)">not sent</span>'}</div></td><td>${esc(x.RefName)}<div class="mini">${esc(x.RefMobile)} · for ${esc(x.Buyer)}</div></td><td class="n">${rs(x.VoucherValue)}</td><td>${esc(fd(x.ValidTill))}${x.ValidTill < td ? ' <span class="chip bad">expired</span>' : ''}</td></tr>`).join('')}</table>`;
+  if (used.length) h += `<details style="margin-top:10px"><summary class="hint">Used vouchers (${used.length})</summary><table class="t">${used.map(x => `<tr><td><b>${esc(x.VoucherNo)}</b></td><td>${esc(x.RefName)}</td><td class="n">${rs(x.VoucherValue)}</td><td>${esc(fd(String(x.UsedAt).slice(0, 10)))}<div class="mini">${esc(x.UsedNote)}</div></td></tr>`).join('')}</table></details>`;
+  h += `<p class="hint" style="margin:10px 0 0">For a referred customer, choose source <b>Reference</b> on the enquiry and write the referrer's name and mobile in the source detail.</p></div>`;
+  // ad leads
+  if (l) {
+    const src = {}; l.leads.forEach(x => { const k = x.platform; src[k] = src[k] || {n: 0, enq: 0}; src[k].n++; if (x.result === 'New enquiry') src[k].enq++; });
+    h += `<div class="card gw"><div class="gh"><b>Leads from your ads</b><span class="hint">Facebook, Instagram, Google Ads and website leads come in as "Dealer digital" enquiries under "To allocate".</span></div>
+      <div class="gsplit">${Object.keys(src).map(k => `<div><b>${src[k].enq}</b>${esc(k)}</div>`).join('') || '<div><b>0</b>leads in 60 days</div>'}</div>
+      <details style="margin-top:10px"${l.leads.length ? '' : ' open'}><summary class="hint"><b>Connect your ads</b></summary>
+      <div class="gset"><p><b>Google Ads</b> → lead form → Lead delivery → Webhook. Paste this address and key, then press "Send test data".</p>
+        <label class="f">Webhook URL<input readonly value="${esc(l.url)}?lead=google" onclick="this.select()"></label><label class="f">Key<input readonly value="${esc(l.key)}" onclick="this.select()"></label>
+        <p><b>Website form</b>: send name, mobile, model and page by POST to <code>${esc(l.url)}?lead=web</code> with <code>key=${esc(l.key)}</code>.</p>
+        <p><b>Facebook / Instagram</b>: ${l.meta.connected ? `connected${l.meta.last ? ', last lead ' + esc(l.meta.last) : ''}${l.meta.error ? ` <span class="chip bad">${esc(l.meta.error)}</span>` : ' <span class="chip ok">working</span>'} <button class="btn sm" data-act="metaPoll">Check now</button>` : 'not connected yet. Needs the page access token in the script settings (the setup guide explains it).'}</p></div></details>
+      ${l.leads.length ? `<h4>Latest leads</h4><table class="t"><tr><th>When</th><th>Lead</th><th>From</th><th>Result</th></tr>${l.leads.slice(0, 30).map(x => `<tr><td class="mini">${esc(fdt(x.at))}</td><td>${esc(x.name || '—')}<div class="mini">${esc(x.mobile)}${x.model ? ' · ' + esc(x.model) : ''}</div></td><td>${esc(x.platform)}<div class="mini">${esc(x.campaign)}</div></td><td>${x.enq ? `<button class="lnk" data-open-enq="${esc(x.enq)}">${esc(x.enq)}</button>` : ''}<div class="mini">${esc(x.result)}</div></td></tr>`).join('')}</table>` : ''}
+      </div>`;
+    h += `<div class="card gw"><div class="gh"><b>Customers due for an upgrade</b><span class="hint">On the 1st of each month, customers who bought in that month 3 to 5 years ago (and have not bought again) are added to Calling as "Upgrade due".</span></div><button class="btn sm" data-act="upgradeRun">Make this month's list now</button></div>`;
+  }
+  return h;
+}
+async function growAct(b){
+  const a = b.dataset.act;
+  if (a === 'growRef') { GROW = null; loadGrow(true); render(); return true; }
+  if (a === 'greetDone') { await run(async () => { const r = await jsonp('greetList', {mark: 1, day: b.dataset.day, kind: b.dataset.kind, mobile: b.dataset.mob}); GROW.g = r; render(); }); return true; }
+  if (a === 'refIssue') { const f = b.closest('.gform'), v = k => { const e = f.querySelector(`[data-f="${k}"]`); return e ? (e.type === 'checkbox' ? e.checked : e.value.trim()) : ''; };
+    await run(async () => { const r = await jsonp('refIssue', {id: b.dataset.id, kind: v('kind'), value: v('val'), days: v('days'), send: v('send') ? 1 : '', mobile: v('mob')}); toast('Voucher ' + r.ref.VoucherNo + ' issued' + (r.sent ? (r.sent.ok ? ' and sent on WhatsApp' : '. WhatsApp failed: ' + (r.sent.reply || '')) : ''), 6000); GROW.r = await jsonp('refList'); render(); }); return true; }
+  if (a === 'refUse') { await run(async () => { const r = await jsonp('refUse', {voucher: $('vNo').value.trim(), note: $('vNote').value.trim()}); toast('Voucher ' + r.ref.VoucherNo + ' marked used'); GROW.r = await jsonp('refList'); render(); }); return true; }
+  if (a === 'metaPoll') { await run(async () => { GROW.l = await jsonp('leadSetup', {poll: 1}); render(); toast('Checked Facebook'); }); return true; }
+  if (a === 'upgradeRun') { await run(async () => { const r = await jsonp('upgradeRun'); toast(r.added ? r.added + ' customers added to Calling as "Upgrade due"' : r.found ? 'All of them are already in a list or have an open enquiry' : 'No customer bought in this month 3 to 5 years ago (or the Sales Data sheet has no older sales)', 7000); }); return true; }
+  return false;
+}
+
+// 10 Dec 2026: the customer booked: open the billing file with the enquiry's details filled in (New Vehicle Billing)
+const BILLING = 'https://planettoyota.github.io/billing/';
+function billBtn(e){
+  if (isCre() || isCaller()) return '';
+  if (e.DealID) return `<div class="dial" style="margin-top:8px"><a class="btn" href="${BILLING}#file=${encodeURIComponent(e.DealID)}" target="_blank" rel="noopener">Open billing file ${esc(e.DealID)}</a></div>`;
+  if (e.Status !== 'Open' || !e.SE) return '';
+  return `<div class="dial" style="margin-top:8px"><a class="btn pri" href="${BILLING}#newEnq=${encodeURIComponent(e.EnqID)}" target="_blank" rel="noopener">Customer booked: open billing file</a></div>`;
+}
 /* ---------- events ---------- */
 const close = () => { CUR = null; PCUR = null; MODE = ''; };
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return; TAB = b.dataset.tab; close(); LEAVER = ''; SEL.clear(); render(); window.scrollTo(0, 0); };
 $('refresh').onclick = () => { HIST = {}; PRO = null; PLAN = null; WK = null; run(async () => { await load(); loadPro(); if (!isCaller()) { loadPlan(); loadWk(); } }); };
 $('portal').onclick = () => { location.href = PORTAL; };
 $('dumpBtn').onclick = () => run(download);
-$('newBtn').onclick = () => { close(); MODE = 'new'; if (['report', 'people', 'calling', 'register', 'plan'].includes(TAB)) TAB = tabsFor().find(t => !['report', 'people', 'calling', 'register', 'plan'].includes(t[0]))[0]; render(); $('detail').scrollTop = 0; };
+$('newBtn').onclick = () => { close(); MODE = 'new'; if (['report', 'people', 'calling', 'register', 'plan', 'grow'].includes(TAB)) TAB = tabsFor().find(t => !['report', 'people', 'calling', 'register', 'plan', 'grow'].includes(t[0]))[0]; render(); $('detail').scrollTop = 0; };
 $('list').onclick = e => {
   const o = e.target.closest('[data-open]'); if (o) { close(); CUR = o.dataset.open; render(); $('detail').scrollTop = 0; return; }
   const p = e.target.closest('[data-pro]'); if (p) { close(); PCUR = p.dataset.pro; render(); $('detail').scrollTop = 0; return; }
@@ -1179,6 +1257,7 @@ $('list').onclick = e => {
   if (cb && cb.dataset.act === 'ctXls') { ctXls(); return; }
   if (cb && cb.dataset.act === 'ctSave') { const i = document.querySelector(`[data-ct="${CSS.escape(cb.dataset.id)}"]`); run(() => ctSave([{id: cb.dataset.id, no: i.value.trim()}].filter(x => x.no))); return; }
   if (cb && cb.dataset.act === 'ctSaveAll') { run(() => ctSave([...document.querySelectorAll('[data-ct]')].map(i => ({id: i.dataset.ct, no: i.value.trim()})).filter(x => x.no))); return; }
+  if (cb && TAB === 'grow' && ['growRef', 'greetDone', 'refIssue', 'refUse', 'metaPoll', 'upgradeRun'].includes(cb.dataset.act)) { growAct(cb); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   if (b.dataset.act === 'walkin') { close(); MODE = 'walkin'; render(); setTimeout(() => $('wMob') && $('wMob').focus(), 50); }
   if (b.dataset.act === 'wkOut') run(async () => { await jsonp('wkOut', {id: b.dataset.id}); await loadWk(); });
