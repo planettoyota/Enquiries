@@ -549,7 +549,7 @@ function fuForm(e){
     <div id="fuTdDone" class="hide"><div class="grid2">${f('Driving licence no.', '<input id="fuTdLic" autocomplete="off">')}${f('Demo car <span class="subtle">(optional)</span>', '<input id="fuTdCar" placeholder="e.g. Glanza V demo">')}</div>
       <div class="qa"><span>How did the customer find it?</span><div class="seg wrapit" id="fuTdFeed">${(L().tdFeed || []).map(o => `<button type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div></div></div>
     <div id="fuQuote" class="hide grid2">${f('Quotation no. <span class="subtle">(from QMS)</span>', `<input id="fuQno" value="${esc(e.QuoteNo)}">`)}${f('On-road amount', `<input id="fuQamt" inputmode="numeric" value="${esc(e.QuoteAmt)}">`)}</div>
-    <div id="fuLost" class="hide">${mustLeft(e).length ? `<div class="flagbox bad">Before closing as lost, offer ${mustLeft(e).join(' and ')} and record it (except for wrong number, duplicate or never reachable).</div>` : ''}
+    <div id="fuLost" class="hide">
       ${f('Why lost', `<select id="fuWhy">${opt(L().lost || [], '', 'Choose')}</select>`)}<label class="f hide" id="fuBrandL">Brand bought<select id="fuBrand">${opt(L().brands || [], '', 'Choose')}</select></label>${f('<span id="fuWhyQ">Details</span>', '<input id="fuWhyNote">')}
       <p class="hint" style="margin:-4px 0 12px">${mgr() ? 'You are the approver: it closes as lost right away.' : 'Your team leader approves it before it closes.'}</p></div>
     <button class="btn pri" data-act="saveFU" style="width:100%">Save follow-up</button></div>`;
@@ -1305,7 +1305,7 @@ $('detail').onclick = e => {
     }
     if (out === 'Quotation shared') { p.quoteNo = v('fuQno'); p.quoteAmt = v('fuQamt'); }
     if (out === 'Test drive done') { p.tdCar = v('fuTdCar'); p.tdLicence = v('fuTdLic'); p.tdFeedback = segVal('fuTdFeed', 'a'); if (String(p.tdLicence || '').replace(/\s/g, '').length < 5) { $('fuTdLic').focus(); return toast('Enter the driving licence no.'); } if (!p.tdFeedback) return toast('How did the customer find the test drive?'); if (!p.grade) p.grade = v('fuGrade'); if (!p.next) p.next = v('fuNext'); }
-    if (out === 'Lost') { p.lostReason = v('fuWhy'); p.lostNote = v('fuWhyNote'); p.lostBrand = v('fuBrand'); if (!p.lostReason) return toast('Choose why the enquiry is lost'); if (p.lostReason === 'Bought another brand' && !p.lostBrand) return toast('Choose the brand the customer bought'); if (!(L().lostFree || {})[p.lostReason] && mustLeft(en).length) return toast('First offer ' + mustLeft(en).join(' and ') + ' and record it', 6000); }
+    if (out === 'Lost') { p.lostReason = v('fuWhy'); p.lostNote = v('fuWhyNote'); p.lostBrand = v('fuBrand'); if (!p.lostReason) return toast('Choose why the enquiry is lost'); if (p.lostReason === 'Bought another brand' && !p.lostBrand) return toast('Choose the brand the customer bought'); }
     if (out === 'Booked' && !confirm('Mark this enquiry as booked? Make the billing file in New Vehicle Billing as usual; it links by the mobile number.')) return;
     b.textContent = 'Saving…';
     return once(async () => { await jsonp('enqFU', p); delete HIST[en.EnqID]; await load();
