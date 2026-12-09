@@ -196,6 +196,7 @@ textarea{min-height:64px;resize:vertical}
 .subtle{font-size:12px;color:var(--mut);font-weight:500}
 .seg.wrapit{flex-wrap:wrap}
 details.edit summary{cursor:pointer;font-weight:700;margin-top:18px}
+details.more{margin:4px 0 12px}details.more>summary,details#na>summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}
 .funnel div{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:14px}
 .funnel span{width:120px;color:var(--mut)}
 .funnel b{height:20px;border-radius:6px;background:var(--ink);min-width:4px}
@@ -492,26 +493,31 @@ function loadReport(){ if (repBusy) return; repBusy = true; run(async () => { RE
 function detailsFields(e, isNew){
   const models = Object.keys(DB.models || {}).sort(), vars = (DB.models || {})[e.Model] || [], dig = /^TKM digital|^Dealer digital/.test(e.Source || '');
   const ppl = isNew ? (allSee() ? DB.sales || [] : DB.people || []) : [];
+  // 9 Dec 2026: only the basics are on screen; everything else is optional under "More details"
+  const ctd = f('CTDMS enquiry no.', `<input id="fCtdmsNo" value="${esc(e.CtdmsNo)}" autocomplete="off">`);
   return `<div class="grid2">
     ${f('Where the enquiry came from', `<select id="fSource">${opt(L().sources || [], e.Source, 'Choose')}</select>`)}
-    ${f('CTDMS enquiry no.', `<input id="fCtdmsNo" value="${esc(e.CtdmsNo)}" autocomplete="off">`)}
     ${f('TKM lead ID <span class="subtle">(Hyperlocal / ELMS)</span>', `<input id="fLeadID" value="${esc(e.LeadID)}" autocomplete="off">`, dig ? 'leadL' : 'leadL hide')}
+    ${isCre() || dig ? ctd : ''}
     ${f('Customer name', `<input id="fCustomer" value="${esc(e.Customer)}" autocomplete="off">`)}
     ${f('Mobile', `<input id="fMobile" inputmode="numeric" maxlength="14" value="${esc(e.Mobile)}">`)}
     ${f('Model', `<select id="fModel">${opt(models, e.Model, 'Choose')}</select>`)}
-    ${f('Variant <span class="subtle">(if decided)</span>', `<select id="fVariant">${opt(vars, e.Variant, 'Not decided')}</select>`)}
-    ${f('Village / town', `<input id="fPlace" value="${esc(e.Place)}">`)}
-    ${f('Second mobile <span class="subtle">(optional)</span>', `<input id="fAltMobile" inputmode="numeric" maxlength="14" value="${esc(e.AltMobile)}">`)}
-    ${f(`<span id="fSrcLbl">${(L().srcNeed || {})[e.Source] ? esc(L().srcNeed[e.Source]) : 'Source detail <span class="subtle">(referred by, campaign…)</span>'}</span>`, `<input id="fSourceNote" value="${esc(e.SourceNote)}">`)}
     ${f('Buying when? <span class="subtle">(expected date)</span>', `<input id="fExpectedBy" type="date" value="${esc(e.ExpectedBy)}" min="${today()}">`)}
     ${f('Payment', `<select id="fFinance">${opt(['Cash', 'Finance', 'Not decided'], e.Finance, 'Choose')}</select>`)}
-    ${f('Buyer', `<select id="fBuyerType">${opt(['First car', 'Additional car', 'Replacing a car'], e.BuyerType, 'Choose')}</select>`)}
     ${f('Exchange', `<select id="fExchange">${opt(['No', 'Yes', 'Maybe'], e.Exchange, 'Choose')}</select>`)}
-    ${f('Present car <span class="subtle">(make, model, year)</span>', `<input id="fCurrentCar" value="${esc(e.CurrentCar)}">`)}
-    ${f('Use', `<select id="fUsage">${opt(['Personal', 'Commercial'], e.Usage, 'Choose')}</select>`)}
+    ${f(`<span id="fSrcLbl">${(L().srcNeed || {})[e.Source] ? esc(L().srcNeed[e.Source]) : 'Source detail <span class="subtle">(referred by, campaign…)</span>'}</span>`, `<input id="fSourceNote" value="${esc(e.SourceNote)}">`, (L().srcNeed || {})[e.Source] ? 'srcNoteL' : 'srcNoteL hide')}
     ${isNew && R() !== 'SE' ? f(mgr() ? 'Give to <span class="subtle">(or choose yourself to keep it)</span>' : 'Give to salesperson', `<select id="fSE">${opt(ppl, R() === 'TL' ? U.name : '', allSee() ? 'Allocate later' : 'Choose')}</select>`) : ''}
   </div>
-  ${f('Remarks <span class="subtle">(colour, budget, family needs…)</span>', `<textarea id="fRemarks">${esc(e.Remarks)}</textarea>`)}`;
+  <details class="more"${isNew ? '' : ' open'}><summary>More details <span class="subtle">(optional)</span></summary><div class="grid2" style="margin-top:10px">
+    ${isCre() || dig ? '' : ctd}
+    ${f('Variant <span class="subtle">(if decided)</span>', `<select id="fVariant">${opt(vars, e.Variant, 'Not decided')}</select>`)}
+    ${f('Village / town', `<input id="fPlace" value="${esc(e.Place)}">`)}
+    ${f('Second mobile', `<input id="fAltMobile" inputmode="numeric" maxlength="14" value="${esc(e.AltMobile)}">`)}
+    ${f('Buyer', `<select id="fBuyerType">${opt(['First car', 'Additional car', 'Replacing a car'], e.BuyerType, 'Choose')}</select>`)}
+    ${f('Present car <span class="subtle">(make, model, year)</span>', `<input id="fCurrentCar" value="${esc(e.CurrentCar)}">`)}
+    ${f('Use', `<select id="fUsage">${opt(['Personal', 'Commercial'], e.Usage, 'Choose')}</select>`)}
+  </div>
+  ${f('Remarks <span class="subtle">(colour, budget, family needs…)</span>', `<textarea id="fRemarks">${esc(e.Remarks)}</textarea>`)}</details>`;
 }
 const FIELDS = ['Source', 'CtdmsNo', 'LeadID', 'Customer', 'Mobile', 'Model', 'Variant', 'Place', 'AltMobile', 'SourceNote', 'ExpectedBy', 'Finance', 'BuyerType', 'Exchange', 'CurrentCar', 'Usage', 'Remarks'];
 const readFields = () => { const o = {}; FIELDS.forEach(k => { if ($('f' + k)) o[k] = v('f' + k); }); return o; };
@@ -528,20 +534,19 @@ function fuForm(e){
   const G = L().grades || {}, g = e.Grade || 'Warm', gap = (G[g] || {gap: 3}).gap, max = mgr() ? 60 : (G[g] || {max: 5}).max, OF = L().offer || [];
   const offer = (id, label, cur, at) => cur === 'Done' ? '' : f(label, `<select id="${id}">${opt(OF.filter(x => x !== 'Done'), cur || 'Not offered')}</select>`) + f(label + ' date', `<input id="${id}At" type="date" min="${today()}" value="${esc(at)}">`, `hide ${id}AtL`);
   return `<div class="form" id="fu"><h4>Record a follow-up</h4>
-    <div class="seg wrapit" id="fuMode">${(L().modes || []).map((m, i) => `<button type="button" data-m="${esc(m)}" class="${i === 0 ? 'on' : ''}">${esc(m)}</button>`).join('')}</div>
     <div class="outs" role="radiogroup" aria-label="What happened">${(L().outcomes || []).map(o => `<label><input type="radio" name="out" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>
     ${f('What the customer said', '<textarea id="fuNote" placeholder="One line is enough"></textarea>', 'fuNoteL')}
     <div id="fuNextBox" class="nextbox"><div class="grid2">
       ${f('Next follow-up date', `<input id="fuNext" type="date" value="${addD(today(), gap)}" min="${today(1)}" max="${addD(today(), max)}">`)}
       ${f('Next follow-up type', `<select id="fuWhat">${opt(L().modes || [], 'Call')}</select>`)}
     </div></div>
-    <div id="fuOpen" class="hide"><div class="grid2">
+    <details id="fuOpen" class="hide more"><summary>Change grade, test drive, home visit or buying date <span class="subtle">(optional)</span></summary><div class="grid2" style="margin-top:10px">
       ${f('Grade now', `<select id="fuGrade">${opt(['Hot', 'Warm', 'Cold'], g)}</select>`)}
       ${offer('fuTd', 'Test drive <span class="subtle">(at the showroom only)</span>', e.TestDrive, e.TDAt)}
       ${offer('fuHv', 'Home visit <span class="subtle">(you meet the customer, no car)</span>', e.HomeVisit, e.HVAt)}
       ${f('Buying when? <span class="subtle">(update if changed)</span>', `<input id="fuBy" type="date" min="${today()}" value="${esc(e.ExpectedBy)}">`)}
-    </div></div>
-    <div id="fuTdDone" class="hide"><div class="grid2">${f('Demo car', '<input id="fuTdCar" placeholder="e.g. Glanza V demo">')}${f('Driving licence no.', '<input id="fuTdLic" autocomplete="off">')}</div>
+    </div></details>
+    <div id="fuTdDone" class="hide"><div class="grid2">${f('Driving licence no.', '<input id="fuTdLic" autocomplete="off">')}${f('Demo car <span class="subtle">(optional)</span>', '<input id="fuTdCar" placeholder="e.g. Glanza V demo">')}</div>
       <div class="qa"><span>How did the customer find it?</span><div class="seg wrapit" id="fuTdFeed">${(L().tdFeed || []).map(o => `<button type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div></div></div>
     <div id="fuQuote" class="hide grid2">${f('Quotation no. <span class="subtle">(from QMS)</span>', `<input id="fuQno" value="${esc(e.QuoteNo)}">`)}${f('On-road amount', `<input id="fuQamt" inputmode="numeric" value="${esc(e.QuoteAmt)}">`)}</div>
     <div id="fuLost" class="hide">${mustLeft(e).length ? `<div class="flagbox bad">Before closing as lost, offer ${mustLeft(e).join(' and ')} and record it (except for wrong number, duplicate or never reachable).</div>` : ''}
@@ -684,14 +689,14 @@ function detailHtml(){
 
 /* ---------- needs analysis, lost check ---------- */
 function needsForm(e){
-  return `<div class="form" id="na" style="margin-top:14px;border-color:var(--bad)"><h4>Needs analysis <span class="subtle">· fill in after talking to the customer</span></h4>
+  return `<details class="form" id="na" style="margin-top:14px"><summary><b>Needs analysis</b> <span class="subtle">(optional · budget, family, comparing…)</span></summary><div style="margin-top:10px">
     <div class="grid2">${f('Car the customer likes', `<select id="naModel">${opt(Object.keys(DB.models || {}).sort(), e.Model === 'Not decided' ? '' : e.Model, 'Choose')}</select>`)}${f('Budget', `<select id="naBudget">${opt(L().budgets || [], e.Budget, 'Choose')}</select>`)}${f('Car mainly for', `<select id="naUse">${opt(L().uses || [], e.PrimaryUse, 'Choose')}</select>`)}
     ${f('Family members', `<input id="naFam" inputmode="numeric" maxlength="2" value="${esc(e.FamilySize)}">`)}${f('Comparing with', `<input id="naComp" value="${esc(e.Comparing)}" placeholder="e.g. Creta, XUV700">`)}
     ${f('Buying when?', `<input id="naBy" type="date" min="${today()}" value="${esc(e.ExpectedBy)}">`)}${f('Payment', `<select id="naFin">${opt(['Cash', 'Finance', 'Not decided'], e.Finance, 'Choose')}</select>`)}
     ${f('Exchange', `<select id="naEx">${opt(['No', 'Yes', 'Maybe'], e.Exchange, 'Choose')}</select>`)}${f('Present car', `<input id="naCar" value="${esc(e.CurrentCar)}">`)}
     ${f('Decision maker came?', `<select id="naDec">${opt(['Yes', 'No'], e.DecisionMaker, 'Choose')}</select>`)}${f('Village / town', `<input id="naPlace" value="${esc(e.Place)}">`)}</div>
     <label class="f">Grade</label><div class="seg" id="naGrade">${['Hot', 'Warm', 'Cold'].map(g => `<button type="button" data-g="${g}" class="${g === e.Grade ? 'on' : ''}">${g}</button>`).join('')}</div>
-    <button class="btn pri" data-act="saveNeeds" style="width:100%">Save needs analysis</button></div>`;
+    <button class="btn pri" data-act="saveNeeds" style="width:100%">Save needs analysis</button></div></details>`;
 }
 function lostCheckForm(e){
   const yn = (id, q, opts) => `<div class="qa"><span>${q}</span><div class="seg wrapit" id="${id}">${opts.map(o => `<button type="button" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`;
@@ -1194,7 +1199,7 @@ $('detail').onchange = async e => {
   const id = e.target.id;
   if (id === 'selModel') { if (e.target.value) DB.enquiries.filter(x => x.SE === LEAVER && (x.Status === 'Open' || x.Status === 'Lost pending') && x.Model === e.target.value).forEach(x => SEL.add(x.EnqID)); render(); return; }
   if (id === 'fModel') $('fVariant').innerHTML = opt((DB.models || {})[e.target.value] || [], '', 'Not decided');
-  if (id === 'fSource') { const need = (L().srcNeed || {})[e.target.value], lb = $('fSrcLbl'); if (lb) lb.innerHTML = need ? esc(need) : 'Source detail <span class="subtle">(referred by, campaign…)</span>'; }
+  if (id === 'fSource') { const need = (L().srcNeed || {})[e.target.value], lb = $('fSrcLbl'); if (lb) lb.innerHTML = need ? esc(need) : 'Source detail <span class="subtle">(referred by, campaign…)</span>'; const sl = document.querySelector('.srcNoteL'); if (sl) sl.classList.toggle('hide', !need); }
   if (id === 'fSource') { const L2 = $('nTdL'); if (L2) L2.classList.toggle('hide', e.target.value !== 'Walk-in'); document.querySelector('.leadL').classList.toggle('hide', !/digital/i.test(e.target.value)); }
   if (id === 'fExpectedBy' && MODE === 'new') { const g = suggestGrade(e.target.value); if (g) { setSeg('nGrade', 'g', g); $('nGradeHint').textContent = 'Suggested from the buying date: ' + g + '. Change it if you know better.'; } }
   if (e.target.name === 'out') {
@@ -1251,7 +1256,9 @@ $('detail').onclick = e => {
     if (!fields.Source) return toast('Choose where the enquiry came from');
     if (fields.Customer.length < 2) return toast('Enter the customer name');
     if (!/^[6-9]\d{9}$/.test(fields.Mobile.replace(/\D/g, '').slice(-10))) return toast('Enter a 10-digit mobile number');
-    if (!fields.Model) return toast('Choose the model'); if (!fields.Grade) return toast('Choose Hot, Warm or Cold');
+    if (!fields.Model) return toast('Choose the model');
+    if (['SE', 'TL'].includes(R())) { if (!fields.ExpectedBy) { $('fExpectedBy').focus(); return toast('When is the customer buying?'); } if (!fields.Finance) return toast('Choose cash or finance'); if (!fields.Exchange) return toast('Choose whether there is an exchange'); }
+    if (!fields.Grade) return toast('Choose Hot, Warm or Cold');
     if (MODE === 'new' && (L().srcNeed || {})[fields.Source] && String(fields.SourceNote || '').trim().length < 3) { $('fSourceNote').focus(); return toast(L().srcNeed[fields.Source]); }
     if (/^TKM digital/.test(fields.Source) && !fields.LeadID && !fields.CtdmsNo) return toast('Enter the TKM lead ID or the CTDMS no.');
     const p = {fields, note: v('nNote'), td: $('nTd') && $('nTd').checked && fields.Source === 'Walk-in' ? 'Done' : ''}; if ($('fSE')) p.se = v('fSE');
@@ -1264,7 +1271,7 @@ $('detail').onclick = e => {
   if (act === 'wMore') { $('wMoreBox').classList.toggle('hide'); return; }
   if (act === 'saveNeeds') {
     const fields = {Model: v('naModel'), Budget: v('naBudget'), PrimaryUse: v('naUse'), FamilySize: v('naFam'), Comparing: v('naComp'), DecisionMaker: v('naDec'), ExpectedBy: v('naBy'), Finance: v('naFin'), Exchange: v('naEx'), CurrentCar: v('naCar'), Place: v('naPlace'), Grade: segVal('naGrade', 'g')};
-    if (!fields.Model) return toast('Choose the car the customer likes'); if (!fields.Budget || !fields.PrimaryUse) return toast('Fill in at least the budget and what the car is for'); if (!fields.Grade) return toast('Choose Hot, Warm or Cold');
+    if (!fields.Model) delete fields.Model; if (!fields.Grade) { if (!en.Grade) return toast('Choose Hot, Warm or Cold'); delete fields.Grade; }
     return once(async () => { await jsonp('enqSave', {id: en.EnqID, fields}); delete HIST[en.EnqID]; await load(); toast('Needs analysis saved'); });
   }
   if (act === 'saveLostCheck') {
@@ -1288,7 +1295,7 @@ $('detail').onclick = e => {
   }
   if (act === 'saveFU') {
     const out = (document.querySelector('input[name=out]:checked') || {}).value; if (!out) return toast('Choose what happened');
-    const p = {id: en.EnqID, mode: segVal('fuMode', 'm') || 'Call', outcome: out, note: v('fuNote')};
+    const p = {id: en.EnqID, mode: {'Showroom visit': 'Showroom visit', 'Home visit done': 'Home visit', 'Test drive done': 'Test drive'}[out] || 'Call', outcome: out, note: v('fuNote')};
     if (out !== 'Not reachable' && p.note.length < 3) { $('fuNote').focus(); return toast('Write in one line what the customer said'); }
     if (!['Booked', 'Lost'].includes(out)) { p.next = v('fuNext'); p.nextWhat = v('fuWhat'); if (!p.next) { $('fuNext').focus(); return toast('Choose the next follow-up date'); } if (p.next <= today()) return toast('The next follow-up must be from tomorrow'); }
     if (!['Not reachable', 'Booked', 'Lost'].includes(out)) {
@@ -1297,7 +1304,7 @@ $('detail').onclick = e => {
       if ($('fuHv')) { p.hv = v('fuHv'); p.hvAt = v('fuHvAt'); if (p.hv === 'Scheduled' && !p.hvAt) return toast('Choose the home visit date'); }
     }
     if (out === 'Quotation shared') { p.quoteNo = v('fuQno'); p.quoteAmt = v('fuQamt'); }
-    if (out === 'Test drive done') { p.tdCar = v('fuTdCar'); p.tdLicence = v('fuTdLic'); p.tdFeedback = segVal('fuTdFeed', 'a'); if (!p.tdFeedback) return toast('How did the customer find the test drive?'); if (!p.grade) p.grade = v('fuGrade'); if (!p.next) p.next = v('fuNext'); }
+    if (out === 'Test drive done') { p.tdCar = v('fuTdCar'); p.tdLicence = v('fuTdLic'); p.tdFeedback = segVal('fuTdFeed', 'a'); if (String(p.tdLicence || '').replace(/\s/g, '').length < 5) { $('fuTdLic').focus(); return toast('Enter the driving licence no.'); } if (!p.tdFeedback) return toast('How did the customer find the test drive?'); if (!p.grade) p.grade = v('fuGrade'); if (!p.next) p.next = v('fuNext'); }
     if (out === 'Lost') { p.lostReason = v('fuWhy'); p.lostNote = v('fuWhyNote'); p.lostBrand = v('fuBrand'); if (!p.lostReason) return toast('Choose why the enquiry is lost'); if (p.lostReason === 'Bought another brand' && !p.lostBrand) return toast('Choose the brand the customer bought'); if (!(L().lostFree || {})[p.lostReason] && mustLeft(en).length) return toast('First offer ' + mustLeft(en).join(' and ') + ' and record it', 6000); }
     if (out === 'Booked' && !confirm('Mark this enquiry as booked? Make the billing file in New Vehicle Billing as usual; it links by the mobile number.')) return;
     b.textContent = 'Saving…';
