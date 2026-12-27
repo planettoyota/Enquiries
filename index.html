@@ -719,13 +719,40 @@ function registerList(){
   if (!WK || WK.date !== (WKD || today())) { loadWk(); return '<div class="empty">Loading the register…</div>'; }
   const isToday = WK.date === today(), can = allSee() && isToday, canAdd = isToday, mins = w => w.OutAt ? Math.round((Date.parse(w.OutAt.replace(' ', 'T')) - Date.parse(w.At.replace(' ', 'T'))) / 60000) : null;
   const W = WK.walkins.slice().reverse(), newV = WK.walkins.filter(w => w.Purpose === 'New car enquiry' && w.Repeat !== 'Yes').length;
-  return `<div class="filter"><input id="wkd" type="date" value="${esc(WK.date)}" max="${today()}" style="flex:0 0 auto">${canAdd ? '<button class="btn sm pri" data-act="walkin">+ Walk-in</button>' : ''}</div>
+  const wait = W.filter(w => isToday && w.Via && !w.MetAt && !w.OutAt && wkAge(w) < 60).sort((a, b) => a.At < b.At ? -1 : 1), rest = W.filter(w => !wait.includes(w));
+  return `${tabletBar(isToday)}<div class="filter"><input id="wkd" type="date" value="${esc(WK.date)}" max="${today()}" style="flex:0 0 auto">${canAdd ? '<button class="btn sm pri" data-act="walkin">+ Walk-in</button>' : ''}</div>
     ${canAdd && !allSee() ? '<p class="hint" style="margin:0 4px 10px">Front desk not there? Enter the customer you are meeting here. The enquiry comes to ' + (R() === 'TL' ? 'you or the person you choose' : 'you') + '.</p>' : ''}
     <p class="hint" style="margin:0 4px 10px">${WK.walkins.length} visitor${WK.walkins.length === 1 ? '' : 's'} · ${newV} new enquir${newV === 1 ? 'y' : 'ies'} · ${WK.walkins.filter(w => w.Repeat === 'Yes').length} repeat</p>
-    ${W.length ? `<div class="list">${W.map(w => `<div class="item"><div class="t"><b>${esc(w.Name)}</b><span class="chip">${esc(String(w.At).slice(11, 16))}${w.OutAt ? '–' + esc(String(w.OutAt).slice(11, 16)) : ''}</span></div>
-      <div class="v">${esc([w.Purpose, w.Model, w.People + ' people', w.VehicleNo].filter(Boolean).join(' · '))}</div>
-      <div class="w">${w.SE ? `<span class="chip">${esc(w.SE)}</span>` : ''}${w.Repeat === 'Yes' ? '<span class="chip warn">Came again</span>' : ''}${w.EnqID ? `<button class="chip ok" data-open-enq="${esc(w.EnqID)}" style="border:0;cursor:pointer">${esc(w.EnqID)}</button>` : ''}${mins(w) != null ? `<span class="chip">${mins(w)} min</span>` : can ? `<button class="btn sm" data-act="wkOut" data-id="${esc(w.WalkID)}" style="min-height:30px">Left</button>` : '<span class="chip warn">In showroom</span>'}</div></div>`).join('')}</div>` : '<div class="empty">No visitors yet.</div>'}`;
+    ${wait.length ? `<h3>Waiting now</h3><div class="list">${wait.map(w => wkRow(w, can, 1)).join('')}</div>${rest.length ? '<h3>All visitors</h3>' : ''}` : ''}
+    ${rest.length ? `<div class="list">${rest.map(w => wkRow(w, can)).join('')}</div>` : wait.length ? '' : '<div class="empty">No visitors yet.</div>'}`;
 }
+const wkAge = w => Math.max(0, Math.round((Date.now() - Date.parse(String(w.At).replace(' ', 'T') + ':00+05:30')) / 60000));
+function wkRow(w, can, waiting){
+  const out = w.OutAt ? Math.round((Date.parse(w.OutAt.replace(' ', 'T')) - Date.parse(w.At.replace(' ', 'T'))) / 60000) : null, a = wkAge(w), give = waiting && (allSee() || R() === 'TL');
+  const what = w.Via ? [w.Need, w.Model, +w.People > 1 ? w.People + ' people' : '', w.Note] : [w.Purpose, w.Model, w.People + ' people', w.VehicleNo];
+  return `<div class="item"><div class="t"><b>${esc(w.Name)}</b><span class="chip${waiting ? (a >= ((WK.tablet || {}).wait || 5) ? ' bad' : ' warn') : ''}">${waiting ? 'Waiting ' + a + ' min' : esc(String(w.At).slice(11, 16)) + (w.OutAt ? '–' + esc(String(w.OutAt).slice(11, 16)) : '')}</span></div>
+      <div class="v">${esc(what.filter(Boolean).join(' · '))}</div>
+      ${w.Via && w.Mobile ? `<div class="v"><a href="tel:+91${esc(w.Mobile)}">${esc(w.Mobile)}</a></div>` : ''}
+      <div class="w">${w.Via ? '<span class="chip">Tablet</span>' : ''}${w.SE || w.AlertTo ? `<span class="chip">${esc(w.SE && w.Purpose !== 'Other' ? w.SE : w.AlertTo || w.SE)}</span>` : ''}${w.Repeat === 'Yes' ? '<span class="chip warn">Came again</span>' : ''}${w.EnqID ? `<button class="chip ok" data-open-enq="${esc(w.EnqID)}" style="border:0;cursor:pointer">${esc(w.EnqID)}</button>` : ''}${waiting && w.AlertOK !== 'Y' ? '<span class="chip bad">No WhatsApp alert went, please call</span>' : ''}${waiting && w.EscAt ? '<span class="chip bad">Reminder sent ' + esc(String(w.EscAt).slice(11, 16)) + '</span>' : ''}${w.MetAt && w.Via && !w.OutAt ? `<span class="chip ok">With ${esc(w.MetBy)} ${esc(String(w.MetAt).slice(11, 16))}</span>` : ''}${out != null ? `<span class="chip">${out} min</span>` : waiting ? '' : can ? `<button class="btn sm" data-act="wkOut" data-id="${esc(w.WalkID)}" style="min-height:30px">Left</button>` : '<span class="chip warn">In showroom</span>'}</div>
+      ${waiting ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm pri" data-act="wkMet" data-id="${esc(w.WalkID)}">Someone is with the visitor</button>${give ? `<select data-give="${esc(w.WalkID)}" aria-label="Attended by" style="flex:1 1 150px;min-height:38px;border:1px solid rgba(120,125,135,.4);border-radius:10px;padding:0 10px;background:transparent;color:inherit;font:inherit">${opt((DB.sales || []), '', 'Attended by…')}</select>` : ''}</div>` : ''}</div>`;
+}
+let KSK = null;
+function tabletBar(isToday){
+  const t = WK.tablet, boss = mgr(); if (!isToday || (!t && !boss)) return '';
+  const min = t && t.seen ? Math.round((Date.now() - Date.parse(t.seen.replace(' ', 'T') + ':00+05:30')) / 60000) : null, live = min != null && min <= 11;
+  const st = !t ? 'Not set up' : !t.on ? 'Switched off' : live ? 'Working' : 'Not connected' + (min != null ? ' for ' + (min < 120 ? min + ' min' : Math.round(min / 60) + ' hours') : '');
+  return `<div class="flagbox" style="display:flex;align-items:center;gap:10px;margin:0 0 12px${live && t.on ? ';background:rgba(30,142,62,.12);color:inherit' : ''}"><span style="flex:1">Reception tablet: <b>${st}</b></span>${boss ? `<button class="btn sm" data-act="kskOpen">${KSK ? 'Close' : t ? 'Settings' : 'Set up'}</button>` : ''}</div>
+    ${boss && KSK ? `<div class="form" style="margin-bottom:14px">
+      ${KSK.code ? `<p>Type this code on the tablet within 15 minutes. It works once.</p><p style="font-size:34px;font-weight:800;letter-spacing:4px;margin:6px 0 12px">${esc(KSK.code.slice(0, 4))} ${esc(KSK.code.slice(4))}</p>` : ''}
+      <button class="btn pri" data-act="kskCode" style="width:100%">Make a setup code</button>
+      <p class="hint" style="margin:10px 0">On the tablet open <b>planettoyota.github.io/main/reception.html</b></p>
+      <div class="grid2">${f('Reception WhatsApp no.', `<input id="kDesk" inputmode="numeric" maxlength="14" value="${esc(KSK.tablet.desk)}" placeholder="For job, management, others">`)}${f('GM WhatsApp no. <span class="subtle">(only if a visitor is kept waiting)</span>', `<input id="kGm" inputmode="numeric" maxlength="14" value="${esc(KSK.tablet.gm)}">`)}
+      ${f('Remind after (minutes)', `<input id="kWait" inputmode="numeric" maxlength="2" value="${esc(KSK.tablet.wait)}">`)}${f('Tablet', `<select id="kOn"><option value="1"${KSK.tablet.on ? ' selected' : ''}>On</option><option value="0"${KSK.tablet.on ? '' : ' selected'}>Off</option></select>`)}</div>
+      <button class="btn" data-act="kskSave" style="width:100%">Save</button>
+      ${(KSK.tablet.dev || []).map(d => `<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span style="flex:1"><b>${esc(d.n)}</b> <span class="hint">set up ${esc(fdt(d.at))} by ${esc(d.by)}</span></span><button class="btn sm" data-act="kskDel" data-id="${esc(d.id)}">Remove</button></div>`).join('')}</div>` : ''}`;
+}
+// the register refreshes by itself while it is open today (not while something is being typed or chosen)
+setInterval(() => { if (TAB === 'register' && !MODE && WK && WK.date === today() && WK.tablet && !document.hidden && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) && !KSK && tok()) loadWk(); }, 30000);
 function walkinHtml(){
   const models = Object.keys(DB.models || {}).sort(), desk = allSee();
   // the front desk or the TL gives the walk-in to whoever attends: any salesperson, team leader, Sales Manager / GM or the owner
@@ -1260,6 +1287,11 @@ $('list').onclick = e => {
   if (cb && TAB === 'grow' && ['growRef', 'greetDone', 'refIssue', 'refUse', 'metaPoll', 'upgradeRun'].includes(cb.dataset.act)) { growAct(cb); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   if (b.dataset.act === 'walkin') { close(); MODE = 'walkin'; render(); setTimeout(() => $('wMob') && $('wMob').focus(), 50); }
+  if (b.dataset.act === 'wkMet') run(async () => { await jsonp('wkMet', {id: b.dataset.id}); await loadWk(); });
+  if (b.dataset.act === 'kskOpen') { if (KSK) { KSK = null; render(); } else run(async () => { KSK = await jsonp('kioskAdmin', {}); render(); }); }
+  if (b.dataset.act === 'kskCode') run(async () => { KSK = await jsonp('kioskAdmin', {do: 'code'}); render(); });
+  if (b.dataset.act === 'kskSave') run(async () => { KSK = await jsonp('kioskAdmin', {do: 'save', desk: v('kDesk'), gm: v('kGm'), wait: v('kWait'), on: v('kOn')}); toast('Saved'); await loadWk(); });
+  if (b.dataset.act === 'kskDel') { if (b.dataset.sure) run(async () => { KSK = await jsonp('kioskAdmin', {do: 'remove', id: b.dataset.id}); await loadWk(); }); else { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; } }
   if (b.dataset.act === 'wkOut') run(async () => { await jsonp('wkOut', {id: b.dataset.id}); await loadWk(); });
   if (b.dataset.act === 'saveBrochures') run(async () => { const br = {}; document.querySelectorAll('#brList input').forEach(x => { if (x.value.trim()) br[x.dataset.model] = x.value.trim(); }); const r = await jsonp('enqBrochureSet', {brochures: br}); DB.lists.brochures = r.brochures; render(); toast(Object.keys(r.brochures).length + ' brochure links saved'); });
   if (b.dataset.act === 'saveFloor') run(async () => { const names = [...document.querySelectorAll('#floor input:checked')].map(x => x.value); const r = await jsonp('floorSet', {names}); WK.floor = r.floor; WK.next = r.next; render(); toast(names.length + ' on the floor' + (r.next ? '. Next walk-in: ' + r.next : '')); });
@@ -1269,6 +1301,7 @@ $('list').onclick = e => {
 };
 $('list').oninput = e => { if (e.target.id === 'q') { Q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('q'); q.focus(); q.setSelectionRange(pos, pos); } };
 $('list').onchange = e => { const id = e.target.id;
+  if (e.target.dataset.give) { const id2 = e.target.dataset.give, to = e.target.value; if (to) run(async () => { const r = await jsonp('wkGive', {id: id2, to}); await loadWk(); if (r.walkin.EnqID) await load(); toast(to + ' is attending ' + r.walkin.Name, 4000); }); return; }
   if (id === 'ctFile' && e.target.files[0]) { run(() => ctImport(e.target.files[0])); return; }
   if (['rvFrom', 'rvTo'].includes(id)) { const f = $('rvFrom').value, t2 = $('rvTo').value; if (f && t2 && f <= t2) { RVS.from = f; RVS.to = t2; DRILL = null; render(); } else toast('Choose a "from" date before the "to" date'); return; }
   if (id === 'rvGrp' || id === 'rvSe' || id === 'rvModel') { RVS[{rvGrp: 'grp', rvSe: 'se', rvModel: 'model'}[id]] = e.target.value; DRILL = null; render(); return; } if (id === 'wkd') { WKD = e.target.value; WK = null; render(); return; } if (id === 'whoSel') { WHO = e.target.value; render(); } if (id === 'repm') { REPM = e.target.value; REP = null; render(); } if (id === 'plist') { PLIST = e.target.value; render(); } };
