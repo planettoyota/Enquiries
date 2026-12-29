@@ -228,6 +228,24 @@ details.more{margin:4px 0 12px}details.more>summary,details#na>summary{cursor:po
 .quotes .qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
 .quotes .qrow+.qrow{border-top:1px solid var(--line)}
 .quotes .qno{font-weight:700}.quotes small{display:block;color:var(--mut);margin-top:2px}
+.brdon #queue{display:none}
+.wrap.brd{grid-template-columns:1fr!important}.wrap.brd #detail{display:none}
+.bbar{display:flex;gap:12px;align-items:center;margin-bottom:16px}.bbar .flagbox{flex:1;margin:0!important}.bbar input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.board{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:start}.bcol{background:var(--soft);border-radius:8px 8px 18px 18px;padding:0 12px 12px;min-height:420px;border-top:5px solid var(--mut)}
+.bcol.w{border-color:var(--bad)}.bcol.t{border-color:var(--ok)}.bcol header{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 4px 12px}.bcol h3{font-size:19px;font-weight:800;margin:0}.bcol header span{font-size:28px;font-weight:800;line-height:1;grid-row:span 2}.bcol header small{color:var(--mut);font-size:13px}
+.bcol h4{font-size:14px;color:var(--mut);margin:16px 4px 8px}.bcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}.bcard.late{border:2px solid var(--bad)}
+.btop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.btop b{font-size:19px;line-height:1.25;overflow-wrap:anywhere}.btop>span{white-space:nowrap;font-size:13px;color:var(--mut)}.btop .bmin{font-size:26px;font-weight:800;line-height:1;color:var(--warn)}.bmin small{font-size:12px;font-weight:600;margin-left:3px}.late .bmin{color:var(--bad)}.btop .bmin.ok{color:var(--ok)}
+.bcol p{font-size:15px;margin:3px 0 6px}.bmeta{font-size:13px;color:var(--mut);display:flex;gap:4px 12px;flex-wrap:wrap}.bph{color:var(--ink);font-weight:600}.blk{border:0;background:none;padding:0;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer}
+.bwho{font-size:14px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.t .bwho{justify-content:flex-start;gap:5px}.bwho .no{color:var(--bad)}.bwho span{color:var(--bad);font-weight:600;font-size:13px}.bact{display:flex;gap:8px;margin-top:12px}.bact .btn{flex:1 1 auto;padding:0 12px}.bact select{flex:0 1 128px;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 8px}
+.bcard.sm .btop b,.bdone .btop b{font-size:16px}.bcard.sm .btn{min-height:38px;font-size:14px}.bdone{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}.bdone>div{padding:11px 0}.bdone>div+div{border-top:1px solid var(--line)}.bdone p{font-size:14px;margin:2px 0}
+.bsum{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}.bsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.bsum b{display:block;font-size:26px;font-weight:800;line-height:1.1}.bsum span{font-size:13px;color:var(--mut)}.bclk{font-variant-numeric:tabular-nums}
+.bbar .flagbox{margin:0!important}.bhelp{border:2px solid var(--bad);border-radius:14px;padding:14px 18px;font-size:18px;margin-bottom:14px}.bsnd{white-space:nowrap}
+.cseg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px}.cseg button{border:0;background:none;padding:9px 18px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;color:var(--mut)}.cseg .on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.cbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.cbar select,.cbar input{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:inherit;max-width:190px}.cbar .sp{flex:1}
+.ctw{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}.wrap>#list,.wrap>#detail{min-width:0;max-width:100%}@media(max-width:979px){.wrap{grid-template-columns:minmax(0,1fr)!important}.cbar input,.cbar select{flex:1 1 140px;min-width:0}.cseg{width:100%}.cseg button{flex:1;padding:9px 6px}table.ct th,table.ct td{padding:9px 8px}}
+table.ct{border-collapse:collapse;width:100%;min-width:860px;font-variant-numeric:tabular-nums}.ct th,.ct td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.ct th{font-size:13px;color:var(--mut);font-weight:700;vertical-align:bottom;white-space:normal;line-height:1.25}.ct th:first-child,.ct td:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}.ct .grp th{text-align:center;border-left:1px solid var(--line);color:var(--ink)}.ct .gl{border-left:1px solid var(--line)}.ct .tot td{font-weight:800;background:var(--soft)}.ct .off td{color:var(--mut)}.ct button{border:0;background:none;font:inherit;font-weight:700;color:var(--blue);cursor:pointer;padding:4px 6px;margin:-4px -6px;border-radius:6px}.ct .z{color:var(--mut);opacity:.6}.ct tr:last-child td{border-bottom:0}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px;margin-top:18px}.cgrid table.ct{min-width:0}.cgrid .ct th,.cgrid .ct td{padding:9px 8px}.cgrid .ct th:first-child,.cgrid .ct td:first-child{white-space:normal;position:static}
+@media(max-width:979px){.bsum{grid-template-columns:repeat(2,1fr)}.cbar .sp{display:none}}
 </style>
 </head>
 <body>
@@ -321,9 +339,9 @@ const v = id => (($(id) || {}).value || '').trim();
 /* ---------- tabs ---------- */
 function tabsFor(){
   if (isCaller()) return [['calling', 'My calling list']];
-  if (isCre()) return [['register', 'Register'], ['alloc', 'To allocate'], ['check', 'Check calls'], ['lostcheck', 'Lost checks'], ['ctdms', 'CTDMS pending'], ['open', 'All open'], ['calling', 'Calling'], ['closed', 'Closed'], ['grow', 'Referrals & greetings']];
-  if (mgr()) return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['open', 'All open'], ['alloc', 'To allocate'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['people', 'People'], ['closed', 'Closed'], ['ctdms', 'CTDMS pending'], ['review', 'Review & TKM'], ['report', 'Month report'], ['grow', 'Referrals & leads']];
-  if (R() === 'TL') return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['soon', 'Coming up'], ['open', 'All open'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['closed', 'Closed'], ['ctdms', 'CTDMS pending'], ['review', 'Review & TKM'], ['report', 'Month report']];
+  if (isCre()) return [['register', 'Register'], ['count', 'Day & month count'], ['alloc', 'To allocate'], ['check', 'Check calls'], ['lostcheck', 'Lost checks'], ['ctdms', 'CTDMS pending'], ['open', 'All open'], ['calling', 'Calling'], ['closed', 'Closed'], ['grow', 'Referrals & greetings']];
+  if (mgr()) return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['count', 'Day & month count'], ['open', 'All open'], ['alloc', 'To allocate'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['people', 'People'], ['closed', 'Closed'], ['ctdms', 'CTDMS pending'], ['review', 'Review & TKM'], ['report', 'Month report'], ['grow', 'Referrals & leads']];
+  if (R() === 'TL') return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Register'], ['count', 'Day & month count'], ['soon', 'Coming up'], ['open', 'All open'], ['watch', 'Needs attention'], ['appr', 'Approvals'], ['calling', 'Calling'], ['closed', 'Closed'], ['ctdms', 'CTDMS pending'], ['review', 'Review & TKM'], ['report', 'Month report']];
   return [['due', 'Due today'], ['plan', 'Plan'], ['register', 'Walk-ins'], ['soon', 'Coming up'], ['open', 'All open'], ['ctdms', 'CTDMS pending'], ['calling', 'Calling'], ['closed', 'Closed']];
 }
 function counts(){
@@ -406,6 +424,7 @@ function filterBar(){
 function listHtml(){
   if (TAB === 'report') return reportHtml();
   if (TAB === 'review') return reviewHtml();
+  if (TAB === 'count') return countHtml();
   if (TAB === 'grow') return growHtml();
   if (TAB === 'ctdms') return ctdmsList();
   if (TAB === 'calling') return callingList();
@@ -714,29 +733,107 @@ function lostCheckForm(e){
 }
 
 /* ---------- walk-in register ---------- */
-function loadWk(d){ return jsonp('wkList', {date: d || WKD || today()}).then(r => { WK = r; if (TAB === 'register') render(); else header(); }).catch(e => toast(e.message, 5000)); }
+function loadWk(d){ return jsonp('wkList', {date: d || WKD || today()}).then(r => { WK = r; listen(); if (TAB === 'register') render(); else header(); }).catch(e => toast(e.message, 5000)); }
 function registerList(){
   if (!WK || WK.date !== (WKD || today())) { loadWk(); return '<div class="empty">Loading the register…</div>'; }
   const isToday = WK.date === today(), can = allSee() && isToday, canAdd = isToday, mins = w => w.OutAt ? Math.round((Date.parse(w.OutAt.replace(' ', 'T')) - Date.parse(w.At.replace(' ', 'T'))) / 60000) : null;
   const W = WK.walkins.slice().reverse(), newV = WK.walkins.filter(w => w.Purpose === 'New car enquiry' && w.Repeat !== 'Yes').length;
-  const wait = W.filter(w => isToday && w.Via && !w.MetAt && !w.OutAt && wkAge(w) < 60).sort((a, b) => a.At < b.At ? -1 : 1), rest = W.filter(w => !wait.includes(w));
-  return `${tabletBar(isToday)}<div class="filter"><input id="wkd" type="date" value="${esc(WK.date)}" max="${today()}" style="flex:0 0 auto">${canAdd ? '<button class="btn sm pri" data-act="walkin">+ Walk-in</button>' : ''}</div>
+  if (isBoard()) return boardHtml();
+  const nVis = WK.walkins.filter(w => !w.Main).length;   // one visitor with two needs is one visitor
+  const inn = W.filter(w => isToday && !w.OutAt && !(w.Via && !w.MetAt && wkAge(w) < 60)).sort((a, b) => a.At < b.At ? -1 : 1);
+  const wait = W.filter(w => isToday && w.Via && !w.MetAt && !w.OutAt && wkAge(w) < 60).sort((a, b) => a.At < b.At ? -1 : 1), rest = W.filter(w => !wait.includes(w) && !inn.includes(w));
+  return `${MODE && isToday && boardMQ.matches && WK.tablet ? '<button class="btn sm" data-act="toBoard" style="margin-bottom:12px">← Reception screen</button>' : ''}${isToday && WKU ? `<div class="flagbox" style="display:flex;align-items:center;gap:10px;margin:0 0 12px;background:rgba(30,142,62,.12);color:inherit"><span style="flex:1">${esc(WKU.Name)} has left.</span><button class="btn sm" data-act="wkUndo">Undo</button></div>` : ''}${helpBar(isToday)}${tabletBar(isToday)}${floorBar(isToday)}<div class="filter"><input id="wkd" type="date" value="${esc(WK.date)}" max="${today()}" style="flex:0 0 auto">${canAdd ? '<button class="btn sm pri" data-act="walkin">+ Walk-in</button>' : ''}</div>
     ${canAdd && !allSee() ? '<p class="hint" style="margin:0 4px 10px">Front desk not there? Enter the customer you are meeting here. The enquiry comes to ' + (R() === 'TL' ? 'you or the person you choose' : 'you') + '.</p>' : ''}
-    <p class="hint" style="margin:0 4px 10px">${WK.walkins.length} visitor${WK.walkins.length === 1 ? '' : 's'} · ${newV} new enquir${newV === 1 ? 'y' : 'ies'} · ${WK.walkins.filter(w => w.Repeat === 'Yes').length} repeat</p>
-    ${wait.length ? `<h3>Waiting now</h3><div class="list">${wait.map(w => wkRow(w, can, 1)).join('')}</div>${rest.length ? '<h3>All visitors</h3>' : ''}` : ''}
-    ${rest.length ? `<div class="list">${rest.map(w => wkRow(w, can)).join('')}</div>` : wait.length ? '' : '<div class="empty">No visitors yet.</div>'}`;
+    <p class="hint" style="margin:0 4px 10px">${nVis} visitor${nVis === 1 ? '' : 's'} · ${newV} new enquir${newV === 1 ? 'y' : 'ies'} · ${WK.walkins.filter(w => w.Repeat === 'Yes').length} repeat</p>
+    ${wait.length ? `<h3>Waiting now</h3><div class="list">${wait.map(w => wkRow(w, can, 1)).join('')}</div>` : ''}${inn.length ? `<h3>In the showroom now (${inn.filter(w => !w.Main).length})</h3><div class="list">${inn.map(w => wkRow(w, can, 0, 1)).join('')}</div>` : ''}${rest.length && (wait.length || inn.length) ? '<h3>Visited today</h3>' : ''}
+    ${rest.length ? `<div class="list">${rest.map(w => wkRow(w, can)).join('')}</div>` : wait.length || inn.length ? '' : '<div class="empty">No visitors yet.</div>'}`;
 }
 const wkAge = w => Math.max(0, Math.round((Date.now() - Date.parse(String(w.At).replace(' ', 'T') + ':00+05:30')) / 60000));
-function wkRow(w, can, waiting){
+// the reception board on a computer: Waiting, With our team and Left side by side (27 Dec 2026). Phones keep the list.
+const boardMQ = window.matchMedia('(min-width:980px)'); boardMQ.addEventListener('change', () => { if (TAB === 'register' && U) render(); });
+const isBoard = () => TAB === 'register' && boardMQ.matches && !MODE && !KSK && !!WK && WK.date === today() && !!WK.tablet;
+// a soft sound when a new visitor is waiting or help is asked (browsers allow it after the first touch on the page)
+let SND = 1, HEARD = null; try { SND = localStorage.getItem('pt_snd') === '0' ? 0 : 1; } catch (e) {}
+function chime(){ try { const c = chime.c = chime.c || new (window.AudioContext || window.webkitAudioContext)(), t = c.currentTime; [[660, 0], [880, .18]].forEach(([f, d]) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.25, t + d + .03); g.gain.exponentialRampToValueAtTime(.0001, t + d + .5); o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + .55); }); } catch (e) {} }
+function listen(){ if (!WK || WK.date !== today() || !WK.tablet || !allSee()) return; const ids = WK.walkins.filter(w => w.Via && !w.MetAt && !w.OutAt).map(w => w.WalkID).concat(WK.tablet.help ? ['help'] : []); if (HEARD && SND && ids.some(x => !HEARD.includes(x))) { chime(); listen.n = (listen.n || 0) + 1; } HEARD = ids; }
+function boardHtml(can){
+  const W = WK.walkins, hm = t => { const h = +String(t).slice(11, 13); return (h % 12 || 12) + ':' + String(t).slice(14, 16) + (h < 12 ? ' am' : ' pm'); };
+  const lim = WK.tablet.wait || 5, kids = W.filter(w => w.Main), nV = W.length - kids.length, nN = W.filter(w => w.Purpose === 'New car enquiry' && w.Repeat !== 'Yes' && !w.Main).length, met = W.filter(w => w.Via && w.MetAt && w.MetAt >= w.At), avg = met.length ? Math.round(met.reduce((a, w) => a + (Date.parse(w.MetAt.replace(' ', 'T')) - Date.parse(w.At.replace(' ', 'T'))) / 6e4, 0) / met.length) : null, open = W.filter(w => w.Via && !w.MetAt && !w.OutAt).sort((a, b) => a.At < b.At ? -1 : 1), now = open.filter(w => wkAge(w) < 60), old = open.filter(w => wkAge(w) >= 60);
+  const team = W.filter(w => !w.OutAt && !open.includes(w)).sort((a, b) => (a.MetAt || a.At) < (b.MetAt || b.At) ? 1 : -1), left = W.filter(w => w.OutAt).sort((a, b) => a.OutAt < b.OutAt ? 1 : -1);
+  const what = w => [w.Via ? w.Need : w.Purpose, w.Model, +w.People > 1 ? w.People + ' people' : '', w.Note].filter(Boolean).join(', '), who = w => w.SE && w.Purpose !== 'Other' ? w.SE : w.AlertTo || w.SE || 'Reception';
+  const ph = w => w.Mobile ? `<a class="bph" href="tel:+91${esc(w.Mobile)}">${esc(w.Mobile)}</a>` : '', since = t => Math.max(0, Math.round((Date.now() - Date.parse(String(t).replace(' ', 'T') + ':00+05:30')) / 60000));
+  const tags = w => (w.Main ? '<span class="chip">Second need, same visitor</span>' : '') + (w.Via === 'Own phone' ? '<span class="chip">Own phone</span>' : ''), enq = w => w.EnqID ? `<button class="blk" data-open-enq="${esc(w.EnqID)}">${esc(w.EnqID)}</button>` : '';
+  const act = (w, stale) => `<div class="bact"><button class="btn pri" data-act="wkMet" data-id="${esc(w.WalkID)}">${stale ? 'Was attended' : 'Visitor is attended'}</button>${stale ? `<button class="btn" data-act="wkOut" data-id="${esc(w.WalkID)}">Left</button>` : allSee() || R() === 'TL' ? `<select data-give="${esc(w.WalkID)}" aria-label="Give to another person">${opt(DB.sales || [], '', 'Give to…')}</select>` : ''}</div>`;
+  const wait = w => { const a = wkAge(w), late = a >= lim; return `<div class="bcard${late ? ' late' : ''}"><div class="btop"><b>${esc(w.Name)}</b><span class="bmin">${a}<small>min</small></span></div><p>${esc(what(w))}</p>
+    <div class="bmeta">Came ${hm(w.At)}${w.Repeat === 'Yes' ? ', came again' : ''} ${ph(w)} ${tags(w)}</div>${w.ComeAt ? `<div class="bwho"><span class="chip ok">${esc(w.ComeBy)} is coming</span></div>` : ''}<div class="bwho">${w.AlertOK === 'Y' ? '<div>Informed: <b>' + esc(who(w)) + '</b></div>' : '<b class="no">Alert not sent. ' + (w.AlertTo ? 'Kindly call ' + esc(w.AlertTo) : 'Kindly attend') + '</b>'}${w.EscAt ? '<span>Reminder sent ' + hm(w.EscAt) + '</span>' : ''}</div>${act(w)}</div>`; };
+  const col = (cls, t, n, sub, body, none) => `<section class="bcol ${cls}"><header><h3>${t}</h3><span>${n}</span><small>${sub}</small></header>${body || `<div class="empty">${none}</div>`}</section>`;
+  return `${WK.tablet.help ? `<div class="flagbox bhelp"><b>Help is needed at the reception tablet</b> since ${hm(WK.tablet.help)}. Kindly attend.</div>` : ''}${WKU ? `<div class="flagbox" style="display:flex;align-items:center;gap:10px;margin:0 0 12px;background:rgba(30,142,62,.12);color:inherit"><span style="flex:1">${esc(WKU.Name)} has left.</span><button class="btn sm" data-act="wkUndo">Undo</button></div>` : ''}<div class="bsum"><div class="bclk"><b>${hm(new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 16))}</b><span>${new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long'}).format(new Date())}</span></div>${[[nV, 'Visitors today'], [nN, 'New car visitors'], [now.length, 'Waiting now'], [avg == null ? '–' : avg + ' min', 'Average waiting time']].map(k => `<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>${FLO ? floorBar(true) : ''}<div class="bbar">${tabletBar(true)}${FLO ? '' : floorBar(true)}<button class="btn pri" data-act="walkin">+ Walk-in</button><button class="btn bsnd" data-act="bsnd">${SND ? 'Sound on' : 'Sound off'}</button><input id="wkd" type="date" value="${esc(WK.date)}" max="${today()}" aria-label="Date"></div>
+  <div class="board">${col('w', 'Waiting', now.length, now.length ? 'Longest ' + wkAge(now[0]) + ' min' : 'Nobody is waiting', now.map(wait).join('') + (old.length ? `<h4>Kindly update these</h4>` + old.map(w => `<div class="bcard sm"><div class="btop"><b>${esc(w.Name)}</b><span>${hm(w.At)}</span></div><p>${esc(what(w))}</p>${act(w, 1)}</div>`).join('') : ''), 'New visitors from the tablet come here.')}
+  ${col('t', 'With our team', team.length, 'In the showroom now', team.map(w => `<div class="bcard"><div class="btop"><b>${esc(w.Name)}</b><span class="bmin ok">${since(w.MetAt || w.At)}<small>min</small></span></div><p>${esc(what(w))}</p><div class="bmeta">Came ${hm(w.At)} ${ph(w)} ${enq(w)} ${tags(w)}</div><div class="bwho">With <b>${esc(w.MetBy && w.MetBy !== who(w) && w.Purpose === 'Other' ? w.MetBy : who(w))}</b></div>${!w.Main ? `<div class="bact"><button class="btn" style="min-height:52px;font-size:16px" data-act="wkOut" data-id="${esc(w.WalkID)}">Visitor has left</button></div>` : ''}</div>`).join(''), 'Attended visitors come here.')}
+  ${col('l', 'Left', left.length, 'Visits completed today', left.length ? '<div class="bdone">' + left.map(w => `<div><div class="btop"><b>${esc(w.Name)}</b><span>${hm(w.At)} to ${hm(w.OutAt)}</span></div><p>${esc(what(w))}</p><div class="bmeta">${esc(who(w))} ${enq(w)}</div></div>`).join('') + '</div>' : '', 'Visitors who have gone come here.')}</div>`;
+}
+
+/* ---------- Day, month and overall count (28 Dec 2026): visitors, enquiries, test drives, home visits, bookings, deliveries, lost ---------- */
+const CN = {v: 'day', m: '', se: '', model: '', src: '', data: null, busy: false, pick: null};
+function loadCount(){ if (CN.busy) return; CN.busy = true; run(async () => { CN.data = await jsonp('enqCount'); }).finally(() => { CN.busy = false; if (TAB === 'count') render(); }); }
+const CC = [['v', 'All', r => r[0] === 'V', 'Visitors'], ['vn', 'New car', r => r[0] === 'V' && r[4] === 'New car', 'New car visitors'], ['va', 'Came again', r => r[0] === 'V' && r[4] === 'Came again', 'Visitors who came again'], ['vo', 'Other work', r => r[0] === 'V' && r[4] === 'Other work', 'Visitors for other work'],
+  ['e', 'All', r => r[0] === 'E', 'Enquiries'], ['ew', 'Walk-in', r => r[0] === 'E' && r[4] === 'Walk-in', 'Walk-in enquiries'], ['ed', 'Digital', r => r[0] === 'E' && /digital/i.test(r[4]), 'Digital enquiries'], ['eo', 'Other', r => r[0] === 'E' && r[4] !== 'Walk-in' && !/digital/i.test(r[4]), 'Other enquiries'],
+  ['t', 'Test drives', r => r[0] === 'T', 'Test drives'], ['h', 'Home visits', r => r[0] === 'H', 'Home visits'], ['b', 'Bookings', r => r[0] === 'B', 'Booking files made'], ['r', 'Deliveries', r => r[0] === 'R', 'Deliveries'], ['l', 'Lost', r => r[0] === 'L', 'Lost enquiries']];
+const cnRows = () => CN.data.rows.filter(r => (!CN.se || r[2] === CN.se) && (!CN.model || r[3] === CN.model) && (!CN.src || r[0] === 'V' || r[0] === 'B' || r[0] === 'R' || r[4] === CN.src));
+const cnDay = d => new Intl.DateTimeFormat('en-GB', {timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short'}).format(new Date(d + 'T00:00:00Z')), cnDate = d => d ? new Intl.DateTimeFormat('en-GB', {timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'}).format(new Date(d + 'T00:00:00Z')) : 'now', cnMon = m => new Intl.DateTimeFormat('en-GB', {timeZone: 'UTC', month: 'long', year: 'numeric'}).format(new Date(m + '-01T00:00:00Z'));
+function cnKeys(){   // the lines of the table: [key, label, test]
+  const t = today(), since = CN.data.since || t;
+  if (CN.v === 'day') { const m = CN.m || t.slice(0, 7), out = []; for (let d = m === t.slice(0, 7) ? +t.slice(8) : new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate(); d > 0; d--) { const k = m + '-' + String(d).padStart(2, '0'); if (k >= since) out.push([k, cnDay(k), r => r[1] === k]); } return out; }
+  const out = []; for (let y = +t.slice(0, 4), m = +t.slice(5, 7); ; ) { const k = y + '-' + String(m).padStart(2, '0'); if (k < since.slice(0, 7)) break; out.push([k, cnMon(k), r => r[1].slice(0, 7) === k]); if (--m < 1) { m = 12; y--; } } return out;
+}
+const cnFrom = k => { const c = CC.find(x => x[0] === k)[2]; return CN.data.rows.reduce((m, r) => c(r) && (!m || r[1] < m) ? r[1] : m, ''); };
+const cnBtn = (list, key, col) => list.length ? `<button data-cn="${esc(key)}|${col}">${list.length}</button>` : '<span class="z">0</span>';
+function countHtml(){
+  if (!CN.data) { loadCount(); return '<div class="empty">Counting…</div>'; }
+  const R = cnRows(), t = today(), pc = (a, b) => b ? Math.round(a * 100 / b) + '%' : '–', uniq = (f, k) => [...new Set(CN.data.rows.filter(f).map(k).filter(Boolean))].sort();
+  const bar = `<div class="cbar"><div class="cseg" role="group" aria-label="View">${[['day', 'Day wise'], ['month', 'Month wise'], ['all', 'Overall']].map(x => `<button class="${CN.v === x[0] ? 'on' : ''}" data-cnv="${x[0]}">${x[1]}</button>`).join('')}</div>
+    ${CN.v === 'day' ? `<input type="month" id="cnM" aria-label="Month" value="${esc(CN.m || t.slice(0, 7))}" min="${esc((CN.data.since || t).slice(0, 7))}" max="${t.slice(0, 7)}">` : ''}
+    <select id="cnSe" aria-label="Person">${['', ...uniq(() => 1, r => r[2])].map(x => `<option value="${esc(x)}"${x === CN.se ? ' selected' : ''}>${esc(x || 'All people')}</option>`).join('')}</select>
+    <select id="cnMo" aria-label="Model">${['', ...uniq(() => 1, r => r[3])].map(x => `<option value="${esc(x)}"${x === CN.model ? ' selected' : ''}>${esc(x || 'All models')}</option>`).join('')}</select>
+    <span class="sp"></span><button class="btn sm" data-act="cnXls">Download Excel</button></div>`;
+  const head = `<tr class="grp"><th></th><th colspan="4">Visitors</th><th colspan="4">Enquiries</th><th colspan="5">Result</th></tr><tr><th>${CN.v === 'day' ? 'Day' : CN.v === 'month' ? 'Month' : ''}</th>${CC.map((c, i) => `<th${[0, 4, 8].includes(i) ? ' class="gl"' : ''}>${c[1]}</th>`).join('')}</tr>`;
+  const line = (k, l, rows, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${esc(l)}</td>${CC.map((c, i) => `<td${[0, 4, 8].includes(i) ? ' class="gl"' : ''}>${cnBtn(rows.filter(c[2]), k, c[0])}</td>`).join('')}</tr>`;
+  let body = '';
+  if (CN.v !== 'all') { const K = cnKeys(), inK = R.filter(r => K.some(k => k[2](r))); body = `<div class="ctw"><table class="ct">${head}${line('*', CN.v === 'day' ? 'Month total' : 'Total', inK, 'tot')}${K.map(k => line(k[0], k[1] + (k[0] === t ? ' (today)' : ''), R.filter(k[2]), CN.v === 'day' && new Date(k[0] + 'T00:00:00Z').getUTCDay() === 0 ? 'off' : '')).join('')}</table></div>`; }
+  else {
+    const n = f => R.filter(f).length, C2 = k => CC.find(c => c[0] === k)[2], E = n(C2('e')), V = n(C2('v')), perDay = k => { const f = cnFrom(k), d = f ? Math.round((Date.parse(t) - Date.parse(f)) / 864e5) + 1 : 1; return (n(C2(k)) / d).toFixed(1) + ' a day'; };
+    const grp = (title, key, kinds, heads, tag) => { const m = {}; R.forEach(r => { if (!kinds.includes(r[0])) return; const k = key(r) || 'Not given'; (m[k] = m[k] || []).push(r); }); const ks = Object.keys(m).sort((a, b) => m[b].length - m[a].length); return `<div><h3>${title}</h3><div class="ctw"><table class="ct"><tr><th></th>${heads.map(h => `<th>${h}</th>`).join('')}</tr>${ks.map(k => `<tr><td>${esc(k)}</td>${kinds.map(x => `<td>${cnBtn(m[k].filter(r => r[0] === x), '~' + tag + '~' + k, x)}</td>`).join('')}</tr>`).join('')}</table></div></div>`; };
+    body = `<div class="kpis">${[['v', 'Visitors', perDay('v')], ['e', 'Enquiries', perDay('e')], ['t', 'Test drives', pc(n(C2('t')), E) + ' of enquiries'], ['h', 'Home visits', pc(n(C2('h')), E) + ' of enquiries'], ['b', 'Bookings', 'Billing files made'], ['r', 'Deliveries', ''], ['l', 'Lost', '']].map(k => `<div class="kpi"><span>${k[1]}</span><b class="ct">${cnBtn(R.filter(C2(k[0])), '*', k[0])}</b>${k[2] ? `<small>${k[2]}</small>` : ''}</div>`).join('')}</div>
+      <div class="cgrid">${grp('Enquiries by source', r => r[4], ['E', 'T', 'L'], ['Enquiries', 'Test drives', 'Lost'], 4)}${grp('By model', r => r[3], ['E', 'B', 'R'], ['Enquiries', 'Bookings', 'Deliveries'], 3)}${grp('Visitors by reason', r => r[4], ['V'], ['Visitors'], 4)}${grp('By person', r => r[2], ['V', 'E', 'T', 'B', 'R'], ['Visitors', 'Enquiries', 'Test drives', 'Bookings', 'Deliveries'], 2)}</div>`;
+  }
+  return bar + `<p class="hint" style="margin:-4px 0 12px">Touch any number to see the names. Visitors are recorded from ${cnDate(cnFrom('v'))}, enquiries from ${cnDate(cnFrom('e'))} and booking files from ${cnDate(cnFrom('b'))}.</p>` + body + (CN.pick ? cnList() : '');
+}
+function cnPick(key, col){ let R = cnRows(); const c = CC.find(x => x[0] === col); if (key[0] === '~') { const [, f, k] = key.split('~'); R = R.filter(r => r[0] === col && ((r[+f] || 'Not given') === k)); return [R, k + ': ' + {V: 'Visitors', E: 'Enquiries', T: 'Test drives', L: 'Lost', B: 'Bookings', R: 'Deliveries'}[col]]; }
+  const K = CN.v === 'all' ? [] : cnKeys(); R = R.filter(c[2]); if (key === '*') { if (CN.v !== 'all') R = R.filter(r => K.some(k => k[2](r))); return [R, c[3] + (CN.v === 'day' ? ', ' + cnMon(CN.m || today().slice(0, 7)) : '')]; } const k = K.find(x => x[0] === key); return [k ? R.filter(k[2]) : [], c[3] + ', ' + (k ? k[1] : '')]; }
+function cnList(){ const [R, t] = cnPick(CN.pick[0], CN.pick[1]), S = R.slice().sort((a, b) => a[1] < b[1] ? 1 : -1); return `<div id="cnl" style="position:fixed;inset:0;background:rgba(14,16,20,.5);display:grid;place-items:center;z-index:50;padding:16px"><div role="dialog" aria-label="${esc(t)}" style="background:var(--card);border-radius:18px;width:min(760px,100%);max-height:86vh;overflow:auto;padding:20px"><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><h3 style="flex:1;margin:0">${esc(t)} (${S.length})</h3><button class="btn sm" data-act="cnClose">Close</button></div><table class="ct" style="min-width:0;width:100%"><tr><th>Name</th><th>Day</th><th>Model</th><th>Person</th></tr>${S.slice(0, 300).map(r => `<tr><td>${/^EQ/.test(r[5]) ? `<button data-open-enq="${esc(r[5])}">${esc(r[6] || r[5])}</button>` : esc(r[6] || r[5])}</td><td>${esc(cnDay(r[1]))}</td><td>${esc(r[3] || '–')}</td><td>${esc(r[2] || '–')}</td></tr>`).join('')}</table>${S.length > 300 ? '<p class="hint">First 300 shown. Kindly use Download Excel for all.</p>' : ''}</div></div>`; }
+function cnXls(){ run(async () => { await loadScript(XLSX_JS); const R = cnRows(), H = CC.map(c => c[3]), t0 = [CN.v, CN.m], tab = v => { CN.v = v; return cnKeys().map(k => [v === 'day' ? k[0] : k[1]].concat(CC.map(c => R.filter(r => k[2](r) && c[2](r)).length))); }, wb = XLSX.utils.book_new(), put = (n, a) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(a), n);
+  const mon = tab('month'), days = []; mon.length && cnKeys().map(k => k[0]).forEach(m => { CN.m = m; days.push(...tab('day')); CN.v = 'month'; }); [CN.v, CN.m] = t0;
+  put('Day wise', [['Day', ...H], ...days]); put('Month wise', [['Month', ...H], ...mon]); const N = {V: 'Visitor', E: 'Enquiry', T: 'Test drive', H: 'Home visit', B: 'Booking', R: 'Delivery', L: 'Lost'}; put('Complete list', [['What', 'Day', 'Person', 'Model', 'Source / reason', 'No.', 'Name'], ...R.map(r => [N[r[0]], ...r.slice(1)])]);
+  XLSX.writeFile(wb, 'Planet Toyota visitors and enquiries ' + today() + '.xlsx'); }); }
+function wkRow(w, can, waiting, inside){
   const out = w.OutAt ? Math.round((Date.parse(w.OutAt.replace(' ', 'T')) - Date.parse(w.At.replace(' ', 'T'))) / 60000) : null, a = wkAge(w), give = waiting && (allSee() || R() === 'TL');
   const what = w.Via ? [w.Need, w.Model, +w.People > 1 ? w.People + ' people' : '', w.Note] : [w.Purpose, w.Model, w.People + ' people', w.VehicleNo];
-  return `<div class="item"><div class="t"><b>${esc(w.Name)}</b><span class="chip${waiting ? (a >= ((WK.tablet || {}).wait || 5) ? ' bad' : ' warn') : ''}">${waiting ? 'Waiting ' + a + ' min' : esc(String(w.At).slice(11, 16)) + (w.OutAt ? '–' + esc(String(w.OutAt).slice(11, 16)) : '')}</span></div>
+  return `<div class="item"><div class="t"><b>${esc(w.Name)}</b><span class="chip${waiting ? (a >= ((WK.tablet || {}).wait || 5) ? ' bad' : ' warn') : ''}">${waiting ? 'Waiting ' + a + ' min' : inside ? 'Here for ' + (a < 60 ? a + ' min' : Math.floor(a / 60) + ' h ' + a % 60 + ' min') : esc(String(w.At).slice(11, 16)) + (w.OutAt ? '–' + esc(String(w.OutAt).slice(11, 16)) : '')}</span></div>
       <div class="v">${esc(what.filter(Boolean).join(' · '))}</div>
       ${w.Via && w.Mobile ? `<div class="v"><a href="tel:+91${esc(w.Mobile)}">${esc(w.Mobile)}</a></div>` : ''}
-      <div class="w">${w.Via ? '<span class="chip">Tablet</span>' : ''}${w.SE || w.AlertTo ? `<span class="chip">${esc(w.SE && w.Purpose !== 'Other' ? w.SE : w.AlertTo || w.SE)}</span>` : ''}${w.Repeat === 'Yes' ? '<span class="chip warn">Came again</span>' : ''}${w.EnqID ? `<button class="chip ok" data-open-enq="${esc(w.EnqID)}" style="border:0;cursor:pointer">${esc(w.EnqID)}</button>` : ''}${waiting && w.AlertOK !== 'Y' ? '<span class="chip bad">No WhatsApp alert went, please call</span>' : ''}${waiting && w.EscAt ? '<span class="chip bad">Reminder sent ' + esc(String(w.EscAt).slice(11, 16)) + '</span>' : ''}${w.MetAt && w.Via && !w.OutAt ? `<span class="chip ok">With ${esc(w.MetBy)} ${esc(String(w.MetAt).slice(11, 16))}</span>` : ''}${out != null ? `<span class="chip">${out} min</span>` : waiting ? '' : can ? `<button class="btn sm" data-act="wkOut" data-id="${esc(w.WalkID)}" style="min-height:30px">Left</button>` : '<span class="chip warn">In showroom</span>'}</div>
+      <div class="w">${w.Via ? `<span class="chip">${w.Via === 'Own phone' ? 'Own phone' : 'Tablet'}</span>` : ''}${w.Main ? '<span class="chip">Second need, same visitor</span>' : ''}${waiting && w.ComeAt ? `<span class="chip ok">${esc(w.ComeBy)} is coming</span>` : ''}${w.SE || w.AlertTo ? `<span class="chip">${esc(w.SE && w.Purpose !== 'Other' ? w.SE : w.AlertTo || w.SE)}</span>` : ''}${w.Repeat === 'Yes' ? '<span class="chip warn">Came again</span>' : ''}${w.EnqID ? `<button class="chip ok" data-open-enq="${esc(w.EnqID)}" style="border:0;cursor:pointer">${esc(w.EnqID)}</button>` : ''}${waiting && w.AlertOK !== 'Y' ? '<span class="chip bad">No WhatsApp alert went, please call</span>' : ''}${waiting && w.EscAt ? '<span class="chip bad">Reminder sent ' + esc(String(w.EscAt).slice(11, 16)) + '</span>' : ''}${w.MetAt && w.Via && !w.OutAt ? `<span class="chip ok">With ${esc(w.MetBy)} ${esc(String(w.MetAt).slice(11, 16))}</span>` : ''}${out != null ? `<span class="chip">${out} min</span>` : ''}${w.OutBy === 'Closed automatically' ? '<span class="chip">Closed automatically</span>' : ''}${w.ThankAt ? '<span class="chip ok">Thank-you sent</span>' : ''}</div>
+      ${inside && !w.Main ? `<button class="btn" data-act="wkOut" data-id="${esc(w.WalkID)}" style="width:100%;min-height:52px;font-size:16px;margin-top:10px">Visitor has left</button>` : ''}
       ${waiting ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm pri" data-act="wkMet" data-id="${esc(w.WalkID)}">Someone is with the visitor</button>${give ? `<select data-give="${esc(w.WalkID)}" aria-label="Attended by" style="flex:1 1 150px;min-height:38px;border:1px solid rgba(120,125,135,.4);border-radius:10px;padding:0 10px;background:transparent;color:inherit;font:inherit">${opt((DB.sales || []), '', 'Attended by…')}</select>` : ''}</div>` : ''}</div>`;
 }
-let KSK = null;
+let KSK = null, FLO = false, WKU = null, WKT = 0;
+// a visitor touched Help on the reception tablet in the last 5 minutes
+function helpBar(isToday){ const h = isToday && WK.tablet && WK.tablet.help; return h ? `<div class="flagbox" style="margin:0 0 12px"><b>Help is needed at the reception tablet</b> since ${esc(String(h).slice(11, 16))}. Kindly attend.</div>` : ''; }
+// who is present today: new visitors go to these people in turn
+function floorBar(isToday){
+  if (!isToday || !allSee()) return ''; const own = (WK.floor || []).length > 0, on = own ? WK.floor : WK.seen || [], open = FLO, all = (WK.sales || []);
+  if (!open) return `<div class="flagbox" style="display:flex;align-items:center;gap:10px;margin:0 0 12px;background:rgba(30,142,62,.12);color:inherit"><span style="flex:1">${on.length ? 'Present today: <b>' + esc(on.join(', ')) + '</b>' : 'Nobody has opened the app yet today. New visitors go to the Team Leaders in turn'}${WK.next ? '. Next new visitor: <b>' + esc(WK.next) + '</b>' : ''}</span><button class="btn sm" data-act="floEdit">Change</button></div>`;
+  return `<div class="form" style="margin-bottom:14px"><b>Who is present today?</b><p class="hint" style="margin:4px 0 10px">This fills by itself when a salesperson or Team Leader opens the Enquiries app. Kindly change it only if needed. New visitors are shared equally among these people.</p><div id="floor" style="display:flex;flex-wrap:wrap;gap:8px">${all.map(n => `<label style="display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid rgba(120,125,135,.4);border-radius:12px;cursor:pointer"><input type="checkbox" value="${esc(n)}"${on.includes(n) ? ' checked' : ''} style="width:20px;height:20px;min-height:0;margin:0;flex:none">${esc(n)}</label>`).join('')}</div><button class="btn pri" data-act="saveFloor" style="width:100%;margin-top:12px">Save</button></div>`;
+}
 function tabletBar(isToday){
   const t = WK.tablet, boss = mgr(); if (!isToday || (!t && !boss)) return '';
   const min = t && t.seen ? Math.round((Date.now() - Date.parse(t.seen.replace(' ', 'T') + ':00+05:30')) / 60000) : null, live = min != null && min <= 11;
@@ -747,12 +844,14 @@ function tabletBar(isToday){
       <button class="btn pri" data-act="kskCode" style="width:100%">Make a setup code</button>
       <p class="hint" style="margin:10px 0">On the tablet open <b>planettoyota.github.io/main/reception.html</b></p>
       <div class="grid2">${f('Reception WhatsApp no.', `<input id="kDesk" inputmode="numeric" maxlength="14" value="${esc(KSK.tablet.desk)}" placeholder="For job, management, others">`)}${f('GM WhatsApp no. <span class="subtle">(only if a visitor is kept waiting)</span>', `<input id="kGm" inputmode="numeric" maxlength="14" value="${esc(KSK.tablet.gm)}">`)}
-      ${f('Remind after (minutes)', `<input id="kWait" inputmode="numeric" maxlength="2" value="${esc(KSK.tablet.wait)}">`)}${f('Tablet', `<select id="kOn"><option value="1"${KSK.tablet.on ? ' selected' : ''}>On</option><option value="0"${KSK.tablet.on ? '' : ' selected'}>Off</option></select>`)}</div>
+      ${f('Remind after (minutes)', `<input id="kWait" inputmode="numeric" maxlength="2" value="${esc(KSK.tablet.wait)}">`)}${f('Tablet', `<select id="kOn"><option value="1"${KSK.tablet.on ? ' selected' : ''}>On</option><option value="0"${KSK.tablet.on ? '' : ' selected'}>Off</option></select>`)}
+      ${f('Tea, coffee and water line', `<select id="kTea"><option value="1"${KSK.tablet.tea === 0 ? '' : ' selected'}>Show</option><option value="0"${KSK.tablet.tea === 0 ? ' selected' : ''}>Hide</option></select>`)}</div>
       <button class="btn" data-act="kskSave" style="width:100%">Save</button>
       ${(KSK.tablet.dev || []).map(d => `<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span style="flex:1"><b>${esc(d.n)}</b> <span class="hint">set up ${esc(fdt(d.at))} by ${esc(d.by)}</span></span><button class="btn sm" data-act="kskDel" data-id="${esc(d.id)}">Remove</button></div>`).join('')}</div>` : ''}`;
 }
 // the register refreshes by itself while it is open today (not while something is being typed or chosen)
-setInterval(() => { if (TAB === 'register' && !MODE && WK && WK.date === today() && WK.tablet && !document.hidden && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) && !KSK && tok()) loadWk(); }, 30000);
+let tickN = 0;
+setInterval(() => { tickN++; if ((isBoard() || tickN % 2) && TAB === 'register' && !MODE && WK && WK.date === today() && WK.tablet && !document.hidden && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) && !KSK && !FLO && tok()) loadWk(); }, 15000);
 function walkinHtml(){
   const models = Object.keys(DB.models || {}).sort(), desk = allSee();
   // the front desk or the TL gives the walk-in to whoever attends: any salesperson, team leader, Sales Manager / GM or the owner
@@ -1179,8 +1278,8 @@ function render(){
   $('detail').innerHTML = detailHtml();
   const d = $('detail'), any = !!(MODE || (TAB === 'calling' ? PCUR : TAB === 'people' ? LEAVER : TAB === 'review' ? DRILL : ['register', 'plan', 'ctdms', 'grow'].includes(TAB) ? false : CUR && E(CUR)));
   d.classList.toggle('open', any);
-  const wide = (TAB === 'report' || TAB === 'grow' || (TAB === 'review' && !DRILL)) && !MODE;   // the review uses the full width until a number is opened
-  $('wrap').classList.toggle('two', !wide);
+  const wide = (TAB === 'report' || TAB === 'count' || TAB === 'grow' || (TAB === 'review' && !DRILL)) && !MODE;   // the review uses the full width until a number is opened
+  $('wrap').classList.toggle('two', !wide); $('wrap').classList.toggle('brd', isBoard()); document.body.classList.toggle('brdon', isBoard() || TAB === 'count');
   d.classList.toggle('hide', wide);
   if (CUR && !HIST[CUR] && !MODE && !['calling', 'people', 'report', 'register', 'plan', 'review', 'ctdms', 'grow'].includes(TAB)) loadHist(CUR);
 }
@@ -1275,7 +1374,8 @@ $('list').onclick = e => {
   const p = e.target.closest('[data-pro]'); if (p) { close(); PCUR = p.dataset.pro; render(); $('detail').scrollTop = 0; return; }
   const lv = e.target.closest('[data-leaver]'); if (lv) { LEAVER = lv.dataset.leaver; SEL.clear(); render(); return; }
   const ps = e.target.closest('[data-ps]'); if (ps) { PSHOW = ps.dataset.ps; PCUR = null; render(); return; }
-  const oe = e.target.closest('[data-open-enq]'); if (oe) { openEnq(oe.dataset.openEnq); return; }
+  { const c = e.target.closest('[data-cn],[data-cnv],[data-act=cnXls],[data-act=cnClose],#cnl'); if (c && TAB === 'count' && !e.target.closest('[data-open-enq]')) { if (c.dataset.cnv) { CN.v = c.dataset.cnv; CN.pick = null; } else if (c.dataset.cn) { const q = c.dataset.cn; CN.pick = [q.slice(0, q.lastIndexOf('|')), q.slice(q.lastIndexOf('|') + 1)]; } else if (c.dataset.act === 'cnXls') { cnXls(); return; } else if (c.dataset.act === 'cnClose' || e.target.id === 'cnl') CN.pick = null; else return; render(); return; } }
+  const oe = e.target.closest('[data-open-enq]'); if (oe) { CN.pick = null; openEnq(oe.dataset.openEnq); return; }
   const rp = e.target.closest('[data-rvp]'); if (rp) { [RVS.from, RVS.to] = rp.dataset.rvp.split('|'); DRILL = null; render(); return; }
   const dr = e.target.closest('[data-drill]'); if (dr) { DRILL = DRL[dr.dataset.drill]; render(); $('detail').scrollTop = 0; return; }
   const cb = e.target.closest('[data-act]');
@@ -1290,17 +1390,21 @@ $('list').onclick = e => {
   if (b.dataset.act === 'wkMet') run(async () => { await jsonp('wkMet', {id: b.dataset.id}); await loadWk(); });
   if (b.dataset.act === 'kskOpen') { if (KSK) { KSK = null; render(); } else run(async () => { KSK = await jsonp('kioskAdmin', {}); render(); }); }
   if (b.dataset.act === 'kskCode') run(async () => { KSK = await jsonp('kioskAdmin', {do: 'code'}); render(); });
-  if (b.dataset.act === 'kskSave') run(async () => { KSK = await jsonp('kioskAdmin', {do: 'save', desk: v('kDesk'), gm: v('kGm'), wait: v('kWait'), on: v('kOn')}); toast('Saved'); await loadWk(); });
+  if (b.dataset.act === 'kskSave') run(async () => { KSK = await jsonp('kioskAdmin', {do: 'save', desk: v('kDesk'), gm: v('kGm'), wait: v('kWait'), on: v('kOn'), tea: v('kTea')}); toast('Saved'); await loadWk(); });
   if (b.dataset.act === 'kskDel') { if (b.dataset.sure) run(async () => { KSK = await jsonp('kioskAdmin', {do: 'remove', id: b.dataset.id}); await loadWk(); }); else { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; } }
-  if (b.dataset.act === 'wkOut') run(async () => { await jsonp('wkOut', {id: b.dataset.id}); await loadWk(); });
+  if (b.dataset.act === 'wkOut') run(async () => { const id = b.dataset.id, r = await jsonp('wkOut', {id}); WKU = r.walkin; await loadWk(); clearTimeout(WKT); WKT = setTimeout(() => { WKU = null; if (TAB === 'register' && !MODE) render(); }, 20000); });
+  if (b.dataset.act === 'wkUndo') run(async () => { const id = WKU.WalkID; WKU = null; await jsonp('wkOut', {id, undo: 1}); await loadWk(); });
   if (b.dataset.act === 'saveBrochures') run(async () => { const br = {}; document.querySelectorAll('#brList input').forEach(x => { if (x.value.trim()) br[x.dataset.model] = x.value.trim(); }); const r = await jsonp('enqBrochureSet', {brochures: br}); DB.lists.brochures = r.brochures; render(); toast(Object.keys(r.brochures).length + ' brochure links saved'); });
-  if (b.dataset.act === 'saveFloor') run(async () => { const names = [...document.querySelectorAll('#floor input:checked')].map(x => x.value); const r = await jsonp('floorSet', {names}); WK.floor = r.floor; WK.next = r.next; render(); toast(names.length + ' on the floor' + (r.next ? '. Next walk-in: ' + r.next : '')); });
+  if (b.dataset.act === 'saveFloor') run(async () => { const names = [...document.querySelectorAll('#floor input:checked')].map(x => x.value); const r = await jsonp('floorSet', {names}); WK.floor = r.floor; WK.next = r.next; FLO = false; render(); toast(names.length + ' present' + (r.next ? '. Next new visitor: ' + r.next : '')); });
+  if (b.dataset.act === 'toBoard') { MODE = ''; render(); return; }
+  if (b.dataset.act === 'bsnd') { SND = SND ? 0 : 1; try { localStorage.setItem('pt_snd', SND ? '1' : '0'); } catch (e) {} if (SND) chime(); render(); return; }
+  if (b.dataset.act === 'floEdit') { FLO = true; render(); }
   if (b.dataset.act === 'upload') { close(); MODE = 'upload'; UP = null; render(); }
   if (b.dataset.act === 'enqUp') { close(); MODE = 'enqup'; UP = null; render(); }
   if (b.dataset.act === 'addpro') { close(); MODE = 'addpro'; render(); }
 };
 $('list').oninput = e => { if (e.target.id === 'q') { Q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('q'); q.focus(); q.setSelectionRange(pos, pos); } };
-$('list').onchange = e => { const id = e.target.id;
+$('list').onchange = e => { const id = e.target.id; if (['cnM', 'cnSe', 'cnMo'].includes(id)) { CN[{cnM: 'm', cnSe: 'se', cnMo: 'model'}[id]] = e.target.value; CN.pick = null; render(); return; }
   if (e.target.dataset.give) { const id2 = e.target.dataset.give, to = e.target.value; if (to) run(async () => { const r = await jsonp('wkGive', {id: id2, to}); await loadWk(); if (r.walkin.EnqID) await load(); toast(to + ' is attending ' + r.walkin.Name, 4000); }); return; }
   if (id === 'ctFile' && e.target.files[0]) { run(() => ctImport(e.target.files[0])); return; }
   if (['rvFrom', 'rvTo'].includes(id)) { const f = $('rvFrom').value, t2 = $('rvTo').value; if (f && t2 && f <= t2) { RVS.from = f; RVS.to = t2; DRILL = null; render(); } else toast('Choose a "from" date before the "to" date'); return; }
