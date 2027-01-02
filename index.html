@@ -457,6 +457,9 @@ function listHtml(){
 /* ---------- Open enquiries report (owner, 2 Jan 2027): only status Open, 7 columns and a blank one for remarks, A4 portrait, one page wide. A Team Leader or the management chooses the persons ---------- */
 const JSPDF_JS = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', NOSE = 'Not given to anyone';
 const rpRows = n => DB.enquiries.filter(e => e.Status === 'Open' && (e.SE || NOSE) === n).sort((a, b) => a.CreatedAt < b.CreatedAt ? -1 : a.CreatedAt > b.CreatedAt ? 1 : a.EnqID < b.EnqID ? -1 : 1);
+// in the report: the last name of the car, a short source and the first name of the salesperson, so that each enquiry is one line
+const rpModel = m => { m = String(m || '').trim(); return /facelift/i.test(m) ? 'Hycross Facelift' : /hycross/i.test(m) ? 'Hycross' : /legender/i.test(m) ? 'Legender' : /land cruiser|lc ?300/i.test(m) ? 'LC 300' : /not decided/i.test(m) ? 'Not decided' : DB.models && !Object.keys(DB.models).some(x => m.toLowerCase().replace(/toyota/, '').trim() === x.toLowerCase()) ? m : m.split(/\s+/).pop(); };
+const rpSrc = x => ({'TKM digital - Hyperlocal': 'TKM Hyperlocal', 'TKM digital - ELMS': 'TKM ELMS', 'Dealership repeat customer': 'Repeat customer', 'Event / exhibition': 'Event', 'Field activity / camp': 'Field activity', 'PSF / service lead': 'Service lead', 'Corporate / fleet': 'Corporate', 'Direct quotation (QMS)': 'Quotation'}[x] || x || '');
 function rpPeople(){ const L = [...new Set([U.name].concat(R() === 'TL' ? teamOf() : DB.sales || [], DB.enquiries.filter(e => e.Status === 'Open').map(e => e.SE || NOSE)))]; return L.filter(n => rpRows(n).length).sort((a, b) => (a === U.name ? 0 : a === NOSE ? 2 : 1) - (b === U.name ? 0 : b === NOSE ? 2 : 1) || (a < b ? -1 : 1)); }
 function rpOpen(){
   const L = rpPeople(); if (!L.length) return toast('There is no open enquiry.'); if (L.length === 1) return run(() => rpPdf(L));
@@ -470,7 +473,7 @@ async function rpPdf(names){
   if (!window.jspdf) await new Promise((res, rej) => { const x = document.createElement('script'); x.src = JSPDF_JS; x.onload = res; x.onerror = () => rej(new Error('The PDF maker could not open. Kindly check the internet and try again.')); document.head.appendChild(x); });
   const d = new window.jspdf.jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4'}), M = 6, PW = 210, W = PW - 2 * M, BOT = 285, lat = x => String(x == null ? '' : x).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/[^\x20-\x7e\u00a0-\u00ff]/g, ' ').replace(/\s+/g, ' ').trim();
   const dmy = x => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(x || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; }, hm = nowHM(), at = dmy(today()) + ', ' + ((+hm.slice(0, 2) % 12) || 12) + ':' + hm.slice(3) + (hm < '12' ? ' am' : ' pm');
-  const C = [['Enquiry\nNo.', 24, e => e.EnqID], ['Enquiry\nDate', 19, e => dmy(e.CreatedAt)], ['Customer\nName', 32, e => e.Customer], ['Mobile', 20.5, e => e.Mobile], ['Model', 26, e => String(e.Model || '').replace(/^Toyota\s+/i, '')], ['Source', 27, e => e.Source], ['Sales\nPerson', 19, e => e.SE || NOSE], ['Remarks', 30.5, () => '']];
+  const C = [['Enquiry\nNo.', 24, e => e.EnqID], ['Enquiry\nDate', 19, e => dmy(e.CreatedAt)], ['Customer Name', 35, e => e.Customer], ['Mobile', 20.5, e => e.Mobile], ['Model', 26, e => rpModel(e.Model)], ['Source', 23, e => rpSrc(e.Source)], ['Sales\nPerson', 15.5, e => (e.SE || '').split(' ')[0]], ['Remarks', 35, () => '']];
   let y = 0;
   const head = (n, k, more) => {
     d.setFont('helvetica', 'bold'); d.setFontSize(14); d.setTextColor(20); d.text('Open enquiries: ' + lat(n), M, 14); d.setFont('helvetica', 'normal'); d.setFontSize(10); d.setTextColor(80); d.text('Planet Toyota, Narnaul', PW - M, 10.5, {align: 'right'}); d.text(k + (k === 1 ? ' enquiry' : ' enquiries') + (more ? ', continued' : '') + '. As on ' + at, PW - M, 15.5, {align: 'right'});
@@ -479,10 +482,9 @@ async function rpPdf(names){
   names.forEach((n, i) => {
     const L = rpRows(n); if (i) d.addPage(); head(n, L.length);
     L.forEach((e, j) => {
-      d.setFont('helvetica', 'normal'); d.setFontSize(9); const T = C.map(c => d.splitTextToSize(lat(c[2](e)), c[1] - 2.4)), h = Math.max(9.5, 2.9 + 3.7 * Math.max(...T.map(t => t.length)));
-      if (y + h > BOT) { d.addPage(); head(n, L.length, 1); d.setFont('helvetica', 'normal'); d.setFontSize(9); }
-      if (j % 2) { d.setFillColor(246, 247, 249); d.rect(M, y, W, h, 'F'); } d.setDrawColor(185); d.setLineWidth(.15); d.setTextColor(20); let x = M;
-      C.forEach((c, k) => { d.rect(x, y, c[1], h); const t = T[k]; d.text(t, x + 1.4, y + h / 2 + 1.1 - (t.length - 1) * 1.83); x += c[1]; }); y += h;
+      const h = 8; if (y + h > BOT) { d.addPage(); head(n, L.length, 1); }   // every enquiry in one line, all lines of one height (owner, 2 Jan 2027)
+      d.setFont('helvetica', 'normal'); if (j % 2) { d.setFillColor(246, 247, 249); d.rect(M, y, W, h, 'F'); } d.setDrawColor(185); d.setLineWidth(.15); d.setTextColor(20); let x = M;
+      C.forEach(c => { let t = lat(c[2](e)), z = 9; const w = c[1] - 2.6; d.setFontSize(z); while (z > 7 && d.getTextWidth(t) > w) d.setFontSize(z -= .25); if (d.getTextWidth(t) > w) { while (t && d.getTextWidth(t + '..') > w) t = t.slice(0, -1); t = t.trim() + '..'; } d.rect(x, y, c[1], h); d.text(t, x + 1.4, y + 5.1); x += c[1]; }); y += h;
     });
   });
   const P = d.getNumberOfPages(); for (let i = 1; i <= P; i++) { d.setPage(i); d.setFont('helvetica', 'normal'); d.setFontSize(9); d.setTextColor(110); d.text('Page ' + i + ' of ' + P, PW - M, 291, {align: 'right'}); }
@@ -1058,8 +1060,14 @@ function enqUploadHtml(){
     <p class="hint">A mobile that already has an open enquiry is skipped. Each salesperson finds the new enquiries in "Due today".</p>
     <button class="btn pri" data-act="doEnqUp" style="width:100%">Upload enquiries</button></div></div>`;
 }
+// the cars read from the file, so that a wrong column is seen before uploading (2 Jan 2027: 80 came in with the customer's name as the model)
+function eCars(){
+  const k = x => String(x || '').toLowerCase().replace(/toyota/g, '').replace(/[^a-z0-9]/g, ''), M = Object.keys(DB.models || {}).map(k); if (UP.map.Model == null) return ' <b style="color:var(--bad)">There is no Model column, so the car will show as "Not decided".</b>'; if (!M.length) return '';
+  const un = UP.rows.filter(r => { const c = k(r.Model); return c && c !== 'notdecided' && !/^(lc|landcruiser)300$/.test(c) && !M.some(y => y === c || (c.length > 3 && (y.includes(c) || c.includes(y)))); });
+  return un.length ? ` <b style="color:var(--bad)">${un.length} row${un.length > 1 ? 's have' : ' has'} no Toyota model in the Model column (for example "${esc(un[0].Model)}"). Kindly correct the file first, otherwise the car will show as "Not decided".</b>` : '';
+}
 function eSummary(){ const m = UP.map, good = UP.rows.filter(r => /^[6-9]\d{9}$/.test(String(r.Mobile).replace(/\D/g, '').slice(-10))).length;
-  return `<b>${UP.rows.length} rows read</b>, ${good} with a valid mobile. Columns found: ${Object.keys(m).map(k => ({CtdmsNo: 'CTDMS no.', LeadID: 'Lead ID', AltMobile: 'Other mobile', SE: 'Salesperson', SourceNote: 'Source detail', CurrentCar: 'Present car'}[k] || k) + (UP.head ? ' ← "' + esc(UP.head[m[k]]) + '"' : '')).join(', ') || 'none'}.${m.Name == null || m.Mobile == null ? ' <b style="color:var(--bad)">Name and Mobile columns are needed.</b>' : ''}`; }
+  return `<b>${UP.rows.length} rows read</b>, ${good} with a valid mobile. Columns found: ${Object.keys(m).map(k => ({CtdmsNo: 'CTDMS no.', LeadID: 'Lead ID', AltMobile: 'Other mobile', SE: 'Salesperson', SourceNote: 'Source detail', CurrentCar: 'Present car'}[k] || k) + (UP.head ? ' ← "' + esc(UP.head[m[k]]) + '"' : '')).join(', ') || 'none'}.${eCars()}${m.Name == null || m.Mobile == null ? ' <b style="color:var(--bad)">Name and Mobile columns are needed.</b>' : ''}`; }
 function enqTemplate(){
   const csv = 'Name,Mobile,Model,Variant,Source,Source detail,Place,Grade,Salesperson,CTDMS no.,Lead ID,Date,Present car,Remarks\r\nRamesh Kumar,9876543210,Glanza,,TKM digital - ELMS,,Narnaul,Hot,,ENQ123,L456,28/11/2026,Alto,Wants white colour\r\n';
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type: 'text/csv'})); a.download = 'Enquiry upload format.csv'; document.body.appendChild(a); a.click(); a.remove();
