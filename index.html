@@ -360,7 +360,7 @@ function counts(){
 function header(){
   const n = counts();
   $('who').textContent = 'Enquiries · ' + U.name;
-  $('dumpBtn').classList.toggle('hide', !lead());
+  $('dumpBtn').classList.toggle('hide', !mgr());   // only the Sales Manager, GM and owner (owner, 2 Jan 2027)
   $('newBtn').classList.toggle('hide', isCaller());
   if (isCaller()) {
     const mineP = PRO ? PRO.prospects.filter(x => (x.Caller || '').toLowerCase() === U.name.toLowerCase()) : [];
